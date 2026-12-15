@@ -1,0 +1,23 @@
+{
+  "read": "2026-12-15T10:00:01.000000000Z",
+  "preread": "2026-12-15T10:00:00.000000000Z",
+  "blkio_stats": {"io_service_bytes_recursive": [
+    {"major": 8, "minor": 0, "op": "Read", "value": 4096},
+    {"major": 8, "minor": 0, "op": "Write", "value": 8192},
+    {"major": 8, "minor": 0, "op": "Total", "value": 12288}
+  ]},
+  "cpu_stats": {
+    "cpu_usage": {"total_usage": 3000000000, "percpu_usage": [1500000000, 1500000000]},
+    "system_cpu_usage": 20000000000,
+    "online_cpus": 0
+  },
+  "precpu_stats": {
+    "cpu_usage": {"total_usage": 2000000000, "percpu_usage": [1000000000, 1000000000]},
+    "system_cpu_usage": 18000000000
+  },
+  "memory_stats": {
+    "usage": 104857600,
+    "stats": {"total_inactive_file": 209715200},
+    "limit": 9223372036854771712
+  }
+}

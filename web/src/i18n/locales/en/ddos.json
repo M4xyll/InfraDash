@@ -1,0 +1,150 @@
+{
+  "ddos": {
+    "title": "Anti-DDoS",
+    "description": "Attacks reported by your mitigation providers, and the IPs they protect."
+  },
+  "kpi": {
+    "active": "Ongoing attacks",
+    "activeHint": "Being mitigated now",
+    "activeNone": "Nothing in progress",
+    "last24h": "Last 24 hours",
+    "last30d": "Last 30 days",
+    "attacks": "attacks",
+    "protected": "Protected IPs",
+    "protectedHint": "Covered by a provider",
+    "underAttack": "IPs under attack",
+    "underAttackHint": "Targeted right now",
+    "underAttackNone": "None targeted",
+    "maxPeak": "Highest peak",
+    "maxPeakHint": "Over the last 30 days"
+  },
+  "active": {
+    "title_one": "{{count}} attack in progress",
+    "title_other": "{{count}} attacks in progress",
+    "none": "No attack in progress",
+    "lastAttack": "Last attack",
+    "neverAttacked": "No attack reported so far."
+  },
+  "timeline": {
+    "title": "Last 30 days",
+    "description": "Attacks per day and the highest peak of each day.",
+    "summary": "{{attacks}} over {{days}}, highest peak {{peak}}",
+    "summaryNoPeak": "{{attacks}} over {{days}}",
+    "attackCount_one": "{{count}} attack",
+    "attackCount_other": "{{count}} attacks",
+    "dayCount_one": "{{count}} day",
+    "dayCount_other": "{{count}} days",
+    "none": "No attack in the last 30 days",
+    "attacks": "Attacks",
+    "peak": "Peak",
+    "aria": "Number of attacks per day over the last 30 days, and daily peak traffic"
+  },
+  "providers": {
+    "title": "Providers",
+    "description": "Where attack data comes from.",
+    "manage": "Manage providers",
+    "synced": "synced",
+    "neverSynced": "never synced",
+    "none": "No provider connected.",
+    "types": {
+      "ddos_ovh": "OVHcloud",
+      "ddos_generic_http": "HTTP API",
+      "ddos_webhook": "Webhook"
+    }
+  },
+  "events": {
+    "title": "Attack history",
+    "description": "Every event reported by your providers, newest first. Select a row for its details.",
+    "status": "Status",
+    "ip": "Target IP",
+    "target": "Target",
+    "asset": "Asset",
+    "vector": "Vector",
+    "peak": "Peak",
+    "peakBps": "Peak bandwidth",
+    "peakPps": "Peak packets",
+    "started": "Started",
+    "ended": "Ended",
+    "duration": "Duration",
+    "provider": "Provider",
+    "unknownVector": "Unknown vector",
+    "noAsset": "No linked asset",
+    "openDetails": "Details of the attack on {{ip}}",
+    "empty": "No attack reported",
+    "emptyHint": "Attacks appear here as soon as a provider reports one.",
+    "noMatch": "No attack matches these filters",
+    "noMatchHint": "Widen the date range or remove a filter."
+  },
+  "filters": {
+    "label": "Filters",
+    "status": "Filter by status",
+    "ip": "Filter by IP",
+    "asset": "Filter by asset",
+    "anyAsset": "Any asset",
+    "provider": "Filter by provider",
+    "anyProvider": "All providers"
+  },
+  "detail": {
+    "title": "Attack on {{ip}}",
+    "loading": "Attack",
+    "ongoing": "Ongoing",
+    "externalId": "Provider reference",
+    "id": "InfraDash ID",
+    "details": "Provider details",
+    "noDetails": "The provider sent no extra details.",
+    "copyDetails": "Copy details"
+  },
+  "ips": {
+    "title": "Protected IPs",
+    "description": "Addresses covered by your providers and how they are mitigated.",
+    "filter": "Filter protected IPs",
+    "all": "All",
+    "onlyUnderAttack": "Under attack",
+    "ip": "IP address",
+    "state": "State",
+    "underAttack": "Under attack",
+    "calm": "Normal",
+    "mitigation": "Mitigation",
+    "updated": "Updated",
+    "empty": "No protected IP reported",
+    "emptyHint": "Providers list the IPs they protect after their first sync.",
+    "noneUnderAttack": "No IP is under attack"
+  },
+  "mitigation": {
+    "auto": "Automatic",
+    "autoHint": "Filtering starts when an attack is detected",
+    "permanent": "Permanent",
+    "permanentHint": "Traffic is always filtered",
+    "off": "Off",
+    "offHint": "This IP is not filtered",
+    "unknown": "Unknown",
+    "unknownHint": "The provider did not report a mode"
+  },
+  "units": {
+    "pps": "pps"
+  },
+  "toast": {
+    "started": "Attack detected on {{ip}}",
+    "ended": "Attack on {{ip}} ended"
+  },
+  "empty": {
+    "title": "Connect a mitigation provider",
+    "description": "InfraDash does not filter traffic itself: it collects the attacks detected by your anti-DDoS provider and shows them next to your servers.",
+    "connect": "Connect a provider",
+    "askAdmin": "Ask an administrator to connect a provider in Integrations.",
+    "options": {
+      "ovh": {
+        "title": "OVHcloud",
+        "description": "Reads attacks and mitigation modes from the OVHcloud API."
+      },
+      "http": {
+        "title": "Any HTTP API",
+        "description": "Polls a JSON endpoint and maps its fields to attacks."
+      },
+      "webhook": {
+        "title": "Webhook",
+        "description": "Your provider or script pushes signed events to InfraDash."
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+minimumReleaseAgeExclude:
+  - '@hookform/resolvers@7.0.18'
+  - '@types/react@19.3.4'
+  - '@typescript-eslint/eslint-plugin@8.76.0'
+  - '@typescript-eslint/parser@8.76.0'
+  - '@typescript-eslint/project-service@8.76.0'
+  - '@typescript-eslint/scope-manager@8.76.0'
+  - '@typescript-eslint/tsconfig-utils@8.76.0'
+  - '@typescript-eslint/type-utils@8.76.0'
+  - '@typescript-eslint/types@8.76.0'
+  - '@typescript-eslint/typescript-estree@8.76.0'
+  - '@typescript-eslint/utils@8.76.0'
+  - '@typescript-eslint/visitor-keys@8.76.0'
+  - prettier@3.10.3
+  - typescript-eslint@8.76.0
+  - vite@8.4.3

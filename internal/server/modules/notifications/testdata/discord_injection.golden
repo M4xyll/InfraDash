@@ -1,0 +1,28 @@
+{
+  "embeds": [
+    {
+      "title": "🔴 \\<b\\>evil\\</b\\> & @everyone \\<!channel\\> is DOWN",
+      "description": "agent offline",
+      "color": 15026253,
+      "fields": [
+        {
+          "name": "Server",
+          "value": "\\<b\\>evil\\</b\\> & @everyone \\<!channel\\>",
+          "inline": true
+        },
+        {
+          "name": "Previous status",
+          "value": "up",
+          "inline": true
+        }
+      ],
+      "timestamp": "2026-03-01T12:34:56Z",
+      "footer": {
+        "text": "Home Lab"
+      }
+    }
+  ],
+  "allowed_mentions": {
+    "parse": []
+  }
+}

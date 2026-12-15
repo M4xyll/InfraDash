@@ -1,0 +1,120 @@
+{
+  "title": "Settings",
+  "description": "Instance-wide configuration: identity, capacity, data retention, security and alert thresholds.",
+  "readOnly": {
+    "badge": "Read-only",
+    "description": "You can view these settings. Changing them requires the “Change instance settings” permission."
+  },
+  "range": "{{min}}–{{max}} {{unit}} · default {{def}}",
+  "keptFor": "Kept for {{value}}",
+  "units": {
+    "mbps": "Mbit/s",
+    "minutes": "minutes",
+    "hours": "hours",
+    "days": "days"
+  },
+  "sections": {
+    "general": {
+      "title": "General",
+      "description": "How this instance introduces itself, and the address people and agents use to reach it."
+    },
+    "bandwidth": {
+      "title": "Bandwidth",
+      "description": "Total uplink capacity, the 100% mark of the fleet bandwidth gauge."
+    },
+    "retention": {
+      "title": "Data retention",
+      "description": "How long history is kept. Longer retention means more disk space used by the database.",
+      "note": "Older data is purged automatically in the background. Shortening a period deletes the data beyond it at the next purge."
+    },
+    "security": {
+      "title": "Security",
+      "description": "Session lifetimes and two-factor authentication for every account."
+    },
+    "alerts": {
+      "title": "Alert thresholds",
+      "description": "Usage levels at which gauges and lists turn amber across the dashboard."
+    }
+  },
+  "fields": {
+    "instanceName": {
+      "label": "Instance name",
+      "hint": "Shown in the browser tab, the sidebar and the TV view."
+    },
+    "publicUrl": {
+      "label": "Public URL",
+      "hint": "Agent install commands and TV links use this address, so it must be reachable from your servers.",
+      "hintEmpty": "Not set: agent install commands fall back to the server's INFRADASH_PUBLIC_URL, then to the address in your browser ({{origin}}).",
+      "useCurrent": "Use {{origin}}"
+    },
+    "capacity": {
+      "label": "Total capacity",
+      "auto": "0: the sum of each server's bandwidth capacity is used.",
+      "equals": "= {{value}}"
+    },
+    "rawRetention": {
+      "label": "Raw metrics"
+    },
+    "rollupRetention": {
+      "label": "Metric rollups"
+    },
+    "monitorRetention": {
+      "label": "Monitor results"
+    },
+    "auditRetention": {
+      "label": "Audit log"
+    },
+    "sessionIdle": {
+      "label": "Idle timeout",
+      "hint": "Signed out after {{value}} without activity"
+    },
+    "sessionMax": {
+      "label": "Maximum session length",
+      "hint": "Signed out after {{value}} at most"
+    },
+    "sessionNote": "New limits apply to sessions as they are next used.",
+    "require2fa": {
+      "label": "Require two-factor authentication",
+      "hint": "Every account must use an authenticator app. Users without one are asked to set it up before anything else."
+    },
+    "storageWarn": {
+      "label": "Storage warning",
+      "hint": "Pools and disks above this level are flagged."
+    },
+    "bandwidthWarn": {
+      "label": "Bandwidth warning",
+      "hint": "Links above this share of their capacity are flagged."
+    }
+  },
+  "require2fa": {
+    "title": "Require two-factor authentication?",
+    "description": "This takes effect as soon as you save.",
+    "confirm": "Require it",
+    "effectUsers": "Users without an authenticator are sent to their profile and can do nothing else until they set one up.",
+    "effectTokens": "API and TV tokens keep working.",
+    "effectSave": "You can switch it off again at any time.",
+    "selfWarning": "You haven't set up two-factor yourself: you will be asked to do it right after saving."
+  },
+  "unsaved": {
+    "label": "Unsaved changes",
+    "message_one": "{{count}} unsaved change",
+    "message_other": "{{count}} unsaved changes",
+    "discard": "Discard",
+    "save": "Save changes"
+  },
+  "leave": {
+    "title": "Leave without saving?",
+    "description": "Your changes to the settings will be lost.",
+    "confirm": "Discard and leave",
+    "stay": "Stay"
+  },
+  "toast": {
+    "saved": "Settings saved",
+    "savedDetail_one": "{{count}} setting updated.",
+    "savedDetail_other": "{{count}} settings updated."
+  },
+  "validation": {
+    "outOfRange": "Outside the allowed range",
+    "publicUrl": "Enter a full address such as https://infradash.example.com"
+  }
+}

@@ -1,0 +1,3 @@
+{"data":[
+ {"cpu":0.01,"disk":0,"diskread":1000,"diskwrite":2000,"id":"qemu/100","maxcpu":2,"maxdisk":21474836480,"maxmem":2147483648,"mem":1073741824,"name":"nas-vm","netin":3000,"netout":4000,"node":"pve","status":"running","template":0,"type":"qemu","uptime":600,"vmid":100}
+]}

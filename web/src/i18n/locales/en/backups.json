@@ -1,0 +1,222 @@
+{
+  "backups": {
+    "title": "Backups",
+    "description": "Where your backups land, how much room is left, and whether last night's jobs succeeded."
+  },
+  "types": {
+    "pbs": "Proxmox Backup Server",
+    "storage_box": "Storage Box",
+    "s3": "S3 bucket",
+    "nfs": "NFS share",
+    "smb": "SMB share",
+    "sftp": "SFTP server",
+    "server": "Server",
+    "other": "Other"
+  },
+  "capacitySource": {
+    "manual": "Manual",
+    "agent": "Agent"
+  },
+  "summary": {
+    "capacity": "Backup capacity",
+    "targets_one": "{{count}} target",
+    "targets_other": "{{count}} targets",
+    "used": "Used",
+    "usedOf": "{{value}} stored",
+    "aboveThreshold_one": "{{count}} target above its threshold",
+    "aboveThreshold_other": "{{count}} targets above their threshold",
+    "free": "Free space",
+    "allMeasured": "Across every target",
+    "unmeasured_one": "{{count}} target without capacity data",
+    "unmeasured_other": "{{count}} targets without capacity data",
+    "failing": "Failing jobs",
+    "ofJobs_one": "out of {{count}} job",
+    "ofJobs_other": "out of {{count}} jobs"
+  },
+  "targets": {
+    "title": "Targets",
+    "description": "Backup servers, buckets and shares your jobs write to.",
+    "add": "Add target",
+    "edit": "Edit target",
+    "addJob": "Add a job to this target",
+    "delete": "Delete target",
+    "actions": "Actions for {{name}}",
+    "copyEndpoint": "Copy endpoint",
+    "updated": "Updated",
+    "jobs_one": "{{count}} job",
+    "jobs_other": "{{count}} jobs",
+    "failed_one": "{{count}} failed",
+    "failed_other": "{{count}} failed",
+    "healthy": "All passing",
+    "capacity": {
+      "label": "Capacity used",
+      "usedOf": "{{used}} of {{total}}",
+      "free": "{{value}} free",
+      "threshold": "Alert at {{value}}",
+      "meterText": "{{value}} used, alert at {{threshold}}",
+      "unknown": "No capacity entered yet",
+      "waitingAgent": "Waiting for the agent's first report"
+    },
+    "empty": {
+      "title": "No backup targets yet",
+      "description": "Add the Proxmox Backup Server, bucket or share your backups go to, then track its free space and the jobs that write to it."
+    }
+  },
+  "targetForm": {
+    "createTitle": "Add a backup target",
+    "createDescription": "A place your backups are written to: a backup server, a bucket or a network share.",
+    "editTitle": "Edit {{name}}",
+    "submitCreate": "Add target",
+    "submitEdit": "Save changes",
+    "created": "Target {{name}} added",
+    "updated": "Target {{name}} saved",
+    "sections": {
+      "target": "Target",
+      "capacity": "Capacity",
+      "placement": "Placement and notes"
+    },
+    "name": "Name",
+    "type": "Type",
+    "provider": "Provider",
+    "providerPlaceholder": "Hetzner, Backblaze, on-site…",
+    "endpoint": "Endpoint",
+    "endpointHint": "Host, bucket or URL, for reference. Never include a password or key.",
+    "capacitySource": "Capacity source",
+    "manualHint": "You enter the total and used space; update them when they change.",
+    "agentHint": "An InfraDash agent reads a filesystem and keeps the numbers current.",
+    "total": "Total capacity",
+    "used": "Used space",
+    "usedHint": "Leave empty if unknown.",
+    "agentAsset": "Measured on",
+    "agentAssetHint": "Server or VM whose agent sees the backup volume.",
+    "mountpoint": "Filesystem",
+    "mountpointHint": "Its size and usage are read at every agent report.",
+    "mountpointPlaceholder": "Choose a filesystem",
+    "mountpointNeedsAsset": "Choose an asset first",
+    "mountpointLoading": "Loading filesystems…",
+    "mountpointError": "Couldn't load this asset's filesystems.",
+    "mountpointNoneYet": "The agent hasn't reported any filesystem yet. Try again in a minute.",
+    "mountpointNoAgent": "This asset has no agent, so no filesystem is known. Install one from <agents>Agents</agents>.",
+    "mountpointOption": "{{device}} · {{fstype}} · {{used}} of {{total}}",
+    "mountpointMissing": "No longer reported by the agent",
+    "threshold": "Alert threshold",
+    "thresholdHint": "The target turns amber once usage reaches this level.",
+    "host": "Hosted on",
+    "hostHint": "Optional: the inventoried server that holds this target.",
+    "location": "Location",
+    "notes": "Notes",
+    "errors": {
+      "assetRequired": "Choose the asset whose agent measures this target",
+      "mountpointRequired": "Choose the filesystem to measure",
+      "usedAboveTotal": "Used space can't exceed the total",
+      "credentials": "Remove the credentials: endpoints are stored in clear text",
+      "nameTaken": "Another target already uses this name"
+    }
+  },
+  "deleteTarget": {
+    "title": "Delete {{name}}?",
+    "description_one": "Its job and that job's run history are deleted too. Backup data on the target itself is not touched.",
+    "description_other": "Its {{count}} jobs and their run history are deleted too. Backup data on the target itself is not touched.",
+    "descriptionEmpty": "The target is removed from InfraDash. Backup data on the target itself is not touched.",
+    "confirm": "Delete target",
+    "done": "Target {{name}} deleted"
+  },
+  "jobs": {
+    "title": "Jobs",
+    "description": "Each job protects one asset and reports how its last run went.",
+    "caption": "Backup jobs",
+    "add": "Add job",
+    "edit": "Edit job",
+    "report": "Report from your backup script",
+    "pause": "Pause job",
+    "resume": "Resume job",
+    "pausedToast": "{{name}} paused",
+    "resumed": "{{name}} resumed",
+    "delete": "Delete job",
+    "actions": "Actions for {{name}}",
+    "paused": "Paused",
+    "never": "Never",
+    "retentionValue": "Kept: {{value}}",
+    "toolbar": "Job filters",
+    "allTargets": "All targets",
+    "targetFilter": "Target",
+    "statusFilter": "Last status",
+    "columns": {
+      "name": "Job",
+      "asset": "Protects",
+      "target": "Target",
+      "policy": "Schedule",
+      "lastRun": "Last run",
+      "status": "Status",
+      "size": "Size",
+      "actions": "Actions"
+    },
+    "empty": {
+      "title": "No backup jobs yet",
+      "description": "Add a job for each thing you back up, then let its script report every run.",
+      "needTarget": "Add a target first: every job writes to one.",
+      "filtered": "No job matches these filters"
+    }
+  },
+  "jobForm": {
+    "createTitle": "Add a backup job",
+    "createDescription": "Track a recurring backup: what it protects, where it goes and how long it is kept.",
+    "editTitle": "Edit {{name}}",
+    "submitCreate": "Add job",
+    "submitEdit": "Save changes",
+    "created": "Job {{name}} added",
+    "updated": "Job {{name}} saved",
+    "sections": {
+      "job": "Job",
+      "policy": "Schedule and retention",
+      "notes": "Notes"
+    },
+    "name": "Name",
+    "namePlaceholder": "Nightly database dump",
+    "target": "Target",
+    "targetPlaceholder": "Choose a target",
+    "asset": "Protects",
+    "assetHint": "Optional: the server, VM or container this job backs up.",
+    "schedule": "Schedule",
+    "scheduleHint": "Cron expression or plain words, for reference only: your scheduler runs the job.",
+    "retention": "Retention",
+    "retentionHint": "How long copies are kept, as you would describe it.",
+    "retentionPlaceholder": "7 daily, 4 weekly, 6 monthly",
+    "enabled": "Enabled",
+    "enabledHint": "Turn off for a job that no longer runs: it stays listed with its history.",
+    "notes": "Notes"
+  },
+  "deleteJob": {
+    "title": "Delete {{name}}?",
+    "description": "Its run history is deleted, and scripts that still report to this job will get errors.",
+    "confirm": "Delete job",
+    "done": "Job {{name}} deleted"
+  },
+  "report": {
+    "title": "Report runs of {{name}}",
+    "description": "Have your backup script tell InfraDash how each run went.",
+    "token": "Authenticate with an API token that has the <code>{{permission}}</code> permission (create one in <profile>your profile</profile>) and export it as <code>{{variable}}</code>. The token never appears here.",
+    "oneShot": "Report a result",
+    "oneShotHint": "Run this at the end of your script.",
+    "status": "Example status",
+    "copy": "Copy",
+    "wrapper": "Wrap an existing command",
+    "wrapperHint": "Runs your command, then reports success or failure from its exit code.",
+    "command": "Your backup command",
+    "exampleMessage": {
+      "success": "Nightly backup finished",
+      "warning": "Finished with skipped files",
+      "failed": "Backup failed: target unreachable",
+      "running": "Backup started"
+    },
+    "fields": {
+      "title": "Request body",
+      "required": "required",
+      "optional": "optional",
+      "status": "success, warning, failed or running. A failed run triggers the backup.failed notification.",
+      "size_bytes": "Size of the backup in bytes.",
+      "finished_at": "When the run ended (RFC 3339, e.g. 2026-01-31T02:14:00Z).",
+      "message": "Short note shown next to the status."
+    }
+  }
+}

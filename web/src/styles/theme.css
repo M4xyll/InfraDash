@@ -1,0 +1,129 @@
+/*
+ * Tailwind v4 theme: maps the raw tokens (tokens.css) to utilities.
+ * The default Tailwind palette is removed on purpose: every colour in the app
+ * is semantic (surface, line, fg, accent, status, chart), so both themes stay
+ * coherent and AA-compliant without per-component dark: overrides.
+ */
+@theme inline {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-bg: var(--c-bg);
+  --color-surface-1: var(--c-surface-1);
+  --color-surface-2: var(--c-surface-2);
+  --color-surface-3: var(--c-surface-3);
+  --color-surface-inset: var(--c-surface-inset);
+  --color-overlay: var(--c-overlay);
+
+  --color-line-subtle: var(--c-line-subtle);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+
+  --color-fg: var(--c-fg);
+  --color-fg-muted: var(--c-fg-muted);
+  --color-fg-subtle: var(--c-fg-subtle);
+  --color-fg-faint: var(--c-fg-faint);
+
+  --color-accent: var(--c-accent);
+  --color-accent-hover: var(--c-accent-hover);
+  --color-accent-fg: var(--c-accent-fg);
+  --color-accent-ink: var(--c-accent-ink);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-accent-line: var(--c-accent-line);
+  --color-focus: var(--c-focus);
+  --color-danger: var(--c-danger);
+  --color-danger-hover: var(--c-danger-hover);
+  --color-danger-fg: var(--c-danger-fg);
+
+  --color-up: var(--c-up);
+  --color-up-solid: var(--c-up-solid);
+  --color-up-soft: var(--c-up-soft);
+  --color-down: var(--c-down);
+  --color-down-solid: var(--c-down-solid);
+  --color-down-soft: var(--c-down-soft);
+  --color-degraded: var(--c-degraded);
+  --color-degraded-solid: var(--c-degraded-solid);
+  --color-degraded-soft: var(--c-degraded-soft);
+  --color-unknown: var(--c-unknown);
+  --color-unknown-solid: var(--c-unknown-solid);
+  --color-unknown-soft: var(--c-unknown-soft);
+  --color-maintenance: var(--c-maintenance);
+  --color-maintenance-solid: var(--c-maintenance-solid);
+  --color-maintenance-soft: var(--c-maintenance-soft);
+
+  --color-chart-1: var(--c-chart-1);
+  --color-chart-2: var(--c-chart-2);
+  --color-chart-3: var(--c-chart-3);
+  --color-chart-4: var(--c-chart-4);
+  --color-chart-5: var(--c-chart-5);
+  --color-chart-6: var(--c-chart-6);
+  --color-chart-7: var(--c-chart-7);
+  --color-chart-8: var(--c-chart-8);
+  --color-chart-grid: var(--c-chart-grid);
+  --color-chart-axis: var(--c-chart-axis);
+
+  /* Typography: Archivo (variable weight + width) and Martian Mono for data. */
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --font-mono: 'Martian Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.05rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.2rem;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.35rem;
+  --text-md: 0.9375rem;
+  --text-md--line-height: 1.4rem;
+  --text-lg: 1.0625rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.7rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.95rem;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 2.3rem;
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 2.85rem;
+  --text-5xl: 3.25rem;
+  --text-5xl--line-height: 3.5rem;
+
+  --tracking-tightish: -0.012em;
+  --tracking-display: -0.022em;
+
+  /* Radii: hierarchy, not one value for everything. */
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+
+  --shadow-xs: var(--sh-xs);
+  --shadow-sm: var(--sh-sm);
+  --shadow-md: var(--sh-md);
+  --shadow-lg: var(--sh-lg);
+  --shadow-highlight: var(--sh-highlight);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-snap: cubic-bezier(0.3, 1.3, 0.5, 1);
+
+  --animate-fade-in: fade-in 160ms var(--ease-out);
+  --animate-fade-out: fade-out 120ms ease-in forwards;
+  --animate-pop-in: pop-in 180ms var(--ease-out);
+  --animate-pop-out: pop-out 120ms ease-in forwards;
+  --animate-dialog-in: dialog-in 220ms var(--ease-out);
+  --animate-dialog-out: dialog-out 140ms ease-in forwards;
+  --animate-sheet-in: sheet-in 260ms var(--ease-out);
+  --animate-sheet-out: sheet-out 180ms ease-in forwards;
+  --animate-drawer-in: drawer-in 240ms var(--ease-out);
+  --animate-drawer-out: drawer-out 160ms ease-in forwards;
+  --animate-pulse-ring: pulse-ring 2s var(--ease-out) infinite;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-spin: spin 0.8s linear infinite;
+  --animate-blink: blink 1.4s ease-in-out infinite;
+  --animate-signal: signal 7s linear infinite;
+}

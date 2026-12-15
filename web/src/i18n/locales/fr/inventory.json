@@ -1,0 +1,526 @@
+{
+  "servers": {
+    "title": "Serveurs",
+    "description": "Serveurs dédiés et hyperviseurs, avec leur capacité, leur charge en direct et leur état.",
+    "add": "Ajouter un serveur",
+    "search": "Rechercher par nom, hôte, IP ou tag",
+    "emptyTitle": "Aucun serveur pour l’instant",
+    "emptyDescription": "Ajoutez votre premier serveur à la main, ou installez-y l’agent : il remonte automatiquement son matériel, ses VM et ses conteneurs.",
+    "emptyFiltered": "Aucun serveur ne correspond à ces filtres",
+    "delete": "Supprimer le serveur",
+    "deleteTitle": "Supprimer {{name}} ?"
+  },
+  "vms": {
+    "title": "Machines virtuelles",
+    "description": "VPS, VDS et autres invités hébergés sur vos serveurs.",
+    "add": "Ajouter une VM",
+    "search": "Rechercher par nom, hôte, IP ou tag",
+    "emptyTitle": "Aucune machine virtuelle pour l’instant",
+    "emptyDescription": "Ajoutez une VM sous l’un de vos serveurs, ou laissez l’agent et l’intégration Proxmox les découvrir.",
+    "emptyFiltered": "Aucune machine virtuelle ne correspond à ces filtres",
+    "delete": "Supprimer la VM",
+    "deleteTitle": "Supprimer {{name}} ?"
+  },
+  "containers": {
+    "title": "Conteneurs",
+    "description": "Conteneurs qui tournent sur vos serveurs et machines virtuelles.",
+    "add": "Ajouter un conteneur",
+    "search": "Rechercher par nom, hôte, IP ou tag",
+    "emptyTitle": "Aucun conteneur pour l’instant",
+    "emptyDescription": "Les conteneurs apparaissent dès qu’un agent ayant accès à Docker les remonte. Vous pouvez aussi en ajouter un à la main.",
+    "emptyFiltered": "Aucun conteneur ne correspond à ces filtres",
+    "delete": "Supprimer le conteneur",
+    "deleteTitle": "Supprimer {{name}} ?"
+  },
+  "asset": {
+    "title": "Équipement",
+    "notFoundTitle": "Cet équipement n’existe plus",
+    "notFoundDescription": "Il a peut-être été supprimé, ou le lien est erroné.",
+    "backToServers": "Retour aux serveurs"
+  },
+  "columns": {
+    "status": "État",
+    "name": "Nom",
+    "kind": "Type",
+    "primaryIp": "IP principale",
+    "location": "Site",
+    "host": "Hôte",
+    "specs": "Caractéristiques",
+    "usage": "Charge",
+    "traffic": "Trafic",
+    "agent": "Agent",
+    "tags": "Tags",
+    "source": "Source"
+  },
+  "views": {
+    "label": "Présentation",
+    "table": "Tableau",
+    "cards": "Cartes",
+    "tree": "Arborescence par site"
+  },
+  "filters": {
+    "label": "Filtres",
+    "status": "Filtrer par état",
+    "location": "Filtrer par site",
+    "anyLocation": "Tous les sites",
+    "searchLocations": "Rechercher un site",
+    "noLocations": "Aucun site correspondant",
+    "tag": "Filtrer par tag",
+    "anyTag": "Tous les tags",
+    "searchTags": "Rechercher un tag",
+    "noTags": "Aucun tag correspondant",
+    "tagCount_one": "{{count}} équipement",
+    "tagCount_many": "{{count}} équipements",
+    "tagCount_other": "{{count}} équipements",
+    "source": "Filtrer par source",
+    "anySource": "Toutes les sources"
+  },
+  "empty": {
+    "filteredHint": "Essayez une autre recherche ou retirez un filtre.",
+    "installAgent": "Installer un agent"
+  },
+  "source": {
+    "manual": "Manuel",
+    "agent": "Agent",
+    "proxmox": "Proxmox",
+    "withState": "{{source}} · {{state}}",
+    "hint": {
+      "manual": "Saisi à la main",
+      "agent": "Remonté par l’agent InfraDash",
+      "proxmox": "Découvert par l’intégration Proxmox"
+    }
+  },
+  "discoveredState": {
+    "running": "en marche",
+    "stopped": "arrêté",
+    "paused": "en pause",
+    "exited": "terminé",
+    "created": "créé",
+    "restarting": "en redémarrage",
+    "dead": "hors service",
+    "missing": "introuvable"
+  },
+  "subtypes": {
+    "dedicated": "Dédié",
+    "baremetal": "Bare metal",
+    "nas": "NAS",
+    "backup": "Sauvegarde",
+    "other": "Autre",
+    "vps": "VPS",
+    "vds": "VDS",
+    "vm": "VM QEMU",
+    "lxc": "Conteneur LXC",
+    "docker": "Docker",
+    "podman": "Podman"
+  },
+  "hypervisors": {
+    "proxmox": "Proxmox VE",
+    "esxi": "VMware ESXi",
+    "hyperv": "Hyper-V",
+    "kvm": "KVM / libvirt",
+    "xen": "Xen / XCP-ng",
+    "other": "Autre"
+  },
+  "agent": {
+    "none": "Pas d’agent"
+  },
+  "live": {
+    "cpuShort": "CPU",
+    "ramShort": "RAM",
+    "diskShort": "Disque",
+    "cpuUsage": "Utilisation CPU",
+    "memoryUsage": "Utilisation mémoire",
+    "inbound": "Entrant",
+    "outbound": "Sortant"
+  },
+  "specs": {
+    "kind": "Type",
+    "hostname": "Nom d’hôte",
+    "primaryIp": "IP principale",
+    "os": "Système d’exploitation",
+    "cpu": "Modèle de CPU",
+    "coresLabel": "Cœurs CPU",
+    "cores_one": "{{count}} cœur",
+    "cores_many": "{{count}} cœurs",
+    "cores_other": "{{count}} cœurs",
+    "memory": "Mémoire",
+    "disk": "Disque",
+    "bandwidth": "Capacité du lien",
+    "provider": "Fournisseur",
+    "hypervisor": "Hyperviseur",
+    "image": "Image",
+    "externalRef": "Référence externe",
+    "created": "Ajouté",
+    "updated": "Dernière mise à jour",
+    "location": "Site",
+    "hostChain": "Hébergé sur",
+    "children": "Héberge"
+  },
+  "card": {
+    "children_one": "{{count}} invité",
+    "children_many": "{{count}} invités",
+    "children_other": "{{count}} invités"
+  },
+  "tree": {
+    "label": "Équipements par site",
+    "hint": "Flèches pour naviguer, Entrée pour ouvrir.",
+    "expandAll": "Tout déplier",
+    "collapseAll": "Tout replier",
+    "unassigned": "Sans site",
+    "assetCount_one": "{{count}} équipement",
+    "assetCount_many": "{{count}} équipements",
+    "assetCount_other": "{{count}} équipements",
+    "empty": "Rien à afficher pour l’instant",
+    "emptyFiltered": "Aucun équipement ne correspond à ces filtres"
+  },
+  "form": {
+    "editTitle": "Modifier {{name}}",
+    "editDescription": "Les modifications s’appliquent immédiatement.",
+    "createDescription": {
+      "server": "Une machine physique ou dédiée. Vous pourrez ensuite y ajouter des VM et des conteneurs.",
+      "vm": "Une machine virtuelle hébergée sur l’un de vos serveurs.",
+      "container": "Un conteneur qui tourne sur un serveur ou une machine virtuelle."
+    },
+    "discoveredHint": "Remonté par la découverte : lecture seule.",
+    "sections": {
+      "identity": "Identité",
+      "placement": "Emplacement",
+      "hardware": "Matériel et système",
+      "access": "Réseau, accès et coût",
+      "organisation": "Organisation"
+    },
+    "kind": "Type",
+    "name": "Nom",
+    "hostname": "Nom d’hôte",
+    "subtype": "Catégorie",
+    "none": "Non renseigné",
+    "location": "Site",
+    "locationHint": "Les VM et conteneurs de ce serveur en héritent.",
+    "parent": {
+      "vm": "Serveur hôte",
+      "container": "Hôte",
+      "placeholder": {
+        "vm": "Choisir un serveur",
+        "container": "Choisir un serveur ou une VM"
+      }
+    },
+    "parentHint": "Le site est hérité de l’hôte.",
+    "cpuCores": "Cœurs CPU",
+    "coresUnit": "cœurs",
+    "cpuModel": "Modèle de CPU",
+    "memory": "Mémoire",
+    "disk": "Disque",
+    "os": "Système d’exploitation",
+    "hypervisor": "Hyperviseur",
+    "image": "Image",
+    "provider": "Fournisseur",
+    "bandwidth": "Capacité du lien",
+    "bandwidthHint": "Sert au calcul de l’utilisation de la bande passante et aux alertes.",
+    "managementUrl": "URL d’administration",
+    "managementUrlHint": "Lien IPMI, hyperviseur ou panneau. N’y mettez jamais d’identifiants.",
+    "monthlyCost": "Coût mensuel",
+    "currency": "Devise",
+    "tags": "Tags",
+    "tagsHint": "Minuscules, chiffres et . _ : -",
+    "attributes": "Attributs personnalisés",
+    "attributesHint": "Jusqu’à 50 paires clé/valeur (n° de contrat, unité de baie…).",
+    "description": "Description",
+    "maintenance": "Mode maintenance",
+    "maintenanceHint": "Suspend les alertes et affiche l’équipement en maintenance.",
+    "placeholders": {
+      "name": {
+        "server": "pve-par-01",
+        "vm": "web-01",
+        "container": "nginx"
+      },
+      "hostname": "pve-par-01.example.net",
+      "cpuModel": "AMD EPYC 7443P",
+      "os": "Debian 12",
+      "image": "nginx:1.27-alpine",
+      "provider": "OVHcloud, Hetzner…",
+      "attributeKey": "baie",
+      "attributeValue": "B12-U24"
+    }
+  },
+  "validation": {
+    "serverNoParent": "Un serveur ne peut pas avoir d’hôte.",
+    "parentRequired": {
+      "vm": "Choisissez le serveur qui héberge cette VM.",
+      "container": "Choisissez le serveur ou la VM qui exécute ce conteneur."
+    },
+    "parentKind": {
+      "vm": "Une VM doit tourner sur un serveur.",
+      "container": "Un conteneur doit tourner sur un serveur ou une VM."
+    },
+    "currencyRequired": "Choisissez la devise du coût.",
+    "countryCode": "Utilisez un code pays à deux lettres (FR, DE, US…).",
+    "monitorHost": "Saisissez un nom d’hôte ou une adresse IP, sans chemin ni espace.",
+    "subnetRequired": "Choisissez un sous-réseau."
+  },
+  "toast": {
+    "created": "{{name}} ajouté",
+    "updated": "{{name}} enregistré",
+    "deleted": "{{name}} supprimé",
+    "maintenanceOn": "{{name}} est en maintenance",
+    "maintenanceOff": "{{name}} n’est plus en maintenance"
+  },
+  "header": {
+    "statusSince": "modifié <ago></ago>",
+    "noStatusChange": "Aucun changement d’état enregistré"
+  },
+  "actions": {
+    "edit": "Modifier",
+    "delete": "Supprimer…",
+    "more": "Plus d’actions",
+    "copyId": "Copier l’identifiant",
+    "openManagement": "Ouvrir la console",
+    "installAgent": "Installer l’agent",
+    "startMaintenance": "Passer en maintenance",
+    "endMaintenance": "Terminer la maintenance"
+  },
+  "delete": {
+    "description": "Cette action est définitive.",
+    "children_one": "{{count}} VM ou conteneur hébergé sera aussi supprimé.",
+    "children_many": "Ses {{count}} VM et conteneurs hébergés seront aussi supprimés.",
+    "children_other": "Ses {{count}} VM et conteneurs hébergés seront aussi supprimés.",
+    "addresses": "Ses adresses IP seront libérées.",
+    "history": "Ses métriques, interfaces et rattachements de sondes sont effacés."
+  },
+  "installAgent": {
+    "title": "Installer l’agent sur {{name}}",
+    "description": "L’agent remonte les métriques en direct, les interfaces, les disques, les VM et les conteneurs.",
+    "step1": "Générez un jeton d’enrôlement à usage unique pour cet équipement (valable 24 heures).",
+    "step2": "Lancez la commande d’installation sur la machine en root, ou avec un utilisateur autorisé à utiliser sudo.",
+    "step3": "L’agent s’enrôle, se rattache à cet équipement et commence ses remontées.",
+    "generate": "Générer la commande",
+    "shownOnce": "Ces commandes contiennent un jeton secret. Copiez-les maintenant : elles ne seront plus affichées.",
+    "standard": "Installation",
+    "premium": "Installation avec l’assistant interactif",
+    "copyCommand": "Copier la commande",
+    "tokenPrivacy": "Le jeton parvient à l’installateur par son entrée standard, jamais en ligne de commande : les autres utilisateurs de la machine ne peuvent pas le voir dans la liste des processus.",
+    "singleUse": "usage unique",
+    "expires": "expire {{when}}",
+    "done": "C’est copié"
+  },
+  "tabs": {
+    "label": "Sections de l’équipement",
+    "overview": "Vue d’ensemble",
+    "metrics": "Métriques",
+    "children": "Invités",
+    "network": "Réseau",
+    "storage": "Stockage",
+    "backups": "Sauvegardes",
+    "monitoring": "Supervision"
+  },
+  "overview": {
+    "live": {
+      "title": "Charge en direct",
+      "updated": "Mis à jour",
+      "load": "Charge (1 min)",
+      "uptime": "En ligne depuis",
+      "inStatus": "Dans cet état depuis",
+      "emptyTitle": "Pas de métriques en direct",
+      "emptyDescription": "Le CPU, la mémoire et le trafic en direct proviennent de l’agent InfraDash ou de l’intégration Proxmox."
+    },
+    "specs": "Caractéristiques",
+    "interfaces": "Interfaces réseau",
+    "filesystems": "Systèmes de fichiers",
+    "reportedAt": "Remonté",
+    "placement": "Emplacement",
+    "noLocation": "Aucun site",
+    "agent": {
+      "title": "Agent",
+      "version": "Version",
+      "lastSeen": "Dernier contact",
+      "manage": "Gérer dans Agents",
+      "none": "Aucun agent ne remonte encore pour cet équipement."
+    },
+    "cost": {
+      "title": "Coût",
+      "perMonth": "par mois",
+      "perYear": "{{value}} par an"
+    },
+    "notes": "Notes",
+    "attributes": "Attributs personnalisés"
+  },
+  "interfaces": {
+    "name": "Interface",
+    "state": "État",
+    "up": "Active",
+    "down": "Inactive",
+    "addresses": "Adresses",
+    "mac": "MAC",
+    "speed": "Débit",
+    "uplink": "Sortie",
+    "virtual": "Virtuelle"
+  },
+  "metrics": {
+    "description": "Historique remonté par l’agent, moyenné par intervalle.",
+    "cpu": "CPU",
+    "memory": "Mémoire",
+    "memoryTotal": "sur {{value}}",
+    "disk": "Utilisation du disque",
+    "load": "Charge moyenne (1 min)",
+    "network": "Trafic réseau",
+    "emptyTitle": "Aucune métrique sur cette période",
+    "emptyDescription": "Les métriques apparaissent dès qu’un agent remonte pour cet équipement."
+  },
+  "children": {
+    "title": "Invités",
+    "description_one": "{{count}} VM ou conteneur hébergé ici.",
+    "description_many": "{{count}} VM et conteneurs hébergés ici.",
+    "description_other": "{{count}} VM et conteneurs hébergés ici.",
+    "emptyTitle": "Rien n’est hébergé ici pour l’instant",
+    "emptyDescription": {
+      "server": "Les VM et conteneurs de ce serveur apparaissent ici.",
+      "vm": "Les conteneurs de cette VM apparaissent ici.",
+      "container": "Un conteneur n’héberge pas d’autres équipements."
+    }
+  },
+  "network": {
+    "addresses": "Adresses IP",
+    "address": "Adresse",
+    "primaryBadge": "Principale",
+    "subnet": "Sous-réseau",
+    "noSubnet": "Hors sous-réseaux connus",
+    "interface": "Interface",
+    "dnsName": "Nom DNS",
+    "emptyTitle": "Aucune adresse IP",
+    "emptyDescription": "Attribuez la prochaine adresse libre d’un sous-réseau, ou laissez l’agent les remonter.",
+    "allocate": "Attribuer une IP",
+    "allocateTitle": "Attribuer une adresse IP",
+    "allocateDescription": "Prend la prochaine adresse libre du sous-réseau pour {{name}}.",
+    "subnetPlaceholder": "Choisir un sous-réseau",
+    "subnetSearch": "Rechercher un sous-réseau",
+    "noSubnets": "Aucun sous-réseau correspondant",
+    "subnetUsage": "{{free}} libres · {{used}} utilisés",
+    "status": "État",
+    "dnsPlaceholder": "web-01.example.net",
+    "addressDescription": "Description",
+    "primary": "Adresse principale",
+    "primaryHint": "Affichée comme IP principale de l’équipement.",
+    "allocated": "{{address}} attribuée à {{name}}",
+    "bandwidth": "Bande passante",
+    "average": "Moyenne",
+    "peak": "Pic",
+    "p95": "95e centile",
+    "transferred": "Volume transféré",
+    "in": "Entrant",
+    "out": "Sortant",
+    "p95In": "p95 entrant {{value}}",
+    "p95Out": "p95 sortant {{value}}"
+  },
+  "storage": {
+    "pools": "Pools de stockage hébergés",
+    "poolsDescription": "Pools fournis par cet équipement.",
+    "noPools": "Cet équipement n’héberge aucun pool de stockage",
+    "shared": "Partagé",
+    "allocations_one": "{{count}} allocation",
+    "allocations_many": "{{count}} allocations",
+    "allocations_other": "{{count}} allocations",
+    "consumed": "Disques et allocations",
+    "consumedDescription": "Espace utilisé par cet équipement sur les pools de stockage.",
+    "noAllocations": "Aucune allocation sur un pool",
+    "allocation": "Allocation",
+    "pool": "Pool",
+    "size": "Taille"
+  },
+  "backups": {
+    "title": "Tâches de sauvegarde",
+    "description": "Tâches qui protègent cet équipement et leur dernier résultat.",
+    "job": "Tâche",
+    "target": "Cible",
+    "schedule": "Planification",
+    "lastRun": "Dernière exécution",
+    "lastStatus": "Dernier résultat",
+    "size": "Taille",
+    "disabled": "Désactivée",
+    "emptyTitle": "Non sauvegardé",
+    "emptyDescription": "Aucune tâche de sauvegarde ne protège encore cet équipement."
+  },
+  "monitoring": {
+    "monitors": "Sondes",
+    "description": "Vérifications effectuées par InfraDash sur cet équipement.",
+    "monitor": "Sonde",
+    "type": "Type",
+    "uptime24h": "Dispo. 24 h",
+    "uptime7d": "Dispo. 7 j",
+    "latency": "Latence",
+    "ms": "{{value}} ms",
+    "lastCheck": "Dernière vérification",
+    "emptyTitle": "Aucune sonde",
+    "emptyDescription": "Ajoutez une vérification pour être alerté quand cet équipement ne répond plus.",
+    "quickTitle": "Ajouter une sonde",
+    "quickDescription": "La vérification démarre immédiatement.",
+    "name": "Nom",
+    "defaultName": "Ping {{name}}",
+    "target": "Hôte ou IP",
+    "url": "URL",
+    "port": "Port",
+    "interval": "Intervalle",
+    "intervals": {
+      "30": "Toutes les 30 secondes",
+      "60": "Toutes les minutes",
+      "300": "Toutes les 5 minutes"
+    },
+    "types": {
+      "icmp": "Ping (ICMP)",
+      "tcp": "Port TCP",
+      "http": "HTTP(S)"
+    },
+    "typeHints": {
+      "icmp": "L’hôte est-il joignable ?",
+      "tcp": "Un port accepte-t-il les connexions ?",
+      "http": "Une URL répond-elle comme prévu ?"
+    },
+    "add": "Ajouter la sonde",
+    "created": "Sonde {{name}} créée",
+    "events": "Historique des états",
+    "allEvents": "Tous les événements",
+    "noEvents": "Aucun changement d’état",
+    "noReason": "Pas de détail",
+    "to": "vers"
+  },
+  "locations": {
+    "title": "Sites",
+    "description": "Datacenters, bureaux et homelabs où se trouve votre matériel.",
+    "add": "Ajouter un site",
+    "search": "Rechercher un site",
+    "emptyTitle": "Aucun site pour l’instant",
+    "emptyDescription": "Les sites regroupent vos serveurs par emplacement et alimentent la topologie et l’arborescence.",
+    "emptyFiltered": "Aucun site ne correspond à cette recherche",
+    "noPlace": "Adresse non renseignée",
+    "assetCount_one": "<n>{{count}}</n> équipement",
+    "assetCount_many": "<n>{{count}}</n> équipements",
+    "assetCount_other": "<n>{{count}}</n> équipements",
+    "assetsColumn": "Équipements",
+    "place": "Ville",
+    "actions": "Actions",
+    "actionsFor": "Actions pour {{name}}",
+    "editTitle": "Modifier {{name}}",
+    "formDescription": "Les serveurs placés ici le transmettent à leurs VM et conteneurs.",
+    "name": "Nom",
+    "kind": "Type",
+    "provider": "Fournisseur",
+    "city": "Ville",
+    "country": "Pays",
+    "countryHint": "Code ISO",
+    "address": "Adresse",
+    "notes": "Notes",
+    "placeholders": {
+      "name": "Paris – DC1",
+      "provider": "Equinix, OVHcloud, maison…"
+    },
+    "delete": "Supprimer le site",
+    "deleteTitle": "Supprimer {{name}} ?",
+    "deleteEmpty": "Aucun équipement n’est placé ici.",
+    "deleteWithAssets_one": "{{count}} équipement est placé ici : il est conservé, sans site.",
+    "deleteWithAssets_many": "{{count}} équipements sont placés ici : ils sont conservés, sans site.",
+    "deleteWithAssets_other": "{{count}} équipements sont placés ici : ils sont conservés, sans site.",
+    "toast": {
+      "created": "{{name}} ajouté",
+      "updated": "{{name}} enregistré",
+      "deleted": "{{name}} supprimé"
+    }
+  }
+}

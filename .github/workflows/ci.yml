@@ -1,0 +1,187 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NODE_VERSION: "26"
+  PNPM_VERSION: "12.24.0"
+
+jobs:
+  go:
+    name: Go (gofmt, vet, build, test -race)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      # Each test package creates (and drops) its own database on this server.
+      INFRADASH_TEST_DATABASE_URL: postgres://postgres:test@127.0.0.1:5432/postgres?sslmode=disable
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: gofmt
+        run: |
+          out=$(gofmt -l cmd internal pkg deploy)
+          if [ -n "$out" ]; then
+            echo "::error::gofmt needed on:"
+            echo "$out"
+            exit 1
+          fi
+
+      - name: go vet
+        run: go vet ./...
+
+      - name: Build (host)
+        run: go build ./...
+
+      - name: Cross-build agent and installer (static linux/arm64)
+        run: CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build ./cmd/...
+
+      - name: go test -race (with PostgreSQL)
+        run: go test -race -count=1 ./...
+
+  web:
+    name: Web (typecheck, lint, format, test, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Format
+        run: pnpm format:check
+
+      - name: Test
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+  shellcheck:
+    name: ShellCheck (install.sh)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: shellcheck deploy/install.sh
+        run: |
+          shellcheck --version
+          shellcheck --shell=bash deploy/install.sh
+
+  docker:
+    name: Docker image (multi-arch build + compose smoke test)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: docker/setup-buildx-action@v4
+
+      # Every build stage cross-compiles on the runner's platform, so the arm64
+      # image needs no QEMU emulation.
+      - name: Build linux/amd64 + linux/arm64
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: false
+          build-args: |
+            VERSION=ci-${{ github.sha }}
+            REVISION=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Load linux/amd64 for the smoke test
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64
+          load: true
+          tags: infradash:ci
+          build-args: |
+            VERSION=ci-${{ github.sha }}
+            REVISION=${{ github.sha }}
+          cache-from: type=gha
+
+      - name: Smoke test (docker compose)
+        working-directory: deploy
+        run: |
+          docker run --rm infradash:ci --version
+          cp .env.example .env
+          sed -i \
+            -e "s|^INFRADASH_SECRET_KEY=.*|INFRADASH_SECRET_KEY=$(openssl rand -base64 32)|" \
+            -e "s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$(openssl rand -hex 32)|" \
+            -e "s|^INFRADASH_IMAGE=.*|INFRADASH_IMAGE=infradash:ci|" \
+            -e "s|^INFRADASH_PUBLISH=.*|INFRADASH_PUBLISH=127.0.0.1:8080|" \
+            .env
+          docker compose up -d --no-build --wait --wait-timeout 180
+          curl -fsS http://127.0.0.1:8080/readyz
+          curl -fsS http://127.0.0.1:8080/api/v1/setup/status
+          curl -fsS http://127.0.0.1:8080/api/agent/v1/download/checksums.txt
+          curl -fsS -o /dev/null http://127.0.0.1:8080/install.sh
+          docker compose logs infradash | grep -q "Setup token:"
+
+      - name: Compose logs
+        if: failure()
+        working-directory: deploy
+        run: docker compose logs
+
+      - name: Tear down
+        if: always()
+        working-directory: deploy
+        run: docker compose down -v || true

@@ -1,0 +1,16 @@
+{"data":{
+ "agent":"enabled=1,fstrim_cloned_disks=1",
+ "bios":"ovmf",
+ "cores":2,
+ "digest":"9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b",
+ "efidisk0":"local-lvm:vm-101-disk-0,efitype=4m,pre-enrolled-keys=1,size=4M",
+ "machine":"pc-q35-9.0",
+ "memory":"current=4096",
+ "name":"win-srv",
+ "net0":"model=virtio,macaddr=bc:24:11:9e:00:65,bridge=vmbr0",
+ "ostype":"win11",
+ "sata0":"local-lvm:vm-101-disk-1,size=80G",
+ "sata1":"/dev/disk/by-id/ata-WDC_WD40EFRX-68N32N0_WD-WCC7K1234567,size=3907018584K",
+ "sockets":1,
+ "tpmstate0":"local-lvm:vm-101-disk-2,size=4M,version=v2.0"
+}}

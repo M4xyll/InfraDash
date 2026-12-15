@@ -1,0 +1,153 @@
+{
+  "ddos": {
+    "title": "Anti-DDoS",
+    "description": "Attaques signalées par vos fournisseurs de mitigation et adresses IP protégées."
+  },
+  "kpi": {
+    "active": "Attaques en cours",
+    "activeHint": "En cours de mitigation",
+    "activeNone": "Rien en cours",
+    "last24h": "Dernières 24 heures",
+    "last30d": "30 derniers jours",
+    "attacks": "attaques",
+    "protected": "IP protégées",
+    "protectedHint": "Couvertes par un fournisseur",
+    "underAttack": "IP attaquées",
+    "underAttackHint": "Ciblées en ce moment",
+    "underAttackNone": "Aucune ciblée",
+    "maxPeak": "Pic maximal",
+    "maxPeakHint": "Sur les 30 derniers jours"
+  },
+  "active": {
+    "title_one": "{{count}} attaque en cours",
+    "title_many": "{{count}} attaques en cours",
+    "title_other": "{{count}} attaques en cours",
+    "none": "Aucune attaque en cours",
+    "lastAttack": "Dernière attaque",
+    "neverAttacked": "Aucune attaque signalée pour l'instant."
+  },
+  "timeline": {
+    "title": "30 derniers jours",
+    "description": "Attaques par jour et pic le plus élevé de chaque jour.",
+    "summary": "{{attacks}} sur {{days}}, pic maximal {{peak}}",
+    "summaryNoPeak": "{{attacks}} sur {{days}}",
+    "attackCount_one": "{{count}} attaque",
+    "attackCount_many": "{{count}} attaques",
+    "attackCount_other": "{{count}} attaques",
+    "dayCount_one": "{{count}} jour",
+    "dayCount_many": "{{count}} jours",
+    "dayCount_other": "{{count}} jours",
+    "none": "Aucune attaque sur les 30 derniers jours",
+    "attacks": "Attaques",
+    "peak": "Pic",
+    "aria": "Nombre d'attaques par jour sur les 30 derniers jours, et pic de trafic quotidien"
+  },
+  "providers": {
+    "title": "Fournisseurs",
+    "description": "La source des données d'attaque.",
+    "manage": "Gérer les fournisseurs",
+    "synced": "synchronisé",
+    "neverSynced": "jamais synchronisé",
+    "none": "Aucun fournisseur connecté.",
+    "types": {
+      "ddos_ovh": "OVHcloud",
+      "ddos_generic_http": "API HTTP",
+      "ddos_webhook": "Webhook"
+    }
+  },
+  "events": {
+    "title": "Historique des attaques",
+    "description": "Chaque événement signalé par vos fournisseurs, du plus récent au plus ancien. Sélectionnez une ligne pour voir le détail.",
+    "status": "Statut",
+    "ip": "IP ciblée",
+    "target": "Cible",
+    "asset": "Équipement",
+    "vector": "Vecteur",
+    "peak": "Pic",
+    "peakBps": "Débit maximal",
+    "peakPps": "Paquets max.",
+    "started": "Début",
+    "ended": "Fin",
+    "duration": "Durée",
+    "provider": "Fournisseur",
+    "unknownVector": "Vecteur inconnu",
+    "noAsset": "Aucun équipement lié",
+    "openDetails": "Détail de l'attaque sur {{ip}}",
+    "empty": "Aucune attaque signalée",
+    "emptyHint": "Les attaques apparaissent ici dès qu'un fournisseur en signale une.",
+    "noMatch": "Aucune attaque ne correspond à ces filtres",
+    "noMatchHint": "Élargissez la période ou retirez un filtre."
+  },
+  "filters": {
+    "label": "Filtres",
+    "status": "Filtrer par statut",
+    "ip": "Filtrer par IP",
+    "asset": "Filtrer par équipement",
+    "anyAsset": "Tous les équipements",
+    "provider": "Filtrer par fournisseur",
+    "anyProvider": "Tous les fournisseurs"
+  },
+  "detail": {
+    "title": "Attaque sur {{ip}}",
+    "loading": "Attaque",
+    "ongoing": "En cours",
+    "externalId": "Référence du fournisseur",
+    "id": "Identifiant InfraDash",
+    "details": "Détails du fournisseur",
+    "noDetails": "Le fournisseur n'a pas envoyé de détails supplémentaires.",
+    "copyDetails": "Copier les détails"
+  },
+  "ips": {
+    "title": "IP protégées",
+    "description": "Adresses couvertes par vos fournisseurs et leur mode de mitigation.",
+    "filter": "Filtrer les IP protégées",
+    "all": "Toutes",
+    "onlyUnderAttack": "Attaquées",
+    "ip": "Adresse IP",
+    "state": "État",
+    "underAttack": "Attaquée",
+    "calm": "Normal",
+    "mitigation": "Mitigation",
+    "updated": "Mise à jour",
+    "empty": "Aucune IP protégée signalée",
+    "emptyHint": "Les fournisseurs listent les IP qu'ils protègent après leur première synchronisation.",
+    "noneUnderAttack": "Aucune IP n'est attaquée"
+  },
+  "mitigation": {
+    "auto": "Automatique",
+    "autoHint": "Le filtrage démarre à la détection d'une attaque",
+    "permanent": "Permanente",
+    "permanentHint": "Le trafic est toujours filtré",
+    "off": "Désactivée",
+    "offHint": "Cette IP n'est pas filtrée",
+    "unknown": "Inconnue",
+    "unknownHint": "Le fournisseur n'a pas indiqué de mode"
+  },
+  "units": {
+    "pps": "pps"
+  },
+  "toast": {
+    "started": "Attaque détectée sur {{ip}}",
+    "ended": "Attaque sur {{ip}} terminée"
+  },
+  "empty": {
+    "title": "Connectez un fournisseur de mitigation",
+    "description": "InfraDash ne filtre pas le trafic lui-même : il collecte les attaques détectées par votre fournisseur anti-DDoS et les affiche à côté de vos serveurs.",
+    "connect": "Connecter un fournisseur",
+    "askAdmin": "Demandez à un administrateur de connecter un fournisseur dans Intégrations.",
+    "options": {
+      "ovh": {
+        "title": "OVHcloud",
+        "description": "Lit les attaques et les modes de mitigation depuis l'API OVHcloud."
+      },
+      "http": {
+        "title": "N'importe quelle API HTTP",
+        "description": "Interroge un point d'accès JSON et associe ses champs aux attaques."
+      },
+      "webhook": {
+        "title": "Webhook",
+        "description": "Votre fournisseur ou un script envoie des événements signés à InfraDash."
+      }
+    }
+  }
+}

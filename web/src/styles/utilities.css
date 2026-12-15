@@ -1,0 +1,102 @@
+/*
+ * Custom utilities. Each one encodes a design decision so feature code never
+ * re-implements it with arbitrary values.
+ */
+
+/* Layering scale (tokens.css). */
+@utility z-raised {
+  z-index: var(--z-raised);
+}
+@utility z-sticky {
+  z-index: var(--z-sticky);
+}
+@utility z-header {
+  z-index: var(--z-header);
+}
+@utility z-sidebar {
+  z-index: var(--z-sidebar);
+}
+@utility z-overlay {
+  z-index: var(--z-overlay);
+}
+@utility z-modal {
+  z-index: var(--z-modal);
+}
+@utility z-popover {
+  z-index: var(--z-popover);
+}
+@utility z-toast {
+  z-index: var(--z-toast);
+}
+@utility z-tooltip {
+  z-index: var(--z-tooltip);
+}
+
+/* Display type: Archivo opened up to a semi-expanded width for titles. */
+@utility font-display {
+  font-stretch: 112%;
+  letter-spacing: var(--tracking-display);
+  font-weight: 620;
+}
+
+/* Metrics: tabular figures, lining numerals. */
+@utility numeric {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings:
+    'tnum' 1,
+    'lnum' 1;
+}
+
+/* The graticule: the faint plotting grid behind InfraDash surfaces. */
+@utility bg-graticule {
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--c-grid-dot) 1px, transparent 1.4px),
+    linear-gradient(to right, var(--c-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--c-grid-line) 1px, transparent 1px);
+  background-size:
+    24px 24px,
+    96px 96px,
+    96px 96px;
+  background-position:
+    -1px -1px,
+    -1px -1px,
+    -1px -1px;
+}
+
+/* Fades the graticule away from the top edge so content stays calm. */
+@utility mask-fade-down {
+  mask-image: linear-gradient(to bottom, black 0%, rgb(0 0 0 / 0.6) 35%, transparent 85%);
+}
+
+@utility mask-fade-radial {
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 10%, transparent 75%);
+}
+
+/* Skeleton shimmer. */
+@utility skeleton {
+  background-color: var(--c-surface-2);
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in oklab, var(--c-fg) 6%, transparent) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* Hide scrollbars on horizontally scrolling chip rows while keeping scroll. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Panel: the standard bordered surface (cards, tables, sections). */
+@utility panel {
+  background-color: var(--c-surface-1);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--sh-sm);
+}

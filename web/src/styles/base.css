@@ -1,0 +1,108 @@
+@layer base {
+  html {
+    background-color: var(--c-bg);
+    color: var(--c-fg);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100dvh;
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    background-color: var(--c-bg);
+    /* Archivo: slightly condensed body copy keeps dense tables breathable. */
+    font-stretch: 98%;
+    font-optical-sizing: auto;
+    /* Archivo's word space is narrow; open it slightly so labels stay legible. */
+    word-spacing: 0.06em;
+  }
+
+  #root {
+    isolation: isolate;
+    min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    letter-spacing: var(--tracking-tightish);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Monospace data (IPs, CIDRs, IDs, commands): Martian Mono, narrowed and
+     optically matched to the sans so it sits on the same line height. */
+  code,
+  kbd,
+  samp,
+  pre,
+  .font-mono {
+    font-stretch: 87.5%;
+    font-size-adjust: ex-height 0.5;
+    font-variant-ligatures: none;
+    word-spacing: normal;
+  }
+
+  ::selection {
+    background-color: var(--c-accent-soft);
+    color: var(--c-fg);
+  }
+
+  /* One refined focus ring for every focusable element. */
+  :focus-visible {
+    outline: 2px solid var(--c-focus);
+    outline-offset: 2px;
+    border-radius: var(--radius-xs);
+  }
+
+  :where(button, [role='button'], a) {
+    cursor: pointer;
+  }
+
+  :where(button:disabled, [aria-disabled='true']) {
+    cursor: not-allowed;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--c-fg-faint);
+    opacity: 1;
+  }
+
+  /* Thin, theme-aware scrollbars. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--c-line-strong) transparent;
+  }
+
+  /* Theme switch: change every colour in one frame (no cascading transitions). */
+  [data-theme-switching] *,
+  [data-theme-switching] *::before,
+  [data-theme-switching] *::after {
+    transition: none !important;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

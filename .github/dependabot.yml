@@ -1,0 +1,53 @@
+# Dependency updates. Every update is a reviewed pull request; CI (go test
+# -race, web checks, docker build) must pass before merging. Updates wait a
+# week after publication (supply-chain cool-down, like pnpm's
+# minimumReleaseAge) and minor/patch bumps are grouped to limit noise.
+version: 2
+
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      go-minor-patch:
+        update-types: [minor, patch]
+    labels: [dependencies, go]
+    open-pull-requests-limit: 10
+
+  - package-ecosystem: npm # pnpm lockfile
+    directory: /web
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      web-minor-patch:
+        update-types: [minor, patch]
+    labels: [dependencies, web]
+    open-pull-requests-limit: 10
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+    labels: [dependencies, ci]
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    labels: [dependencies, docker]

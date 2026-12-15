@@ -1,0 +1,83 @@
+# InfraDash with PostgreSQL, ready for production behind a reverse proxy.
+#
+#   cd deploy
+#   cp .env.example .env     # then fill in the two secrets (see the file)
+#   docker compose up -d
+#   docker compose logs infradash | grep "Setup token"
+#
+# Full guide: docs/deployment.md. Reverse proxy examples: deploy/caddy/,
+# deploy/nginx/. Back up the "pgdata" volume (pg_dump) AND the
+# INFRADASH_SECRET_KEY: stored secrets cannot be decrypted without it.
+
+name: infradash
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "5"
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: infradash
+      POSTGRES_DB: infradash
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deploy/.env (see .env.example)}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # No published port: only the infradash service reaches the database,
+    # over the private compose network.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U infradash -d infradash"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    security_opt:
+      - no-new-privileges:true
+    logging: *logging
+
+  infradash:
+    image: ${INFRADASH_IMAGE:-ghcr.io/infradash/infradash:latest}
+    # Without a published image (or with --build), compose builds from source.
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      INFRADASH_DATABASE_URL: postgres://infradash:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deploy/.env}@postgres:5432/infradash?sslmode=disable
+      INFRADASH_SECRET_KEY: ${INFRADASH_SECRET_KEY:?set INFRADASH_SECRET_KEY in deploy/.env (openssl rand -base64 32)}
+    ports:
+      # "8080:8080" listens on every interface. Behind a reverse proxy on the
+      # same host, set INFRADASH_PUBLISH=127.0.0.1:8080 in .env.
+      - ${INFRADASH_PUBLISH:-8080}:8080
+    # Hardening: the image runs as the distroless "nonroot" user (65532) and
+    # writes nothing to disk. ICMP monitors use unprivileged ICMP sockets,
+    # enabled for every group by ping_group_range below. NET_RAW (raw-socket
+    # fallback) only takes effect if the container is run as root: for the
+    # non-root user it stays in the bounding set, and no-new-privileges keeps
+    # it from ever being gained.
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_RAW
+    sysctls:
+      net.ipv4.ping_group_range: "0 2147483647"
+    security_opt:
+      - no-new-privileges:true
+    # The server drains requests and WebSockets within 20 s on SIGTERM.
+    stop_grace_period: 30s
+    logging: *logging
+
+volumes:
+  pgdata:

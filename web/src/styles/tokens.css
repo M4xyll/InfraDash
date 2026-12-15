@@ -1,0 +1,180 @@
+/*
+ * InfraDash design tokens: raw values per theme.
+ *
+ * Dark is the default (":root"); light overrides under [data-theme='light'].
+ * Components never use these variables directly: they use the Tailwind
+ * utilities generated from theme.css (bg-surface-1, text-fg-muted, text-up...).
+ *
+ * Contrast (WCAG 2.x) was checked for every text/surface pair:
+ *   dark : fg 15.5:1, fg-muted 8.3:1, fg-subtle 5.3:1 on surface-1; accent 9.5:1
+ *   light: fg 18.3:1, fg-muted 8.9:1, fg-subtle 5.4:1 on white;     accent 5.4:1
+ * Status inks reach >= 5:1 on surface-1 in both themes.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces: deep ink, layered from the plane (bg) up to floating menus. */
+  --c-bg: #070b11;
+  --c-surface-1: #0d131c;
+  --c-surface-2: #131a25;
+  --c-surface-3: #19212e;
+  --c-surface-inset: #0a0f17;
+  --c-overlay: rgb(3 6 10 / 0.72);
+
+  /* Lines */
+  --c-line-subtle: #19212d;
+  --c-line: #232d3b;
+  --c-line-strong: #34404f;
+
+  /* Text levels */
+  --c-fg: #e6ebf2;
+  --c-fg-muted: #a3aebf;
+  --c-fg-subtle: #7d899c;
+  --c-fg-faint: #566273;
+
+  /* Signature accent: "ion", a cool signal blue used sparingly. */
+  --c-accent: #5cc4f5;
+  --c-accent-hover: #7fd2f8;
+  --c-accent-fg: #03131d;
+  --c-accent-ink: #79cff7;
+  --c-accent-soft: rgb(92 196 245 / 0.12);
+  --c-accent-line: rgb(92 196 245 / 0.35);
+  --c-focus: #7fd2f8;
+
+  /* Destructive actions (solid buttons): white text >= 4.5:1. */
+  --c-danger: #e11d48;
+  --c-danger-hover: #be123c;
+  --c-danger-fg: #ffffff;
+
+  /* Status: ink (text/icons), solid (dots/bars), soft (tinted backgrounds). */
+  --c-up: #34d399;
+  --c-up-solid: #34d399;
+  --c-up-soft: rgb(52 211 153 / 0.12);
+  --c-down: #fb7185;
+  --c-down-solid: #f43f5e;
+  --c-down-soft: rgb(251 113 133 / 0.13);
+  --c-degraded: #fbbf24;
+  --c-degraded-solid: #f5b40e;
+  --c-degraded-soft: rgb(251 191 36 / 0.12);
+  --c-unknown: #94a3b8;
+  --c-unknown-solid: #7b8798;
+  --c-unknown-soft: rgb(148 163 184 / 0.12);
+  --c-maintenance: #a78bfa;
+  --c-maintenance-solid: #9a7af8;
+  --c-maintenance-soft: rgb(167 139 250 / 0.13);
+
+  /* Charts: validated categorical order (CVD-safe adjacent pairs, >= 3:1 on surface-1). */
+  --c-chart-1: #338ced;
+  --c-chart-2: #e76624;
+  --c-chart-3: #00a888;
+  --c-chart-4: #d28e05;
+  --c-chart-5: #e24d8b;
+  --c-chart-6: #0aac23;
+  --c-chart-7: #9887ef;
+  --c-chart-8: #eb6263;
+  --c-chart-grid: #1c2531;
+  --c-chart-axis: #3a4656;
+
+  /* Graticule texture */
+  --c-grid-dot: rgb(148 170 200 / 0.07);
+  --c-grid-line: rgb(148 170 200 / 0.045);
+
+  /* Elevation: dark surfaces rely on borders + a faint top highlight. */
+  --sh-xs: 0 1px 0 0 rgb(0 0 0 / 0.4);
+  --sh-sm: 0 1px 2px 0 rgb(0 0 0 / 0.45), inset 0 1px 0 0 rgb(255 255 255 / 0.025);
+  --sh-md:
+    0 8px 24px -6px rgb(0 0 0 / 0.6), 0 2px 6px -2px rgb(0 0 0 / 0.5),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.04);
+  --sh-lg:
+    0 24px 64px -12px rgb(0 0 0 / 0.75), 0 8px 20px -8px rgb(0 0 0 / 0.6),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.05);
+  --sh-highlight: inset 0 1px 0 0 rgb(255 255 255 / 0.04);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --c-bg: #eef1f5;
+  --c-surface-1: #ffffff;
+  --c-surface-2: #f6f8fa;
+  --c-surface-3: #ffffff;
+  --c-surface-inset: #f2f4f7;
+  --c-overlay: rgb(15 23 35 / 0.38);
+
+  --c-line-subtle: #e7ebf0;
+  --c-line: #d9dfe6;
+  --c-line-strong: #bfc7d2;
+
+  --c-fg: #0d1520;
+  --c-fg-muted: #404b5a;
+  --c-fg-subtle: #5f6b7b;
+  --c-fg-faint: #8b95a3;
+
+  --c-accent: #0b6fae;
+  --c-accent-hover: #095d93;
+  --c-accent-fg: #ffffff;
+  --c-accent-ink: #0a64a0;
+  --c-accent-soft: rgb(11 111 174 / 0.08);
+  --c-accent-line: rgb(11 111 174 / 0.35);
+  --c-focus: #0b6fae;
+
+  --c-danger: #e11d48;
+  --c-danger-hover: #be123c;
+  --c-danger-fg: #ffffff;
+
+  --c-up: #047857;
+  --c-up-solid: #10b981;
+  --c-up-soft: rgb(16 185 129 / 0.1);
+  --c-down: #be123c;
+  --c-down-solid: #e11d48;
+  --c-down-soft: rgb(225 29 72 / 0.08);
+  --c-degraded: #b45309;
+  --c-degraded-solid: #f59e0b;
+  --c-degraded-soft: rgb(245 158 11 / 0.12);
+  --c-unknown: #475569;
+  --c-unknown-solid: #94a3b8;
+  --c-unknown-soft: rgb(100 116 139 / 0.1);
+  --c-maintenance: #6d28d9;
+  --c-maintenance-solid: #8b5cf6;
+  --c-maintenance-soft: rgb(139 92 246 / 0.1);
+
+  --c-chart-1: #257de0;
+  --c-chart-2: #f47230;
+  --c-chart-3: #00b894;
+  --c-chart-4: #f2a600;
+  --c-chart-5: #ee7fac;
+  --c-chart-6: #008a17;
+  --c-chart-7: #6a4ce2;
+  --c-chart-8: #ec4647;
+  --c-chart-grid: #e9edf2;
+  --c-chart-axis: #c3cad3;
+
+  --c-grid-dot: rgb(40 60 90 / 0.1);
+  --c-grid-line: rgb(40 60 90 / 0.05);
+
+  --sh-xs: 0 1px 0 0 rgb(15 23 35 / 0.04);
+  --sh-sm: 0 1px 2px 0 rgb(15 23 35 / 0.06), 0 1px 1px 0 rgb(15 23 35 / 0.03);
+  --sh-md: 0 10px 28px -8px rgb(15 23 35 / 0.16), 0 3px 8px -3px rgb(15 23 35 / 0.08);
+  --sh-lg: 0 28px 70px -16px rgb(15 23 35 / 0.26), 0 10px 24px -10px rgb(15 23 35 / 0.14);
+  --sh-highlight: inset 0 1px 0 0 rgb(255 255 255 / 0.6);
+}
+
+:root {
+  /* Layering scale: use the z-* utilities from theme.css. */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 20;
+  --z-header: 30;
+  --z-sidebar: 35;
+  --z-overlay: 50;
+  --z-modal: 60;
+  --z-popover: 70;
+  --z-toast: 80;
+  --z-tooltip: 90;
+
+  /* Layout */
+  --sidebar-width: 15.5rem;
+  --sidebar-width-collapsed: 3.75rem;
+  --topbar-height: 3.25rem;
+}

@@ -1,0 +1,251 @@
+{
+  "monitors": {
+    "title": "Monitors",
+    "description": "Ping, TCP and HTTP checks that keep an eye on your services, and the health of the whole fleet.",
+    "listTitle": "Monitors",
+    "empty": "No monitors yet",
+    "emptyHint": "Add a ping, TCP or HTTP check to know the moment a service stops answering.",
+    "noMatch": "No monitors match these filters",
+    "noMatchHint": "Try another status, type or search term."
+  },
+  "monitor": {
+    "title": "Monitor",
+    "enabledFor": "Run checks for {{name}}"
+  },
+  "events": {
+    "title": "Status history",
+    "description": "Every status change of your assets and monitors, newest first.",
+    "empty": "No status changes yet",
+    "emptyHint": "Transitions appear here as soon as an asset or a monitor changes state.",
+    "noMatch": "No status changes match these filters",
+    "noMatchHint": "Widen the date range or remove a filter.",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "count_one": "{{formatted}} change",
+    "count_other": "{{formatted}} changes",
+    "new": "New",
+    "becomes": "changed to",
+    "noReason": "No reason given"
+  },
+  "summary": {
+    "assets": "Assets",
+    "monitors": "Monitors",
+    "agents": "Agents",
+    "manageAgents": "Manage"
+  },
+  "problems": {
+    "title": "Current problems",
+    "description": "Assets that are down or degraded, longest first.",
+    "count_one": "{{count}} asset needs attention",
+    "count_other": "{{count}} assets need attention",
+    "none": "All clear",
+    "noneHint": "No asset is down or degraded right now.",
+    "noReason": "No reason reported",
+    "since": "for {{duration}}"
+  },
+  "filters": {
+    "label": "Filters",
+    "search": "Search monitors",
+    "status": "Filter by status",
+    "type": "Filter by type",
+    "allTypes": "All types",
+    "asset": "Filter by asset",
+    "anyAsset": "Any asset",
+    "monitor": "Filter by monitor",
+    "anyMonitor": "Any monitor",
+    "searchMonitors": "Search monitors",
+    "noMonitors": "No matching monitors"
+  },
+  "dateRange": {
+    "presets": "Date range",
+    "any": "Any time",
+    "today": "Today",
+    "7d": "7 days",
+    "30d": "30 days",
+    "from": "From",
+    "to": "To"
+  },
+  "types": {
+    "icmp": {
+      "short": "ICMP",
+      "name": "Ping (ICMP)",
+      "description": "Is the host reachable?"
+    },
+    "tcp": {
+      "short": "TCP",
+      "name": "TCP port",
+      "description": "Does a port accept connections?"
+    },
+    "http": {
+      "short": "HTTP",
+      "name": "HTTP(S)",
+      "description": "Does a URL answer as expected?"
+    }
+  },
+  "table": {
+    "status": "Status",
+    "name": "Name",
+    "type": "Type",
+    "target": "Target",
+    "asset": "Asset",
+    "latency": "Latency",
+    "uptime": "Uptime",
+    "period24h": "24 h",
+    "period7d": "7 d",
+    "lastCheck": "Last check",
+    "never": "Never",
+    "enabled": "Active",
+    "actions": "Actions"
+  },
+  "actions": {
+    "add": "Add monitor",
+    "open": "Open details",
+    "edit": "Edit",
+    "delete": "Delete",
+    "menuFor": "More actions for {{name}}"
+  },
+  "check": {
+    "run": "Check now",
+    "runFor": "Check {{name}} now",
+    "ok": "Up · {{latency}}",
+    "failed": "Failed",
+    "rateLimited": "Wait a few seconds"
+  },
+  "toast": {
+    "created": "Monitor {{name}} created",
+    "updated": "Monitor {{name}} saved",
+    "deleted": "Monitor {{name}} deleted",
+    "paused": "{{name}} paused",
+    "resumed": "{{name}} resumed"
+  },
+  "delete": {
+    "title": "Delete {{name}}?",
+    "description": "The monitor stops running and its results and status history are deleted. This cannot be undone.",
+    "confirm": "Delete monitor"
+  },
+  "form": {
+    "createTitle": "Add a monitor",
+    "createDescription": "InfraDash runs the check from the server at the interval you choose.",
+    "editTitle": "Edit {{name}}",
+    "editDescription": "Changes apply from the next check.",
+    "submitCreate": "Add monitor",
+    "sections": {
+      "check": "What to check",
+      "http": "HTTP",
+      "httpHint": "What counts as a healthy response.",
+      "timing": "Timing",
+      "options": "Options"
+    },
+    "type": "Type",
+    "name": "Name",
+    "namePlaceholder": "e.g. Website, Database, Router",
+    "targetUrl": "URL",
+    "targetHost": "Host or IP address",
+    "targetHelp": {
+      "icmp": "A host name or an IPv4 / IPv6 address that answers ping.",
+      "tcp": "A host name or an IPv4 / IPv6 address.",
+      "http": "Full URL, starting with http:// or https://."
+    },
+    "targetPlaceholder": {
+      "icmp": "10.0.0.1",
+      "tcp": "db.example.lan",
+      "http": "https://example.com/health"
+    },
+    "port": "Port",
+    "method": "Method",
+    "expectedStatus": "Expected status",
+    "expectedStatusHelp": "Codes and ranges separated by commas, e.g. 200-299,301.",
+    "expectedStatusAccepts_one": "Accepts {{codes}} ({{formatted}} code).",
+    "expectedStatusAccepts_other": "Accepts {{codes}} ({{formatted}} codes).",
+    "examples": "Examples:",
+    "keyword": "Keyword",
+    "keywordHelp": "Optional: the response body must contain this text.",
+    "keywordHead": "HEAD responses have no body: switch to GET to search for a keyword.",
+    "keywordPlaceholder": "e.g. OK",
+    "verifyTls": "Verify TLS certificate",
+    "verifyTlsHelp": "Turn off only for self-signed certificates you trust.",
+    "interval": "Interval",
+    "intervalHelp": "Time between two checks (at least {{min}} s).",
+    "unitSeconds": "s",
+    "timeout": "Timeout",
+    "timeoutHelp": "A check slower than this fails.",
+    "threshold": "Failures before down",
+    "thresholdHelp": "Failed checks in a row ({{min}} to {{max}}). Avoids alerts on a single blip.",
+    "detection_one": "An outage is reported after the first failed check, about {{duration}} at worst.",
+    "detection_other": "An outage is reported after {{count}} failed checks in a row, one every {{interval}}: about {{duration}}.",
+    "asset": "Linked asset",
+    "assetHelp": "Optional: the asset turns down or degraded when this monitor fails.",
+    "assetPlaceholder": "No asset",
+    "enabled": "Active",
+    "enabledHelp": "Paused monitors keep their history but run no checks.",
+    "errors": {
+      "portRequired": "TCP checks need a port",
+      "targetUrl": "Enter a URL starting with http:// or https://",
+      "targetHost": "Enter a host name or an IP address (no http://)",
+      "timeoutTooLong": "The timeout cannot be longer than the interval",
+      "expectedStatusEmpty": "Enter at least one status code",
+      "expectedStatusTooLong": "Use at most 32 codes or ranges (128 characters)",
+      "expectedStatusSyntax": "Use codes like 200 or ranges like 200-299, separated by commas",
+      "expectedStatusRange": "Status codes go from 100 to 599",
+      "expectedStatusReversed": "A range must go from the lower code to the higher one"
+    }
+  },
+  "detail": {
+    "enabled": "Active",
+    "paused": "Paused",
+    "uptime": "Uptime",
+    "avgLatency": "Average latency",
+    "uptimeShort": "Uptime 24 h",
+    "uptime7d": "7 days:",
+    "lastCheck": "Last check",
+    "failures_one": "{{count}} failure in a row (down at {{threshold}})",
+    "failures_other": "{{count}} failures in a row (down at {{threshold}})",
+    "every": "Every {{interval}}",
+    "performance": "Performance",
+    "lastError": "Last error",
+    "events": "Status changes",
+    "eventsHint": "Latest transitions of this monitor.",
+    "allEvents_one": "View {{count}} change",
+    "allEvents_other": "View all {{count}}",
+    "noEvents": "No status change yet",
+    "noEventsHint": "Changes appear here when the monitor goes up or down.",
+    "configuration": "Configuration",
+    "thresholdValue_one": "{{count}} failed check",
+    "thresholdValue_other": "{{count}} failed checks in a row",
+    "created": "Created",
+    "updated": "Updated",
+    "yes": "Yes",
+    "no": "No",
+    "notFound": "Monitor not found",
+    "notFoundHint": "It may have been deleted.",
+    "backToList": "Back to monitors"
+  },
+  "availability": {
+    "title": "Availability",
+    "legendUp": "All checks passed",
+    "legendDown": "Failures",
+    "legendEmpty": "No data",
+    "now": "Now",
+    "noData": "no check in this period",
+    "bucket_one": "{{total}} check, {{failed}} failed ({{uptime}})",
+    "bucket_other": "{{total}} checks, {{failed}} failed ({{uptime}})",
+    "incidents_one": "{{count}} period with failures",
+    "incidents_other": "{{count}} periods with failures",
+    "noIncident": "No failure in this period",
+    "noChecks": "No check in this period",
+    "summary_one": "Availability, {{range}}: {{uptime}}, {{count}} period with failures. Use the arrow keys to inspect each period.",
+    "summary_other": "Availability, {{range}}: {{uptime}}, {{count}} periods with failures. Use the arrow keys to inspect each period."
+  },
+  "latency": {
+    "title": "Response time",
+    "description": "Passing checks only; failures appear as gaps.",
+    "series": "Latency",
+    "avg": "Avg",
+    "p95": "p95",
+    "max": "Max",
+    "p95Line": "p95 {{value}}",
+    "empty": "No successful check in this period",
+    "emptyHint": "Response times appear once the target answers.",
+    "aria": "Response time of the monitor, {{range}}"
+  }
+}

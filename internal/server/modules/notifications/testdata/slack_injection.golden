@@ -1,0 +1,42 @@
+{
+  "text": "🔴 &lt;b&gt;evil&lt;/b&gt; &amp; @everyone &lt;!channel&gt; is DOWN — agent offline",
+  "blocks": [
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "🔴 <b>evil</b> & @everyone <!channel> is DOWN",
+        "emoji": true
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "agent offline"
+      }
+    },
+    {
+      "type": "section",
+      "fields": [
+        {
+          "type": "mrkdwn",
+          "text": "*Server*\n&lt;b&gt;evil&lt;/b&gt; &amp; @everyone &lt;!channel&gt;"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*Previous status*\nup"
+        }
+      ]
+    },
+    {
+      "type": "context",
+      "elements": [
+        {
+          "type": "mrkdwn",
+          "text": "Home Lab · 2026-03-01 12:34:56 UTC"
+        }
+      ]
+    }
+  ]
+}

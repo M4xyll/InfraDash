@@ -1,0 +1,80 @@
+name: Bug report
+description: Something does not work as documented.
+labels: [bug, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug.
+        **Security vulnerabilities must not be reported here**: follow [SECURITY.md](../blob/main/SECURITY.md) instead.
+        Never paste tokens (`idt_…`, `ide_…`, `ida_…`), passwords, setup tokens or `INFRADASH_SECRET_KEY`.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to …
+        2. Click …
+        3. See …
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      multiple: true
+      options:
+        - Web UI
+        - Server / API
+        - Agent
+        - Installer (install.sh or premium TUI)
+        - Proxmox integration
+        - Anti-DDoS integration
+        - Notifications
+        - Docker image / compose
+        - Documentation
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: InfraDash version
+      description: "`infradash-server --version`, the version shown in the UI, or the image tag."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install
+    attributes:
+      label: Deployment
+      options:
+        - docker compose (deploy/docker-compose.yml)
+        - Docker image, other orchestration
+        - Binary + systemd
+        - Built from source
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser, OS/distribution of the server and agent hosts, Proxmox VE version, reverse proxy…
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Server logs (`docker compose logs infradash`), agent logs (`journalctl -u infradash-agent`) or `/var/log/infradash-installer.log`. Remove anything secret.
+      render: text

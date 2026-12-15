@@ -1,0 +1,30 @@
+# Allow-list: the build context only contains what the Dockerfile copies, so
+# secrets (.env, keys, .dev/), local builds and node_modules never reach it.
+*
+
+!go.mod
+!go.sum
+!cmd/
+!pkg/
+!internal/
+!deploy/embed.go
+!deploy/install.sh
+!web/
+
+# Re-exclude what the allowed directories may contain.
+web/node_modules
+web/dist
+web/.vite
+web/coverage
+web/playwright-report
+web/test-results
+# The image embeds the SPA built by its own "web" stage, never a local copy.
+internal/server/webui/dist/*
+!internal/server/webui/dist/.gitkeep
+**/*.test
+**/*.out
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/.DS_Store

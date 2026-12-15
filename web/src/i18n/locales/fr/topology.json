@@ -1,0 +1,193 @@
+{
+  "topology": {
+    "title": "Topologie",
+    "description": "Carte interactive des sites, serveurs, VM et conteneurs, organisée automatiquement ou à la main."
+  },
+  "nodeType": {
+    "internet": "Internet",
+    "location": "Site",
+    "server": "Serveur",
+    "vm": "Machine virtuelle",
+    "container": "Conteneur",
+    "backup_target": "Cible de sauvegarde",
+    "storage_pool": "Pool de stockage"
+  },
+  "node": {
+    "a11y": "{{kind}}, {{status}}",
+    "expand_one": "Afficher {{count}} élément masqué",
+    "expand_many": "Afficher {{count}} éléments masqués",
+    "expand_other": "Afficher {{count}} éléments masqués",
+    "collapse_one": "Masquer {{count}} enfant",
+    "collapse_many": "Masquer {{count}} enfants",
+    "collapse_other": "Masquer {{count}} enfants",
+    "agentOnline": "Agent connecté",
+    "agentOffline": "Agent déconnecté"
+  },
+  "metrics": {
+    "cpuShort": "CPU",
+    "cpu": "Processeur",
+    "memory": "Mémoire",
+    "rx": "Entrant",
+    "tx": "Sortant",
+    "usage": "Occupation"
+  },
+  "canvas": {
+    "label": "Carte de l’infrastructure",
+    "minimap": "Vue d’ensemble",
+    "loading": "Chargement de la carte de l’infrastructure",
+    "arranging": "Organisation…",
+    "layoutFailed": "La disposition automatique est indisponible",
+    "layoutFailedHint": "Les nœuds ont été placés en simples rangées. Rechargez la page pour réessayer.",
+    "a11y": {
+      "node": "Appuyez sur Entrée ou Espace pour sélectionner un nœud et afficher ses détails. Utilisez ensuite les flèches pour le déplacer, ou Échap pour annuler.",
+      "moved": "Nœud sélectionné déplacé {{direction}}. Nouvelle position : x {{x}}, y {{y}}.",
+      "edge": "Lien entre deux nœuds.",
+      "directions": {
+        "up": "vers le haut",
+        "down": "vers le bas",
+        "left": "vers la gauche",
+        "right": "vers la droite"
+      }
+    }
+  },
+  "zoom": {
+    "label": "Zoom et affichage",
+    "in": "Zoom avant",
+    "out": "Zoom arrière",
+    "reset": "Revenir au zoom 100 %",
+    "fit": "Ajuster la carte à l’écran",
+    "snap": "Aimanter à la grille",
+    "minimap": "Vue d’ensemble"
+  },
+  "toolbar": {
+    "arrange": "Organiser",
+    "fullscreen": "Plein écran",
+    "exitFullscreen": "Quitter le plein écran"
+  },
+  "direction": {
+    "label": "Sens de l’arbre",
+    "down": "De haut en bas",
+    "right": "De gauche à droite"
+  },
+  "filters": {
+    "label": "Filtres",
+    "labelActive_one": "Filtres ({{count}} actif)",
+    "labelActive_many": "Filtres ({{count}} actifs)",
+    "labelActive_other": "Filtres ({{count}} actifs)",
+    "layers": "Afficher",
+    "include": {
+      "containers": "Conteneurs",
+      "backups": "Cibles de sauvegarde",
+      "storage": "Pools de stockage"
+    },
+    "location": "Site",
+    "allLocations": "Tous les sites",
+    "noLocations": "Aucun site pour l’instant"
+  },
+  "search": {
+    "label": "Trouver un nœud",
+    "placeholder": "Serveur, IP, tag…",
+    "none": "Aucun résultat",
+    "position": "{{current}} sur {{total}}",
+    "previous": "Résultat précédent",
+    "next": "Résultat suivant"
+  },
+  "legend": {
+    "title": "Légende",
+    "links": "Liens",
+    "statuses": "États",
+    "shortcuts": "Raccourcis",
+    "edge": {
+      "uplink": "Lien Internet (plus épais et plus rapide quand le trafic augmente)",
+      "hosts": "Contient ou héberge",
+      "backup": "Sauvegardé vers",
+      "storage": "Utilise le stockage"
+    },
+    "shortcut": {
+      "search": "<kbd>/</kbd> trouver un nœud",
+      "select": "<kbd>Maj</kbd> + glisser pour sélectionner plusieurs nœuds",
+      "focus": "Double-cliquez sur un nœud pour zoomer dessus",
+      "pan": "Faites glisser le fond pour vous déplacer, la molette pour zoomer"
+    }
+  },
+  "layouts": {
+    "title": "Dispositions",
+    "automatic": "Disposition automatique",
+    "menuLabel": "Disposition : {{name}}",
+    "defaultBadge": "Par défaut",
+    "saveAsNew": "Enregistrer comme nouvelle disposition…",
+    "rename": "Renommer…",
+    "setDefault": "Définir par défaut",
+    "isDefault": "Disposition par défaut",
+    "autosave": "Enregistrement automatique",
+    "autosaveHint": "Enregistre la disposition sélectionnée après chaque modification",
+    "delete": "Supprimer la disposition…",
+    "save": "Enregistrer",
+    "saveLayout": "Enregistrer la disposition",
+    "viewOnly": "Lecture seule",
+    "viewOnlyHint": "Vous pouvez déplacer les nœuds pour explorer, mais vos modifications ne sont pas enregistrées.",
+    "status": {
+      "saving": "Enregistrement…",
+      "pendingAutosave": "Enregistrement imminent…",
+      "unsaved": "Modifications non enregistrées",
+      "saved": "Modifications enregistrées"
+    },
+    "toast": {
+      "saved": "Disposition enregistrée",
+      "saveFailed": "Impossible d’enregistrer la disposition",
+      "autosaveFailed": "L’enregistrement automatique a échoué",
+      "created": "Disposition « {{name}} » enregistrée",
+      "renamed": "Disposition renommée",
+      "defaultSet": "« {{name}} » est désormais la disposition par défaut",
+      "deleted": "Disposition « {{name}} » supprimée",
+      "loadFailed": "Impossible de charger les dispositions enregistrées"
+    },
+    "dialog": {
+      "createTitle": "Enregistrer comme nouvelle disposition",
+      "createDescription": "Conserve la position des nœuds, les groupes repliés, le sens de l’arbre et la vue actuelle.",
+      "renameTitle": "Renommer la disposition",
+      "name": "Nom",
+      "namePlaceholder": "p. ex. Écran mural de la salle réseau",
+      "default": "Utiliser comme disposition par défaut",
+      "defaultHint": "Tous ceux qui ouvrent la topologie verront d’abord cette disposition.",
+      "createSubmit": "Enregistrer la disposition",
+      "renameSubmit": "Renommer"
+    },
+    "deleteDialog": {
+      "title": "Supprimer cette disposition ?",
+      "description": "<strong>{{name}}</strong> et ses positions enregistrées seront supprimées pour tout le monde. L’infrastructure elle-même n’est pas modifiée.",
+      "confirm": "Supprimer la disposition"
+    },
+    "discardDialog": {
+      "title": "Abandonner les modifications ?",
+      "description": "Vos modifications de la disposition actuelle n’ont pas été enregistrées et seront perdues.",
+      "confirm": "Abandonner et changer"
+    }
+  },
+  "panel": {
+    "label": "Détails de {{name}}",
+    "subtitle": "{{kind}} · {{detail}}",
+    "live": "En direct",
+    "address": "Adresse",
+    "subtype": "Type",
+    "capacity": "Capacité réseau",
+    "agent": "Agent",
+    "children_one": "{{count}} enfant",
+    "children_many": "{{count}} enfants",
+    "children_other": "{{count}} enfants",
+    "moreChildren_one": "et {{value}} autre",
+    "moreChildren_many": "et {{value}} autres",
+    "moreChildren_other": "et {{value}} autres",
+    "center": "Centrer",
+    "openAsset": "Ouvrir la fiche",
+    "open": "Ouvrir"
+  },
+  "empty": {
+    "title": "Votre carte est vide",
+    "description": "Ajoutez un serveur ou installez un agent : il apparaîtra ici avec ses machines virtuelles, conteneurs, stockages et sauvegardes.",
+    "addServer": "Ajouter un serveur",
+    "installAgent": "Installer un agent",
+    "filteredTitle": "Rien sur ce site pour l’instant",
+    "filteredDescription": "Aucun serveur, stockage ni cible de sauvegarde n’est rattaché à ce site."
+  }
+}

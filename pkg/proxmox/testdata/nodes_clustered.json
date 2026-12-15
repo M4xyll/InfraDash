@@ -1,0 +1,5 @@
+{"data":[
+ {"cpu":0.0412,"disk":12884901888,"id":"node/pve2","level":"","maxcpu":16,"maxdisk":100861726720,"maxmem":67276111872,"mem":21474836480,"node":"pve2","ssl_fingerprint":"5A:1C:0E:9B:7F:44:21:0D:8E:63:B2:91:C4:5F:7A:20:3D:E8:16:AF:90:4B:C7:52:11:6E:D3:88:2A:9F:0C:71","status":"online","type":"node","uptime":864000},
+ {"cpu":0.0731,"disk":15032385536,"id":"node/pve1","level":"","maxcpu":32,"maxdisk":100861726720,"maxmem":134850355200,"mem":53687091200,"node":"pve1","ssl_fingerprint":"9F:2B:44:C1:08:7E:5D:93:A0:16:EB:3C:72:D4:59:88:01:BE:6F:27:C3:9A:40:15:D7:62:8E:F1:3B:A5:0C:44","status":"online","type":"node","uptime":1209600},
+ {"id":"node/pve3","level":"","node":"pve3","ssl_fingerprint":"11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF:00","status":"offline","type":"node"}
+]}

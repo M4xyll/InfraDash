@@ -1,0 +1,239 @@
+{
+  "agents": {
+    "title": "Agents",
+    "description": "L'agent InfraDash remonte les métriques en direct et l'inventaire de vos serveurs et VM. Il s'installe en une commande."
+  },
+  "actions": {
+    "add": "Ajouter un agent",
+    "openAsset": "Ouvrir l'équipement",
+    "settings": "Paramètres",
+    "revoke": "Révoquer"
+  },
+  "capabilities": {
+    "docker": "Docker",
+    "proxmox": "Proxmox VE",
+    "zfs": "ZFS"
+  },
+  "filters": {
+    "label": "Filtrer les agents",
+    "search": "Rechercher un hôte, un équipement, une IP",
+    "connection": "Connexion",
+    "count_one": "{{formatted}} agent",
+    "count_many": "{{formatted}} agents",
+    "count_other": "{{formatted}} agents"
+  },
+  "table": {
+    "caption": "Agents",
+    "status": "État",
+    "asset": "Équipement",
+    "hostname": "Nom d'hôte",
+    "version": "Version",
+    "platform": "OS / arch.",
+    "capabilities": "Détecté",
+    "interval": "Intervalle",
+    "lastSeen": "Dernier contact",
+    "lastIp": "Dernière IP",
+    "never": "Jamais",
+    "actions": "Actions",
+    "actionsFor": "Actions pour {{name}}"
+  },
+  "empty": {
+    "title": "Aucun agent installé",
+    "description": "Les agents envoient processeur, mémoire, disque et bande passante toutes les quelques secondes et tiennent l'inventaire à jour. Une commande par hôte suffit.",
+    "filteredTitle": "Aucun agent ne correspond à ces filtres",
+    "filteredDescription": "Essayez une autre recherche ou un autre état de connexion."
+  },
+  "edit": {
+    "title": "Agent de {{name}}",
+    "description": "Les changements parviennent à l'agent lors de son prochain envoi.",
+    "legend": "Paramètres d'envoi",
+    "lastInventory": "Dernier inventaire",
+    "interval": "Intervalle d'envoi",
+    "intervalHelp_one": "Environ {{formatted}} envoi par jour. Un intervalle court rend les graphiques plus vivants mais consomme plus de stockage.",
+    "intervalHelp_many": "Environ {{formatted}} envois par jour. Un intervalle court rend les graphiques plus vivants mais consomme plus de stockage.",
+    "intervalHelp_other": "Environ {{formatted}} envois par jour. Un intervalle court rend les graphiques plus vivants mais consomme plus de stockage.",
+    "collectDocker": "Collecter les conteneurs Docker",
+    "collectDockerHelp": "Liste les conteneurs avec leur état et leurs ressources. L'agent doit pouvoir lire le socket Docker.",
+    "collectProxmox": "Collecter les invités Proxmox VE",
+    "collectProxmoxHelp": "Liste les VM et conteneurs LXC de ce nœud via son jeton d'API local en lecture seule.",
+    "notDetected": "Non détecté sur cet hôte pour le moment.",
+    "revokedHint": "Cet agent est révoqué : ses paramètres ne peuvent plus changer. Réinscrivez l'hôte pour reprendre les envois."
+  },
+  "revoke": {
+    "title": "Révoquer l'agent de {{name}} ?",
+    "description": "Ses identifiants cessent immédiatement de fonctionner et {{asset}} ne reçoit plus de métriques. L'équipement et son historique sont conservés. Pour reprendre, réinscrivez l'hôte.",
+    "confirm": "Révoquer l'agent"
+  },
+  "delete": {
+    "title": "Supprimer l'agent de {{name}} ?",
+    "description": "L'agent est supprimé ; {{asset}} reste dans l'inventaire avec son historique. Désinstallez aussi l'agent sur l'hôte, sinon il continuera d'échouer à envoyer ses données.",
+    "confirm": "Supprimer l'agent"
+  },
+  "tokens": {
+    "title": "Jetons d'inscription",
+    "description": "Chaque commande d'installation en contient un. Révoquez ceux dont vous n'avez plus besoin.",
+    "showInactive": "Afficher les expirés et révoqués",
+    "token": "Jeton",
+    "unnamed": "Jeton sans nom",
+    "target": "Inscrit comme",
+    "newServer": "Nouveau serveur",
+    "newVm": "Nouvelle VM",
+    "newVmOn": "Nouvelle VM sur",
+    "state": "État",
+    "uses": "Utilisations",
+    "usesValue": "{{used}} / {{max}}",
+    "expires": "Expiration",
+    "revokedAt": "Révoqué le {{date}}",
+    "created": "Création",
+    "revoke": "Révoquer le jeton",
+    "revokeTitle": "Révoquer ce jeton d'inscription ?",
+    "revokeDescription": "Les hôtes qui n'ont pas encore lancé la commande seront refusés. Les agents déjà inscrits avec {{name}} continuent de fonctionner.",
+    "emptyActive": "Aucun jeton actif",
+    "emptyAll": "Aucun jeton",
+    "emptyDescription": "« Ajouter un agent » crée un jeton et vous donne la commande d'installation."
+  },
+  "toast": {
+    "updated": "Agent de {{name}} mis à jour",
+    "updatedHint": "L'agent applique le changement lors de son prochain envoi.",
+    "revoked": "Agent de {{name}} révoqué",
+    "deleted": "Agent de {{name}} supprimé",
+    "tokenRevoked": "Jeton d'inscription révoqué"
+  },
+  "wizard": {
+    "title": "Ajouter un agent",
+    "progress": "Progression",
+    "stepDone": "terminé",
+    "steps": {
+      "target": "Cible",
+      "options": "Options",
+      "install": "Installation",
+      "waiting": "Connexion"
+    },
+    "descriptions": {
+      "target": "Indiquez à InfraDash ce que le nouvel agent représentera.",
+      "options": "Choisissez combien d'hôtes peuvent utiliser la commande et pendant combien de temps.",
+      "install": "Lancez cette commande sur l'hôte en root, ou avec un utilisateur autorisé à utiliser sudo.",
+      "waiting": "InfraDash attend le nouvel agent.",
+      "connected": "L'agent est inscrit et envoie ses données."
+    },
+    "next": "Suivant",
+    "generate": "Générer la commande d'installation",
+    "ranCommand": "J'ai lancé la commande",
+    "showCommand": "Afficher la commande",
+    "addAnother": "Ajouter un autre agent",
+    "openAsset": "Ouvrir l'équipement",
+    "done": "Terminé",
+    "target": {
+      "question": "Où installez-vous l'agent ?",
+      "modes": {
+        "new_server": {
+          "label": "Un nouveau serveur",
+          "description": "Machine physique ou dédiée ; l'équipement est créé à l'inscription."
+        },
+        "new_vm": {
+          "label": "Une nouvelle VM sur un hôte",
+          "description": "L'équipement est créé comme VM sous le serveur choisi."
+        },
+        "existing": {
+          "label": "Un serveur ou une VM existants",
+          "description": "Rattache l'agent à un équipement déjà présent dans l'inventaire."
+        }
+      },
+      "parent": "Serveur hôte",
+      "parentHelp": "Le serveur sur lequel tourne cette VM.",
+      "parentPlaceholder": "Choisir l'hôte",
+      "parentRequired": "Choisissez le serveur hôte de cette VM",
+      "asset": "Équipement",
+      "assetHelp": "Seuls les serveurs et VM sans agent actif sont proposés.",
+      "assetPlaceholder": "Choisir un serveur ou une VM",
+      "assetRequired": "Choisissez le serveur ou la VM à rattacher",
+      "noAgentless": "Aucun serveur ni VM sans agent ne correspond",
+      "location": "Emplacement",
+      "locationHelp": "Facultatif. Appliqué à l'équipement créé à l'inscription.",
+      "name": "Libellé du jeton",
+      "nameHelp": "Facultatif, pour reconnaître le jeton plus tard.",
+      "namePlaceholder": "Installation web-01"
+    },
+    "summary": {
+      "new_server": "Inscrit comme nouveau serveur",
+      "new_vm": "Inscrit comme nouvelle VM sur {{host}}",
+      "existing": "Rattaché à {{asset}}"
+    },
+    "options": {
+      "maxUses": "Hôtes autorisés",
+      "maxUsesHelp": "Un hôte par commande est le choix le plus sûr.",
+      "maxUsesMass_one": "Déploiement en masse : la même commande inscrit jusqu'à {{count}} hôte, chacun comme équipement distinct.",
+      "maxUsesMass_many": "Déploiement en masse : la même commande inscrit jusqu'à {{count}} hôtes, chacun comme équipement distinct.",
+      "maxUsesMass_other": "Déploiement en masse : la même commande inscrit jusqu'à {{count}} hôtes, chacun comme équipement distinct.",
+      "maxUsesCustom": "Nombre d'hôtes personnalisé",
+      "maxUsesRange": "Entre 1 et 1000 hôtes",
+      "presets": "Valeurs courantes",
+      "expiry": "Valable pendant",
+      "expiryHelp": "Une commande inutilisée cesse de fonctionner après ce délai.",
+      "expiryRange": "Entre 1 heure et 30 jours",
+      "hours_one": "{{count}} heure",
+      "hours_many": "{{count}} heures",
+      "hours_other": "{{count}} heures",
+      "days_one": "{{count}} jour",
+      "days_many": "{{count}} jours",
+      "days_other": "{{count}} jours",
+      "singleUse": "1 hôte : une commande rattachée à {{asset}} ne peut inscrire que cette machine."
+    },
+    "install": {
+      "onceTitle": "Cette commande n'est affichée qu'une fois",
+      "onceBody_one": "Elle contient un jeton d'inscription secret, valable pour {{count}} hôte jusqu'au {{date}}. Copiez-la maintenant : fermer cette fenêtre la fait disparaître.",
+      "onceBody_many": "Elle contient un jeton d'inscription secret, valable pour {{count}} hôtes jusqu'au {{date}}. Copiez-la maintenant : fermer cette fenêtre la fait disparaître.",
+      "onceBody_other": "Elle contient un jeton d'inscription secret, valable pour {{count}} hôtes jusqu'au {{date}}. Copiez-la maintenant : fermer cette fenêtre la fait disparaître.",
+      "publicUrlMissing": "La commande dirige les agents vers <code>{{url}}</code>, déduite de l'adresse de ce navigateur faute d'URL publique configurée. Si les hôtes ne peuvent pas joindre cette adresse, définissez d'abord l'URL publique dans les <settings>Paramètres</settings>.",
+      "tabsLabel": "Installateur",
+      "quick": "Installation rapide",
+      "quickHelp": "Installateur shell simple : télécharge l'agent, vérifie sa somme de contrôle, l'inscrit et démarre le service.",
+      "premium": "Installateur premium",
+      "premiumHelp": "Un installateur animé en plein écran : vérifications système en liste animée, écran de récapitulatif, barres de progression pour chaque étape et résumé du nouvel équipement.",
+      "premiumFallback": "Il bascule sur un affichage simple quand le terminal ne peut pas l'afficher (pas de TTY, NO_COLOR).",
+      "uninstall": "Désinstallation",
+      "uninstallHelp": "Arrête l'agent et supprime son binaire, son service, sa configuration et son utilisateur. L'équipement reste dans InfraDash.",
+      "copyCommand": "Copier la commande",
+      "tokenPrivacy": "Le jeton parvient à l'installateur par son entrée standard, jamais en ligne de commande : les autres utilisateurs de l'hôte ne peuvent pas le voir dans la liste des processus.",
+      "dockerTitle": "Hôtes Docker",
+      "dockerBody": "L'installateur demande avant de donner à l'agent l'accès en lecture au socket Docker, équivalent à root.",
+      "proxmoxTitle": "Nœuds Proxmox VE",
+      "proxmoxBody": "L'installateur crée un jeton d'API en lecture seule (rôle PVEAuditor) pour que l'agent liste les VM et les conteneurs.",
+      "verify": "Vérifier les binaires",
+      "verifyHelp": "Les installateurs contrôlent ces sommes SHA-256 avant toute installation.",
+      "verifyError": "Impossible de charger les sommes de contrôle publiées.",
+      "version": "Version de l'agent {{version}}",
+      "copyHash": "Copier le SHA-256",
+      "opensInNewTab": "(s'ouvre dans un nouvel onglet)"
+    },
+    "waiting": {
+      "title": "En attente de la connexion de l'agent…",
+      "description": "Cette page se met à jour d'elle-même dès que l'agent s'inscrit.",
+      "elapsed": "En attente depuis {{duration}}",
+      "dead": {
+        "expired": "Le jeton a expiré",
+        "revoked": "Le jeton a été révoqué",
+        "exhausted": "Le jeton a atteint sa limite d'utilisations"
+      },
+      "deadHint": "Fermez cette fenêtre et recommencez pour obtenir une nouvelle commande.",
+      "tipsTitle": "Toujours rien ?",
+      "tipOutput": "Lisez la sortie de l'installateur sur l'hôte : elle se termine par une erreur explicite en cas d'échec.",
+      "tipReach": "L'hôte doit pouvoir joindre {{url}}.",
+      "tipStatus": "Sur l'hôte, lancez : infradash-agent status"
+    },
+    "connected": {
+      "title": "Agent connecté",
+      "titleNamed": "{{name}} est connecté",
+      "description": "Les métriques en direct apparaissent en quelques secondes, l'inventaire peu après.",
+      "remaining_one": "Hôtes inscrits avec cette commande : {{used}}. Elle en accepte encore {{count}} jusqu'à son expiration.",
+      "remaining_many": "Hôtes inscrits avec cette commande : {{used}}. Elle en accepte encore {{count}} jusqu'à son expiration.",
+      "remaining_other": "Hôtes inscrits avec cette commande : {{used}}. Elle en accepte encore {{count}} jusqu'à son expiration."
+    },
+    "closeConfirm": {
+      "title": "Fermer l'installateur ?",
+      "description": "La commande d'installation ne sera plus affichée. Le jeton reste valable jusqu'à son expiration ; révoquez-le depuis la liste si vous n'en avez plus besoin.",
+      "confirm": "Fermer",
+      "cancel": "Garder ouvert"
+    }
+  }
+}

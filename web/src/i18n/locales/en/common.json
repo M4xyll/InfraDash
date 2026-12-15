@@ -1,0 +1,215 @@
+{
+  "actions": {
+    "add": "Add",
+    "back": "Back",
+    "cancel": "Cancel",
+    "clear": "Clear",
+    "close": "Close",
+    "copy": "Copy",
+    "create": "Create",
+    "delete": "Delete",
+    "edit": "Edit",
+    "refresh": "Refresh",
+    "remove": "Remove",
+    "retry": "Try again",
+    "save": "Save",
+    "search": "Search"
+  },
+  "state": {
+    "loading": "Loading",
+    "saving": "Saving",
+    "never": "Never"
+  },
+  "feedback": {
+    "copied": "Copied"
+  },
+  "status": {
+    "asset": {
+      "up": "Up",
+      "down": "Down",
+      "degraded": "Degraded",
+      "unknown": "Unknown",
+      "maintenance": "Maintenance"
+    },
+    "monitor": {
+      "up": "Up",
+      "down": "Down",
+      "unknown": "Pending",
+      "paused": "Paused"
+    },
+    "backup": {
+      "success": "Succeeded",
+      "warning": "Warning",
+      "failed": "Failed",
+      "running": "Running",
+      "unknown": "No report"
+    },
+    "integration": {
+      "ok": "Connected",
+      "error": "Error",
+      "pending": "Pending",
+      "disabled": "Disabled"
+    },
+    "agent": {
+      "online": "Online",
+      "offline": "Offline",
+      "revoked": "Revoked"
+    },
+    "ddos": {
+      "active": "Ongoing",
+      "ended": "Ended"
+    },
+    "token": {
+      "active": "Active",
+      "expired": "Expired",
+      "exhausted": "Used up",
+      "revoked": "Revoked"
+    },
+    "ip": {
+      "assigned": "Assigned",
+      "reserved": "Reserved",
+      "dhcp": "DHCP",
+      "deprecated": "Deprecated",
+      "free": "Free",
+      "network": "Network",
+      "broadcast": "Broadcast",
+      "gateway": "Gateway"
+    }
+  },
+  "assetKind": {
+    "server": "Server",
+    "vm": "Virtual machine",
+    "container": "Container"
+  },
+  "locationKind": {
+    "datacenter": "Datacenter",
+    "homelab": "Homelab",
+    "office": "Office",
+    "cloud": "Cloud",
+    "colocation": "Colocation",
+    "other": "Other"
+  },
+  "units": {
+    "unit": "Unit"
+  },
+  "timeRange": {
+    "label": "Time range",
+    "short": {
+      "1h": "1h",
+      "6h": "6h",
+      "24h": "24h",
+      "7d": "7d",
+      "30d": "30d"
+    },
+    "long": {
+      "1h": "Last hour",
+      "6h": "Last 6 hours",
+      "24h": "Last 24 hours",
+      "7d": "Last 7 days",
+      "30d": "Last 30 days"
+    }
+  },
+  "errors": {
+    "codes": {
+      "bad_request": "The request was not understood",
+      "validation_failed": "Some fields need attention",
+      "unauthorized": "Your session has ended. Sign in again",
+      "mfa_required": "Two-factor verification is required",
+      "forbidden": "You do not have permission to do this",
+      "not_found": "This item no longer exists",
+      "conflict": "This conflicts with existing data",
+      "rate_limited": "Too many attempts. Wait a minute and try again",
+      "payload_too_large": "The request is too large",
+      "setup_required": "InfraDash is not set up yet",
+      "setup_completed": "InfraDash is already set up",
+      "invalid_token": "The token is invalid or has expired",
+      "unsupported_protocol": "Unsupported protocol version",
+      "internal": "The server ran into an error",
+      "network_error": "Can't reach the InfraDash server",
+      "unavailable": "The InfraDash server is unavailable",
+      "invalid_response": "The server sent an unexpected response",
+      "aborted": "The request was cancelled"
+    },
+    "connection": {
+      "title": "Can't reach the InfraDash server",
+      "description": "Check that the server is running and that your network is up. InfraDash keeps retrying in the background."
+    },
+    "unexpected": "Something went wrong"
+  },
+  "empty": {
+    "noResults": "No results match these filters",
+    "noData": "No data for this period"
+  },
+  "filters": {
+    "all": "All",
+    "remove": "Remove filter",
+    "clearAll": "Clear filters"
+  },
+  "pagination": {
+    "label": "Pagination",
+    "range": "{{from}}–{{to}} of {{total}}",
+    "perPage": "Rows per page",
+    "previous": "Previous page",
+    "next": "Next page"
+  },
+  "table": {
+    "selectAll": "Select all rows",
+    "selectRow": "Select row"
+  },
+  "secret": {
+    "label": "Secret",
+    "hidden": "Hidden",
+    "show": "Show",
+    "hide": "Hide",
+    "warning": "Copy it now: it is shown only once and cannot be retrieved later."
+  },
+  "confirm": {
+    "typeToConfirm": "Type <code>{{text}}</code> to confirm."
+  },
+  "usage": {
+    "used": "Used",
+    "allocated": "Allocated",
+    "overcommit": "Overcommitted ({{value}} allocated)"
+  },
+  "charts": {
+    "bandwidth": "Bandwidth",
+    "inbound": "Inbound",
+    "outbound": "Outbound",
+    "capacity": "Capacity {{value}}"
+  },
+  "tags": {
+    "placeholder": "Add a tag",
+    "remove": "Remove tag {{tag}}",
+    "more": "+{{count}} more: {{tags}}"
+  },
+  "keyValue": {
+    "key": "Key",
+    "value": "Value",
+    "keyN": "Key {{n}}",
+    "valueN": "Value {{n}}",
+    "remove": "Remove entry",
+    "add": "Add entry"
+  },
+  "pickers": {
+    "asset": "Select an asset",
+    "searchAssets": "Search assets",
+    "noAssets": "No matching assets",
+    "location": "Select a location",
+    "searchLocations": "Search locations",
+    "noLocations": "No matching locations"
+  },
+  "validation": {
+    "required": "Required",
+    "tooLong": "Too long",
+    "email": "Enter a valid email address",
+    "ip": "Enter a valid IPv4 or IPv6 address",
+    "cidr": "Enter a valid network in CIDR notation (e.g. 10.0.0.0/24)",
+    "url": "Enter a URL starting with http:// or https://",
+    "number": "Enter a number",
+    "integer": "Enter a whole number",
+    "tooSmall": "Too small",
+    "tooLarge": "Too large",
+    "invalid": "Invalid value",
+    "tooMany": "Too many entries"
+  }
+}

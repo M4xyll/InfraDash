@@ -1,0 +1,16 @@
+{
+  "event": "asset.down",
+  "data": {
+    "asset_id": "4f1c2b8e-0000-4000-8000-000000000001",
+    "kind": "server",
+    "name": "web-01",
+    "from": "up",
+    "to": "down",
+    "reason": "agent offline"
+  },
+  "at": "2026-03-01T12:34:56Z",
+  "instance": {
+    "name": "Home Lab",
+    "url": "https://infradash.example.com"
+  }
+}

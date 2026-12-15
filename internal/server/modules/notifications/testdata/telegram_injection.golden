@@ -1,0 +1,8 @@
+{
+  "chat_id": "-1001234567890",
+  "text": "<b>🔴 &lt;b&gt;evil&lt;/b&gt; &amp; @everyone &lt;!channel&gt; is DOWN</b>\nagent offline\n\n<b>Server:</b> &lt;b&gt;evil&lt;/b&gt; &amp; @everyone &lt;!channel&gt;\n<b>Previous status:</b> up\n\n<i>Home Lab</i>",
+  "parse_mode": "HTML",
+  "link_preview_options": {
+    "is_disabled": true
+  }
+}

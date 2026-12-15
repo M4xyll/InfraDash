@@ -1,0 +1,37 @@
+[
+  {
+    "Id": "8dfafdbc3a40aa5cbb8d5ad1c0b5d8b8b2e1c3b8d4f5a6e7f8091a2b3c4d5e6f",
+    "Names": ["/web"],
+    "Image": "nginx:1.27",
+    "ImageID": "sha256:aaaa",
+    "Command": "nginx -g 'daemon off;'",
+    "Created": 1733900000,
+    "Ports": [
+      {"IP": "0.0.0.0", "PrivatePort": 443, "PublicPort": 8443, "Type": "tcp"},
+      {"IP": "::", "PrivatePort": 443, "PublicPort": 8443, "Type": "tcp"},
+      {"PrivatePort": 80, "Type": "tcp"},
+      {"IP": "0.0.0.0", "PrivatePort": 443, "PublicPort": 8443, "Type": "tcp"}
+    ],
+    "Labels": {"com.example.db-password": "SuperSecretLabelValue"},
+    "State": "running",
+    "Status": "Up 3 hours",
+    "HostConfig": {"NetworkMode": "bridge"}
+  },
+  {
+    "Id": "1111111111111111111111111111111111111111111111111111111111111111",
+    "Names": ["/backup-job"],
+    "Image": "restic/restic",
+    "Created": 1733800000,
+    "Ports": [],
+    "Labels": {"token": "AnotherSecret"},
+    "State": "exited",
+    "Status": "Exited (0) 2 hours ago"
+  },
+  {
+    "Id": "not-a-valid-id",
+    "Names": ["/weird"],
+    "Image": "x",
+    "State": "running",
+    "Status": "Up"
+  }
+]

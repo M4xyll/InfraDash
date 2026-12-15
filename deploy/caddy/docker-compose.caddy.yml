@@ -1,0 +1,44 @@
+# Optional HTTPS front for deploy/docker-compose.yml, with Caddy obtaining and
+# renewing the certificate automatically. From deploy/:
+#
+#   docker compose -f docker-compose.yml -f caddy/docker-compose.caddy.yml up -d
+#
+# Add to deploy/.env:
+#   INFRADASH_DOMAIN=dash.example.com
+#   ACME_EMAIL=you@example.com
+#   INFRADASH_PUBLIC_URL=https://dash.example.com
+#   INFRADASH_TRUSTED_PROXIES=<compose network subnet>   (see Caddyfile)
+#
+# Paths are relative to deploy/ (the directory of the first compose file).
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - infradash
+    environment:
+      INFRADASH_DOMAIN: ${INFRADASH_DOMAIN:?set INFRADASH_DOMAIN in deploy/.env}
+      ACME_EMAIL: ${ACME_EMAIL:-}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp" # HTTP/3
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data # certificates and ACME account: keep it
+      - caddy_config:/config
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    security_opt:
+      - no-new-privileges:true
+
+  infradash:
+    # Only Caddy is published; InfraDash stays on the private network.
+    ports: !reset []
+
+volumes:
+  caddy_data:
+  caddy_config:

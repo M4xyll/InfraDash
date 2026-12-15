@@ -1,0 +1,517 @@
+{
+  "servers": {
+    "title": "Servers",
+    "description": "Dedicated servers and hypervisors, with their capacity, live usage and status.",
+    "add": "Add server",
+    "search": "Search servers by name, host, IP or tag",
+    "emptyTitle": "No servers yet",
+    "emptyDescription": "Add your first server by hand, or install the agent on it: it reports its hardware, VMs and containers automatically.",
+    "emptyFiltered": "No servers match these filters",
+    "delete": "Delete server",
+    "deleteTitle": "Delete {{name}}?"
+  },
+  "vms": {
+    "title": "Virtual machines",
+    "description": "VPS, VDS and other guests running on your servers.",
+    "add": "Add VM",
+    "search": "Search VMs by name, host, IP or tag",
+    "emptyTitle": "No virtual machines yet",
+    "emptyDescription": "Add a VM under one of your servers, or let the agent and the Proxmox integration discover them.",
+    "emptyFiltered": "No virtual machines match these filters",
+    "delete": "Delete VM",
+    "deleteTitle": "Delete {{name}}?"
+  },
+  "containers": {
+    "title": "Containers",
+    "description": "Containers running on servers and virtual machines.",
+    "add": "Add container",
+    "search": "Search containers by name, host, IP or tag",
+    "emptyTitle": "No containers yet",
+    "emptyDescription": "Containers appear here when an agent with Docker access reports them. You can also add one by hand.",
+    "emptyFiltered": "No containers match these filters",
+    "delete": "Delete container",
+    "deleteTitle": "Delete {{name}}?"
+  },
+  "asset": {
+    "title": "Asset",
+    "notFoundTitle": "This asset no longer exists",
+    "notFoundDescription": "It may have been deleted, or the link is wrong.",
+    "backToServers": "Back to servers"
+  },
+  "columns": {
+    "status": "Status",
+    "name": "Name",
+    "kind": "Kind",
+    "primaryIp": "Primary IP",
+    "location": "Location",
+    "host": "Host",
+    "specs": "Specs",
+    "usage": "Usage",
+    "traffic": "Traffic",
+    "agent": "Agent",
+    "tags": "Tags",
+    "source": "Source"
+  },
+  "views": {
+    "label": "Presentation",
+    "table": "Table",
+    "cards": "Cards",
+    "tree": "Tree by location"
+  },
+  "filters": {
+    "label": "Filters",
+    "status": "Filter by status",
+    "location": "Filter by location",
+    "anyLocation": "All locations",
+    "searchLocations": "Search locations",
+    "noLocations": "No matching locations",
+    "tag": "Filter by tag",
+    "anyTag": "All tags",
+    "searchTags": "Search tags",
+    "noTags": "No matching tags",
+    "tagCount_one": "{{count}} asset",
+    "tagCount_other": "{{count}} assets",
+    "source": "Filter by source",
+    "anySource": "All sources"
+  },
+  "empty": {
+    "filteredHint": "Try another search or remove a filter.",
+    "installAgent": "Install an agent"
+  },
+  "source": {
+    "manual": "Manual",
+    "agent": "Agent",
+    "proxmox": "Proxmox",
+    "withState": "{{source}} · {{state}}",
+    "hint": {
+      "manual": "Entered by hand",
+      "agent": "Reported by the InfraDash agent",
+      "proxmox": "Discovered by the Proxmox integration"
+    }
+  },
+  "discoveredState": {
+    "running": "running",
+    "stopped": "stopped",
+    "paused": "paused",
+    "exited": "exited",
+    "created": "created",
+    "restarting": "restarting",
+    "dead": "dead",
+    "missing": "missing"
+  },
+  "subtypes": {
+    "dedicated": "Dedicated",
+    "baremetal": "Bare metal",
+    "nas": "NAS",
+    "backup": "Backup",
+    "other": "Other",
+    "vps": "VPS",
+    "vds": "VDS",
+    "vm": "QEMU VM",
+    "lxc": "LXC container",
+    "docker": "Docker",
+    "podman": "Podman"
+  },
+  "hypervisors": {
+    "proxmox": "Proxmox VE",
+    "esxi": "VMware ESXi",
+    "hyperv": "Hyper-V",
+    "kvm": "KVM / libvirt",
+    "xen": "Xen / XCP-ng",
+    "other": "Other"
+  },
+  "agent": {
+    "none": "No agent"
+  },
+  "live": {
+    "cpuShort": "CPU",
+    "ramShort": "RAM",
+    "diskShort": "Disk",
+    "cpuUsage": "CPU usage",
+    "memoryUsage": "Memory usage",
+    "inbound": "Inbound",
+    "outbound": "Outbound"
+  },
+  "specs": {
+    "kind": "Kind",
+    "hostname": "Hostname",
+    "primaryIp": "Primary IP",
+    "os": "Operating system",
+    "cpu": "CPU model",
+    "coresLabel": "CPU cores",
+    "cores_one": "{{count}} core",
+    "cores_other": "{{count}} cores",
+    "memory": "Memory",
+    "disk": "Disk",
+    "bandwidth": "Uplink capacity",
+    "provider": "Provider",
+    "hypervisor": "Hypervisor",
+    "image": "Image",
+    "externalRef": "External reference",
+    "created": "Added",
+    "updated": "Last updated",
+    "location": "Location",
+    "hostChain": "Hosted on",
+    "children": "Hosts"
+  },
+  "card": {
+    "children_one": "{{count}} guest",
+    "children_other": "{{count}} guests"
+  },
+  "tree": {
+    "label": "Assets by location",
+    "hint": "Use the arrow keys to move, Enter to open.",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
+    "unassigned": "No location",
+    "assetCount_one": "{{count}} asset",
+    "assetCount_other": "{{count}} assets",
+    "empty": "Nothing to show yet",
+    "emptyFiltered": "No assets match these filters"
+  },
+  "form": {
+    "editTitle": "Edit {{name}}",
+    "editDescription": "Changes apply immediately.",
+    "createDescription": {
+      "server": "A physical or dedicated machine. VMs and containers can then be added under it.",
+      "vm": "A virtual machine hosted by one of your servers.",
+      "container": "A container running on a server or a virtual machine."
+    },
+    "discoveredHint": "Reported by discovery: read-only.",
+    "sections": {
+      "identity": "Identity",
+      "placement": "Placement",
+      "hardware": "Hardware and system",
+      "access": "Network, access and cost",
+      "organisation": "Organisation"
+    },
+    "kind": "Kind",
+    "name": "Name",
+    "hostname": "Hostname",
+    "subtype": "Type",
+    "none": "Not set",
+    "location": "Location",
+    "locationHint": "VMs and containers of this server inherit it.",
+    "parent": {
+      "vm": "Host server",
+      "container": "Host",
+      "placeholder": {
+        "vm": "Select a server",
+        "container": "Select a server or a VM"
+      }
+    },
+    "parentHint": "The location is inherited from the host.",
+    "cpuCores": "CPU cores",
+    "coresUnit": "cores",
+    "cpuModel": "CPU model",
+    "memory": "Memory",
+    "disk": "Disk",
+    "os": "Operating system",
+    "hypervisor": "Hypervisor",
+    "image": "Image",
+    "provider": "Provider",
+    "bandwidth": "Uplink capacity",
+    "bandwidthHint": "Used for bandwidth usage and alerts.",
+    "managementUrl": "Management URL",
+    "managementUrlHint": "IPMI, hypervisor or panel link. Never put credentials in it.",
+    "monthlyCost": "Monthly cost",
+    "currency": "Currency",
+    "tags": "Tags",
+    "tagsHint": "Lower-case letters, digits and . _ : -",
+    "attributes": "Custom attributes",
+    "attributesHint": "Up to 50 key/value pairs (contract number, rack unit...).",
+    "description": "Description",
+    "maintenance": "Maintenance mode",
+    "maintenanceHint": "Pauses alerts and shows the asset as under maintenance.",
+    "placeholders": {
+      "name": {
+        "server": "pve-par-01",
+        "vm": "web-01",
+        "container": "nginx"
+      },
+      "hostname": "pve-par-01.example.net",
+      "cpuModel": "AMD EPYC 7443P",
+      "os": "Debian 12",
+      "image": "nginx:1.27-alpine",
+      "provider": "OVHcloud, Hetzner...",
+      "attributeKey": "rack",
+      "attributeValue": "B12-U24"
+    }
+  },
+  "validation": {
+    "serverNoParent": "A server cannot have a host.",
+    "parentRequired": {
+      "vm": "Select the server hosting this VM.",
+      "container": "Select the server or VM running this container."
+    },
+    "parentKind": {
+      "vm": "A VM must run on a server.",
+      "container": "A container must run on a server or a VM."
+    },
+    "currencyRequired": "Select the currency of the cost.",
+    "countryCode": "Use a two-letter country code (FR, DE, US...).",
+    "monitorHost": "Enter a hostname or an IP address, without path or spaces.",
+    "subnetRequired": "Select a subnet."
+  },
+  "toast": {
+    "created": "{{name}} added",
+    "updated": "{{name}} saved",
+    "deleted": "{{name}} deleted",
+    "maintenanceOn": "{{name}} is now in maintenance",
+    "maintenanceOff": "{{name}} is out of maintenance"
+  },
+  "header": {
+    "statusSince": "changed <ago></ago>",
+    "noStatusChange": "No status change recorded yet"
+  },
+  "actions": {
+    "edit": "Edit",
+    "delete": "Delete…",
+    "more": "More actions",
+    "copyId": "Copy ID",
+    "openManagement": "Open console",
+    "installAgent": "Install agent",
+    "startMaintenance": "Start maintenance",
+    "endMaintenance": "End maintenance"
+  },
+  "delete": {
+    "description": "This cannot be undone.",
+    "children_one": "Its {{count}} hosted VM or container will be deleted too.",
+    "children_other": "Its {{count}} VMs and containers will be deleted too.",
+    "addresses": "Its IP addresses will be released.",
+    "history": "Its metrics, interfaces and monitors attachments are removed."
+  },
+  "installAgent": {
+    "title": "Install the agent on {{name}}",
+    "description": "The agent reports live metrics, interfaces, disks, VMs and containers.",
+    "step1": "Generate a single-use enrollment token for this asset (valid 24 hours).",
+    "step2": "Run the install command on the machine as root, or as a user allowed to use sudo.",
+    "step3": "The agent enrolls, links itself to this asset and starts reporting.",
+    "generate": "Generate install command",
+    "shownOnce": "These commands contain a secret token. Copy them now: they are shown only once.",
+    "standard": "Install",
+    "premium": "Install with the interactive installer",
+    "copyCommand": "Copy command",
+    "tokenPrivacy": "The token reaches the installer through its input, never on a command line, so other users of the machine cannot see it in the process list.",
+    "singleUse": "single use",
+    "expires": "expires {{when}}",
+    "done": "I copied it"
+  },
+  "tabs": {
+    "label": "Asset sections",
+    "overview": "Overview",
+    "metrics": "Metrics",
+    "children": "Guests",
+    "network": "Network",
+    "storage": "Storage",
+    "backups": "Backups",
+    "monitoring": "Monitoring"
+  },
+  "overview": {
+    "live": {
+      "title": "Live usage",
+      "updated": "Updated",
+      "load": "Load (1 min)",
+      "uptime": "Up for",
+      "inStatus": "In this status for",
+      "emptyTitle": "No live metrics",
+      "emptyDescription": "Live CPU, memory and traffic come from the InfraDash agent or the Proxmox integration."
+    },
+    "specs": "Specifications",
+    "interfaces": "Network interfaces",
+    "filesystems": "Filesystems",
+    "reportedAt": "Reported",
+    "placement": "Placement",
+    "noLocation": "No location",
+    "agent": {
+      "title": "Agent",
+      "version": "Version",
+      "lastSeen": "Last seen",
+      "manage": "Manage in Agents",
+      "none": "No agent reports for this asset yet."
+    },
+    "cost": {
+      "title": "Cost",
+      "perMonth": "per month",
+      "perYear": "{{value}} per year"
+    },
+    "notes": "Notes",
+    "attributes": "Custom attributes"
+  },
+  "interfaces": {
+    "name": "Interface",
+    "state": "State",
+    "up": "Up",
+    "down": "Down",
+    "addresses": "Addresses",
+    "mac": "MAC",
+    "speed": "Speed",
+    "uplink": "Uplink",
+    "virtual": "Virtual"
+  },
+  "metrics": {
+    "description": "History reported by the agent, averaged per interval.",
+    "cpu": "CPU",
+    "memory": "Memory",
+    "memoryTotal": "of {{value}}",
+    "disk": "Disk usage",
+    "load": "Load average (1 min)",
+    "network": "Network traffic",
+    "emptyTitle": "No metrics for this period",
+    "emptyDescription": "Metrics appear once an agent reports for this asset."
+  },
+  "children": {
+    "title": "Guests",
+    "description_one": "{{count}} VM or container hosted here.",
+    "description_other": "{{count}} VMs and containers hosted here.",
+    "emptyTitle": "Nothing hosted here yet",
+    "emptyDescription": {
+      "server": "VMs and containers running on this server appear here.",
+      "vm": "Containers running in this VM appear here.",
+      "container": "Containers do not host other assets."
+    }
+  },
+  "network": {
+    "addresses": "IP addresses",
+    "address": "Address",
+    "primaryBadge": "Primary",
+    "subnet": "Subnet",
+    "noSubnet": "Outside known subnets",
+    "interface": "Interface",
+    "dnsName": "DNS name",
+    "emptyTitle": "No IP address yet",
+    "emptyDescription": "Allocate the next free address of a subnet, or let the agent report them.",
+    "allocate": "Allocate IP",
+    "allocateTitle": "Allocate an IP address",
+    "allocateDescription": "Takes the next free address of the subnet for {{name}}.",
+    "subnetPlaceholder": "Select a subnet",
+    "subnetSearch": "Search subnets",
+    "noSubnets": "No matching subnets",
+    "subnetUsage": "{{free}} free · {{used}} used",
+    "status": "Status",
+    "dnsPlaceholder": "web-01.example.net",
+    "addressDescription": "Description",
+    "primary": "Primary address",
+    "primaryHint": "Shown as the asset's main IP.",
+    "allocated": "{{address}} allocated to {{name}}",
+    "bandwidth": "Bandwidth",
+    "average": "Average",
+    "peak": "Peak",
+    "p95": "95th percentile",
+    "transferred": "Transferred",
+    "in": "In",
+    "out": "Out",
+    "p95In": "p95 in {{value}}",
+    "p95Out": "p95 out {{value}}"
+  },
+  "storage": {
+    "pools": "Storage pools hosted",
+    "poolsDescription": "Pools provided by this asset.",
+    "noPools": "This asset hosts no storage pool",
+    "shared": "Shared",
+    "allocations_one": "{{count}} allocation",
+    "allocations_other": "{{count}} allocations",
+    "consumed": "Disks and allocations",
+    "consumedDescription": "Space this asset uses on storage pools.",
+    "noAllocations": "No allocation on any pool",
+    "allocation": "Allocation",
+    "pool": "Pool",
+    "size": "Size"
+  },
+  "backups": {
+    "title": "Backup jobs",
+    "description": "Jobs protecting this asset and their last result.",
+    "job": "Job",
+    "target": "Target",
+    "schedule": "Schedule",
+    "lastRun": "Last run",
+    "lastStatus": "Last result",
+    "size": "Size",
+    "disabled": "Disabled",
+    "emptyTitle": "Not backed up",
+    "emptyDescription": "No backup job protects this asset yet."
+  },
+  "monitoring": {
+    "monitors": "Monitors",
+    "description": "Checks run by InfraDash against this asset.",
+    "monitor": "Monitor",
+    "type": "Type",
+    "uptime24h": "Uptime 24 h",
+    "uptime7d": "Uptime 7 d",
+    "latency": "Latency",
+    "ms": "{{value}} ms",
+    "lastCheck": "Last check",
+    "emptyTitle": "No monitor yet",
+    "emptyDescription": "Add a check to be alerted when this asset stops answering.",
+    "quickTitle": "Add a monitor",
+    "quickDescription": "Starts checking right away.",
+    "name": "Name",
+    "defaultName": "{{name}} ping",
+    "target": "Host or IP",
+    "url": "URL",
+    "port": "Port",
+    "interval": "Check interval",
+    "intervals": {
+      "30": "Every 30 seconds",
+      "60": "Every minute",
+      "300": "Every 5 minutes"
+    },
+    "types": {
+      "icmp": "Ping (ICMP)",
+      "tcp": "TCP port",
+      "http": "HTTP(S)"
+    },
+    "typeHints": {
+      "icmp": "Is the host reachable?",
+      "tcp": "Does a port accept connections?",
+      "http": "Does a URL answer as expected?"
+    },
+    "add": "Add monitor",
+    "created": "Monitor {{name}} created",
+    "events": "Status history",
+    "allEvents": "All events",
+    "noEvents": "No status change yet",
+    "noReason": "No details",
+    "to": "to"
+  },
+  "locations": {
+    "title": "Locations",
+    "description": "Datacenters, offices and homelabs where your hardware lives.",
+    "add": "Add location",
+    "search": "Search locations",
+    "emptyTitle": "No locations yet",
+    "emptyDescription": "Locations group your servers by site and power the topology and the tree view.",
+    "emptyFiltered": "No locations match this search",
+    "noPlace": "Address not set",
+    "assetCount_one": "<n>{{count}}</n> asset",
+    "assetCount_other": "<n>{{count}}</n> assets",
+    "assetsColumn": "Assets",
+    "place": "City",
+    "actions": "Actions",
+    "actionsFor": "Actions for {{name}}",
+    "editTitle": "Edit {{name}}",
+    "formDescription": "Servers placed here pass it on to their VMs and containers.",
+    "name": "Name",
+    "kind": "Kind",
+    "provider": "Provider",
+    "city": "City",
+    "country": "Country",
+    "countryHint": "ISO code",
+    "address": "Address",
+    "notes": "Notes",
+    "placeholders": {
+      "name": "Paris – DC1",
+      "provider": "Equinix, OVHcloud, home..."
+    },
+    "delete": "Delete location",
+    "deleteTitle": "Delete {{name}}?",
+    "deleteEmpty": "No asset is placed here.",
+    "deleteWithAssets_one": "{{count}} asset is placed here: it is kept, without location.",
+    "deleteWithAssets_other": "{{count}} assets are placed here: they are kept, without location.",
+    "toast": {
+      "created": "{{name}} added",
+      "updated": "{{name}} saved",
+      "deleted": "{{name}} deleted"
+    }
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "agents": {
+    "title": "Agents",
+    "description": "The InfraDash agent reports live metrics and inventory from your servers and VMs. Install it with one command."
+  },
+  "actions": {
+    "add": "Add an agent",
+    "openAsset": "Open asset",
+    "settings": "Settings",
+    "revoke": "Revoke"
+  },
+  "capabilities": {
+    "docker": "Docker",
+    "proxmox": "Proxmox VE",
+    "zfs": "ZFS"
+  },
+  "filters": {
+    "label": "Filter agents",
+    "search": "Search hostname, asset, IP",
+    "connection": "Connection",
+    "count_one": "{{formatted}} agent",
+    "count_other": "{{formatted}} agents"
+  },
+  "table": {
+    "caption": "Agents",
+    "status": "Status",
+    "asset": "Asset",
+    "hostname": "Hostname",
+    "version": "Version",
+    "platform": "OS / arch",
+    "capabilities": "Detected",
+    "interval": "Interval",
+    "lastSeen": "Last seen",
+    "lastIp": "Last IP",
+    "never": "Never",
+    "actions": "Actions",
+    "actionsFor": "Actions for {{name}}"
+  },
+  "empty": {
+    "title": "No agent installed yet",
+    "description": "Agents stream CPU, memory, disk and bandwidth every few seconds and keep the inventory up to date. One command per host is all it takes.",
+    "filteredTitle": "No agent matches these filters",
+    "filteredDescription": "Try another search or connection state."
+  },
+  "edit": {
+    "title": "Agent on {{name}}",
+    "description": "Changes reach the agent with its next report.",
+    "legend": "Reporting settings",
+    "lastInventory": "Last inventory",
+    "interval": "Report interval",
+    "intervalHelp_one": "About {{formatted}} report per day. Short intervals make charts livelier and cost more storage.",
+    "intervalHelp_other": "About {{formatted}} reports per day. Short intervals make charts livelier and cost more storage.",
+    "collectDocker": "Collect Docker containers",
+    "collectDockerHelp": "Lists containers with their state and resources. Needs the agent to be allowed to read the Docker socket.",
+    "collectProxmox": "Collect Proxmox VE guests",
+    "collectProxmoxHelp": "Lists VMs and LXC containers of this node through its local read-only API token.",
+    "notDetected": "Not detected on this host for now.",
+    "revokedHint": "This agent is revoked: its settings can no longer change. Enrol the host again to resume reporting."
+  },
+  "revoke": {
+    "title": "Revoke the agent on {{name}}?",
+    "description": "Its credentials stop working at once and {{asset}} stops receiving metrics. The asset and its history are kept. To resume, enrol the host again.",
+    "confirm": "Revoke agent"
+  },
+  "delete": {
+    "title": "Delete the agent on {{name}}?",
+    "description": "The agent record is removed; {{asset}} stays in the inventory with its history. Uninstall the agent on the host too, or it will keep failing to report.",
+    "confirm": "Delete agent"
+  },
+  "tokens": {
+    "title": "Enrollment tokens",
+    "description": "Each install command carries one of these. Revoke the ones you no longer need.",
+    "showInactive": "Show expired and revoked",
+    "token": "Token",
+    "unnamed": "Unnamed token",
+    "target": "Enrols as",
+    "newServer": "New server",
+    "newVm": "New VM",
+    "newVmOn": "New VM on",
+    "state": "State",
+    "uses": "Uses",
+    "usesValue": "{{used}} / {{max}}",
+    "expires": "Expires",
+    "revokedAt": "Revoked {{date}}",
+    "created": "Created",
+    "revoke": "Revoke token",
+    "revokeTitle": "Revoke this enrollment token?",
+    "revokeDescription": "Hosts that have not run the command yet will be refused. Agents already enrolled with {{name}} keep working.",
+    "emptyActive": "No active token",
+    "emptyAll": "No token yet",
+    "emptyDescription": "\"Add an agent\" creates a token and gives you the install command."
+  },
+  "toast": {
+    "updated": "Agent on {{name}} updated",
+    "updatedHint": "The agent applies the change with its next report.",
+    "revoked": "Agent on {{name}} revoked",
+    "deleted": "Agent on {{name}} deleted",
+    "tokenRevoked": "Enrollment token revoked"
+  },
+  "wizard": {
+    "title": "Add an agent",
+    "progress": "Progress",
+    "stepDone": "done",
+    "steps": {
+      "target": "Target",
+      "options": "Options",
+      "install": "Install",
+      "waiting": "Connect"
+    },
+    "descriptions": {
+      "target": "Tell InfraDash what the new agent will report as.",
+      "options": "Choose how many hosts may use the command and for how long.",
+      "install": "Run this command on the host as root, or as a user allowed to use sudo.",
+      "waiting": "InfraDash is listening for the new agent.",
+      "connected": "The agent is enrolled and reporting."
+    },
+    "next": "Next",
+    "generate": "Generate install command",
+    "ranCommand": "I ran the command",
+    "showCommand": "Show the command",
+    "addAnother": "Add another agent",
+    "openAsset": "Open the asset",
+    "done": "Done",
+    "target": {
+      "question": "Where are you installing the agent?",
+      "modes": {
+        "new_server": {
+          "label": "A new server",
+          "description": "Physical or dedicated machine; the asset is created on enrolment."
+        },
+        "new_vm": {
+          "label": "A new VM on a host",
+          "description": "The asset is created as a VM under the server you pick."
+        },
+        "existing": {
+          "label": "An existing server or VM",
+          "description": "Attach the agent to an asset already in the inventory."
+        }
+      },
+      "parent": "Host server",
+      "parentHelp": "The server this VM runs on.",
+      "parentPlaceholder": "Choose the host",
+      "parentRequired": "Choose the host server of this VM",
+      "asset": "Asset",
+      "assetHelp": "Only servers and VMs without an active agent are listed.",
+      "assetPlaceholder": "Choose a server or VM",
+      "assetRequired": "Choose the server or VM to attach",
+      "noAgentless": "No server or VM without an agent matches",
+      "location": "Location",
+      "locationHelp": "Optional. Set on the asset created at enrolment.",
+      "name": "Token label",
+      "nameHelp": "Optional, to recognise the token later.",
+      "namePlaceholder": "web-01 install"
+    },
+    "summary": {
+      "new_server": "Enrols as a new server",
+      "new_vm": "Enrols as a new VM on {{host}}",
+      "existing": "Attaches to {{asset}}"
+    },
+    "options": {
+      "maxUses": "Hosts allowed",
+      "maxUsesHelp": "One host per command is the safest choice.",
+      "maxUsesMass_one": "Mass deployment: the same command enrols up to {{count}} host, each as its own asset.",
+      "maxUsesMass_other": "Mass deployment: the same command enrols up to {{count}} hosts, each as its own asset.",
+      "maxUsesCustom": "Custom number of hosts",
+      "maxUsesRange": "Between 1 and 1000 hosts",
+      "presets": "Common values",
+      "expiry": "Valid for",
+      "expiryHelp": "Unused commands stop working after this delay.",
+      "expiryRange": "Between 1 hour and 30 days",
+      "hours_one": "{{count}} hour",
+      "hours_other": "{{count}} hours",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days",
+      "singleUse": "1 host: a command bound to {{asset}} can only enrol that machine."
+    },
+    "install": {
+      "onceTitle": "This command is shown only once",
+      "onceBody_one": "It embeds a secret enrollment token, valid for {{count}} host until {{date}}. Copy it now: closing this window loses it.",
+      "onceBody_other": "It embeds a secret enrollment token, valid for {{count}} hosts until {{date}}. Copy it now: closing this window loses it.",
+      "publicUrlMissing": "The command points agents to <code>{{url}}</code>, guessed from this browser's address because no public URL is set. If hosts cannot reach that address, set the public URL in <settings>Settings</settings> first.",
+      "tabsLabel": "Installer",
+      "quick": "Quick install",
+      "quickHelp": "Plain shell installer: downloads the agent, verifies its checksum, enrols and starts the service.",
+      "premium": "Premium installer",
+      "premiumHelp": "A full-screen animated installer: system checks as a live checklist, a review screen, progress bars for each step and a summary of the new asset.",
+      "premiumFallback": "It falls back to plain output when the terminal cannot display it (no TTY, NO_COLOR).",
+      "uninstall": "Uninstall",
+      "uninstallHelp": "Stops the agent and removes its binary, service, configuration and user. The asset stays in InfraDash.",
+      "copyCommand": "Copy command",
+      "tokenPrivacy": "The token reaches the installer through its input, never on a command line, so other users of the host cannot see it in the process list.",
+      "dockerTitle": "Docker hosts",
+      "dockerBody": "The installer asks before giving the agent read access to the Docker socket, which is equivalent to root.",
+      "proxmoxTitle": "Proxmox VE nodes",
+      "proxmoxBody": "The installer creates a read-only API token (PVEAuditor role) so the agent can list VMs and containers.",
+      "verify": "Verify the binaries",
+      "verifyHelp": "The installers check these SHA-256 sums before installing anything.",
+      "verifyError": "Could not load the published checksums.",
+      "version": "Agent version {{version}}",
+      "copyHash": "Copy SHA-256",
+      "opensInNewTab": "(opens in a new tab)"
+    },
+    "waiting": {
+      "title": "Waiting for the agent to connect…",
+      "description": "This page updates by itself as soon as the agent enrols.",
+      "elapsed": "Waiting for {{duration}}",
+      "dead": {
+        "expired": "The token has expired",
+        "revoked": "The token was revoked",
+        "exhausted": "The token has been used up"
+      },
+      "deadHint": "Close this window and start again to get a new command.",
+      "tipsTitle": "Nothing yet?",
+      "tipOutput": "Read the installer output on the host: it ends with a clear error when something fails.",
+      "tipReach": "The host must be able to reach {{url}}.",
+      "tipStatus": "On the host, run: infradash-agent status"
+    },
+    "connected": {
+      "title": "Agent connected",
+      "titleNamed": "{{name}} is connected",
+      "description": "Live metrics appear within a few seconds and the inventory shortly after.",
+      "remaining_one": "Hosts enrolled with this command: {{used}}. It still accepts {{count}} more until it expires.",
+      "remaining_other": "Hosts enrolled with this command: {{used}}. It still accepts {{count}} more until it expires."
+    },
+    "closeConfirm": {
+      "title": "Close the installer?",
+      "description": "The install command will not be shown again. The token stays valid until it expires; revoke it from the list if you no longer need it.",
+      "confirm": "Close",
+      "cancel": "Keep it open"
+    }
+  }
+}

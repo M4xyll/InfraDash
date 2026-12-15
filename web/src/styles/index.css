@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/martian-mono/wdth.css';
+
+@import './tokens.css';
+@import './theme.css';
+@import './animations.css';
+@import './base.css';
+@import './utilities.css';
+@import './vendor.css';
+
+/* `dark:` follows the resolved theme attribute (set by public/theme-init.js). */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));

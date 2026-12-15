@@ -1,0 +1,157 @@
+/*
+ * Topology canvas styles that cannot be utilities: React Flow internals,
+ * SVG edge strokes and keyframes. Colours come from the design tokens only.
+ */
+
+/* Hidden, non-interactive handles: edges attach to them, users never see them. */
+.topo-canvas .topo-handle {
+  width: 1px;
+  height: 1px;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* React Flow drops the outline on nodes; keyboard focus must stay visible. */
+.topo-canvas .react-flow__node:focus-visible {
+  outline: none;
+}
+.topo-canvas .react-flow__node:focus-visible .topo-node {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 3px;
+}
+
+/* Nodes merged in after a refetch or an expand appear softly instead of popping in. */
+.topo-canvas .topo-fresh .topo-node {
+  animation: topo-node-in 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes topo-node-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+/* Search: matches stay lit, everything else steps back. */
+.topo-canvas .react-flow__node,
+.topo-canvas .react-flow__edge {
+  transition: opacity 180ms ease-out;
+}
+.topo-canvas.is-searching .react-flow__node:not(.topo-match) {
+  opacity: 0.22;
+}
+.topo-canvas.is-searching .react-flow__edge {
+  opacity: 0.15;
+}
+.topo-canvas .topo-match .topo-node {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 3px;
+}
+
+/* "down" nodes: a ring that breathes outward (transform/opacity only). */
+.topo-pulse {
+  position: relative;
+}
+.topo-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2px solid var(--c-down-solid);
+  opacity: 0;
+  animation: topo-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+@keyframes topo-pulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+/* Edges ------------------------------------------------------------------ */
+.topo-canvas .topo-link {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.topo-canvas .topo-link-contains {
+  stroke: var(--c-line-strong);
+  stroke-width: 1.25;
+}
+.topo-canvas .topo-link-hosts {
+  stroke: var(--c-line-strong);
+  stroke-width: 1.5;
+}
+.topo-canvas .topo-link-backup {
+  stroke: var(--c-chart-7);
+  stroke-width: 1.4;
+  stroke-dasharray: 6 5;
+}
+.topo-canvas .topo-link-storage {
+  stroke: var(--c-chart-3);
+  stroke-width: 1.8;
+  stroke-dasharray: 0.1 5;
+}
+
+.topo-canvas .topo-uplink-track {
+  fill: none;
+  stroke: var(--c-accent-soft);
+  stroke-linecap: round;
+}
+.topo-canvas .topo-uplink-flow {
+  fill: none;
+  stroke: var(--c-accent);
+  stroke-linecap: round;
+  /* One dash period is 12 units; the offset moves by two periods per cycle. */
+  stroke-dasharray: 3 9;
+  animation: topo-flow linear infinite;
+}
+.topo-canvas .topo-uplink-flow.is-idle {
+  stroke: var(--c-line-strong);
+  animation: none;
+}
+.topo-canvas .topo-uplink-flow.is-down {
+  stroke: var(--c-down);
+  opacity: 0.55;
+  animation: none;
+}
+.topo-canvas .topo-edge-hit {
+  fill: none;
+  stroke: transparent;
+  pointer-events: stroke;
+}
+@keyframes topo-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+/* Zoomed far out: stop the moving dashes, they are sub-pixel anyway. */
+.topo-canvas.is-low-detail .topo-uplink-flow {
+  animation: none;
+}
+
+/* Minimap: status colours come inline; give it the panel look. */
+.topo-canvas .react-flow__minimap {
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--sh-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topo-canvas .topo-uplink-flow,
+  .topo-pulse::after,
+  .topo-canvas .topo-fresh .topo-node {
+    animation: none;
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "home": "Accueil InfraDash",
+  "breadcrumbs": "Fil d’Ariane",
+  "skipToContent": "Aller au contenu",
+  "nav": {
+    "label": "Navigation principale",
+    "open": "Ouvrir la navigation",
+    "drawerDescription": "Pages d’InfraDash",
+    "groups": {
+      "overview": "Vue d’ensemble",
+      "infrastructure": "Infrastructure",
+      "network": "Réseau",
+      "storage": "Stockage",
+      "monitoring": "Supervision",
+      "administration": "Administration"
+    },
+    "dashboard": "Tableau de bord",
+    "tv": "Mode TV",
+    "topology": "Topologie",
+    "servers": "Serveurs",
+    "vms": "Machines virtuelles",
+    "containers": "Conteneurs",
+    "locations": "Sites",
+    "ipam": "Adresses IP",
+    "bandwidth": "Bande passante",
+    "ddos": "Anti-DDoS",
+    "storage": "Stockage",
+    "backups": "Sauvegardes",
+    "monitors": "Sondes",
+    "events": "Événements",
+    "agents": "Agents",
+    "integrations": "Intégrations",
+    "notifications": "Notifications",
+    "access": "Utilisateurs et accès",
+    "audit": "Journal d’audit",
+    "settings": "Paramètres",
+    "downBadge_one": "{{count}} équipement hors service",
+    "downBadge_many": "{{count}} équipements hors service",
+    "downBadge_other": "{{count}} équipements hors service"
+  },
+  "sidebar": {
+    "expand": "Déplier la barre latérale",
+    "collapse": "Replier la barre latérale"
+  },
+  "fleet": {
+    "empty": "Aucun équipement pour l’instant",
+    "allUp": "Tout est en ligne",
+    "down_one": "{{count}} hors service",
+    "down_many": "{{count}} hors service",
+    "down_other": "{{count}} hors service",
+    "degraded_one": "{{count}} dégradé",
+    "degraded_many": "{{count}} dégradés",
+    "degraded_other": "{{count}} dégradés",
+    "unknown_one": "{{count}} à l’état inconnu",
+    "unknown_many": "{{count}} à l’état inconnu",
+    "unknown_other": "{{count}} à l’état inconnu",
+    "maintenance_one": "{{count}} en maintenance",
+    "maintenance_many": "{{count}} en maintenance",
+    "maintenance_other": "{{count}} en maintenance",
+    "assets_one": "{{formatted}} équipement",
+    "assets_many": "{{formatted}} équipements",
+    "assets_other": "{{formatted}} équipements"
+  },
+  "realtime": {
+    "idle": "Hors ligne",
+    "connecting": "Connexion",
+    "open": "En direct",
+    "reconnecting": "Reconnexion",
+    "closed": "Hors ligne",
+    "hint": {
+      "idle": "Les mises à jour en direct sont désactivées.",
+      "connecting": "Ouverture de la connexion en direct…",
+      "open": "Les statuts et les métriques se mettent à jour en temps réel.",
+      "reconnecting": "Connexion perdue. Reconnexion automatique ; les données peuvent dater de quelques secondes.",
+      "closed": "Les mises à jour en direct sont arrêtées. Rechargez la page pour les reprendre."
+    }
+  },
+  "theme": {
+    "label": "Thème",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système"
+  },
+  "language": {
+    "label": "Langue"
+  },
+  "user": {
+    "menu": "Menu du compte de {{name}}",
+    "profile": "Profil",
+    "changePassword": "Changer le mot de passe",
+    "signOut": "Se déconnecter"
+  },
+  "palette": {
+    "label": "Palette de commandes",
+    "trigger": "Rechercher ou aller à…",
+    "placeholder": "Rechercher un équipement, une IP, un sous-réseau, ou saisir une commande",
+    "typeToSearch": "Saisissez au moins 2 caractères pour chercher dans votre infrastructure.",
+    "noResults": "Aucun résultat pour « {{query}} ».",
+    "searching": "Recherche…",
+    "groups": {
+      "results": "Résultats",
+      "page": "Cette page",
+      "navigation": "Aller à",
+      "actions": "Actions"
+    },
+    "types": {
+      "asset": "Équipement",
+      "location": "Site",
+      "subnet": "Sous-réseau",
+      "ip": "Adresse IP",
+      "backup_target": "Cible de sauvegarde",
+      "monitor": "Sonde"
+    },
+    "actions": {
+      "addServer": "Ajouter un serveur",
+      "addVm": "Ajouter une machine virtuelle",
+      "addContainer": "Ajouter un conteneur",
+      "addSubnet": "Ajouter un sous-réseau",
+      "addMonitor": "Ajouter une sonde",
+      "enrollAgent": "Installer un agent",
+      "openTv": "Ouvrir le mode TV",
+      "toggleTheme": "Basculer entre thème clair et sombre",
+      "switchLanguage": "Switch to English"
+    },
+    "hints": {
+      "navigate": "pour naviguer",
+      "open": "pour ouvrir"
+    }
+  },
+  "twoFactorBanner": {
+    "title": "La double authentification est obligatoire.",
+    "description": "Votre administrateur l’exige pour tous les comptes. Activez-la pour accéder au reste d’InfraDash.",
+    "action": "L’activer"
+  },
+  "forbidden": {
+    "title": "Vous n’avez pas accès à cette page",
+    "description": "Votre rôle n’inclut pas la permission nécessaire. Demandez à un administrateur si vous devriez l’avoir.",
+    "back": "Retour au tableau de bord"
+  },
+  "notFound": {
+    "title": "Cette page n’existe pas",
+    "description": "Le lien est peut-être obsolète, ou l’élément a été supprimé.",
+    "back": "Retour au tableau de bord"
+  },
+  "crash": {
+    "title": "Cette page a cessé de fonctionner",
+    "description": "Une erreur inattendue a interrompu la page. Un rechargement règle généralement le problème ; le détail se trouve dans la console du navigateur.",
+    "updatedTitle": "InfraDash a été mis à jour",
+    "updatedDescription": "Une version plus récente est disponible sur le serveur. Rechargez pour continuer.",
+    "reload": "Recharger"
+  },
+  "kiosk": {
+    "invalidTitle": "Ce lien TV ne fonctionne plus",
+    "invalidDescription": "Le jeton kiosque a été révoqué ou a expiré. Créez un nouveau lien TV dans Utilisateurs et accès, ou connectez-vous sur cet écran.",
+    "signIn": "Se connecter"
+  }
+}

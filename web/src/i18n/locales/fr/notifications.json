@@ -1,0 +1,171 @@
+{
+  "notifications": {
+    "title": "Notifications",
+    "description": "Les canaux qui reçoivent les alertes : webhooks, Discord, Slack et Telegram. Chacun choisit les événements qui le concernent."
+  },
+  "actions": {
+    "add": "Ajouter un canal",
+    "sendTest": "Envoyer un test",
+    "view": "Afficher"
+  },
+  "table": {
+    "caption": "Canaux de notification",
+    "name": "Nom",
+    "type": "Type",
+    "events": "Événements",
+    "eventsCount_one": "{{count}} événement",
+    "eventsCount_many": "{{count}} événements",
+    "eventsCount_other": "{{count}} événements",
+    "noEvents": "Aucun événement sélectionné",
+    "enabled": "Activé",
+    "enableLabel": "Activer {{name}}",
+    "lastSent": "Dernier envoi",
+    "never": "Jamais",
+    "lastError": "Dernière erreur",
+    "lastErrorOf": "Dernière erreur de {{name}} : {{error}}",
+    "deliveryFailing": "Dernier envoi en échec",
+    "actions": "Actions",
+    "actionsFor": "Actions pour {{name}}"
+  },
+  "empty": {
+    "title": "Aucun canal de notification",
+    "description": "Ajoutez un canal Discord, Slack, Telegram ou webhook pour être prévenu des pannes, des attaques et des sauvegardes en échec dès qu'elles surviennent."
+  },
+  "types": {
+    "webhook": {
+      "name": "Webhook",
+      "description": "Envoie une requête POST JSON vers votre propre point d'accès.",
+      "namePlaceholder": "Chaîne d'incidents"
+    },
+    "discord": {
+      "name": "Discord",
+      "description": "Publie dans un salon via un webhook Discord.",
+      "namePlaceholder": "Discord #alertes"
+    },
+    "slack": {
+      "name": "Slack",
+      "description": "Publie dans un canal via un webhook entrant Slack.",
+      "namePlaceholder": "Slack #ops"
+    },
+    "telegram": {
+      "name": "Telegram",
+      "description": "Écrit dans une conversation ou un groupe via votre bot Telegram.",
+      "namePlaceholder": "Astreinte Telegram"
+    }
+  },
+  "fields": {
+    "webhook": {
+      "url": {
+        "label": "URL du point d'accès",
+        "help": "Reçoit une requête POST avec un corps JSON. Stockée chiffrée."
+      },
+      "signing_secret": {
+        "label": "Secret de signature",
+        "help": "Facultatif. S'il est défini, chaque requête porte X-InfraDash-Signature : sha256=<HMAC-SHA256 du corps>."
+      }
+    },
+    "discord": {
+      "webhook_url": {
+        "label": "URL du webhook",
+        "help": "Paramètres du salon → Intégrations → Webhooks → Copier l'URL du webhook. Stockée chiffrée."
+      }
+    },
+    "slack": {
+      "webhook_url": {
+        "label": "URL du webhook entrant",
+        "help": "Créez une application avec les Incoming Webhooks activés et copiez l'URL du canal cible. Stockée chiffrée."
+      }
+    },
+    "telegram": {
+      "chat_id": {
+        "label": "Identifiant de conversation",
+        "help": "Identifiant de l'utilisateur, du groupe ou du canal. Les identifiants de groupe commencent par -100."
+      },
+      "bot_token": {
+        "label": "Jeton du bot",
+        "help": "Fourni par @BotFather. Ajoutez le bot au groupe avant de tester."
+      }
+    }
+  },
+  "form": {
+    "type": "Type",
+    "settings": "Paramètres du canal",
+    "name": "Nom",
+    "nameHelp": "Affiché dans la liste et dans les messages de test.",
+    "events": "Événements",
+    "eventsHelp": "Seuls ces événements sont envoyés à ce canal.",
+    "eventsRequired": "Sélectionnez au moins un événement",
+    "enabled": "Activé",
+    "enabledHelp": "Un canal désactivé garde ses paramètres mais ne reçoit plus rien."
+  },
+  "events": {
+    "selected_one": "{{count}} sur {{total}} sélectionné",
+    "selected_many": "{{count}} sur {{total}} sélectionnés",
+    "selected_other": "{{count}} sur {{total}} sélectionnés",
+    "selectAll": "Tout sélectionner",
+    "clearAll": "Tout désélectionner",
+    "selectGroup": "Tous les événements « {{group}} »",
+    "groups": {
+      "assets": "Équipements",
+      "monitors": "Sondes",
+      "agents": "Agents",
+      "ddos": "Anti-DDoS",
+      "storage": "Stockage",
+      "backups": "Sauvegardes"
+    },
+    "names": {
+      "asset_down": "Hors service",
+      "asset_up": "De nouveau en service",
+      "asset_degraded": "Dégradé",
+      "monitor_down": "En échec",
+      "monitor_up": "Rétablie",
+      "agent_offline": "Hors ligne",
+      "agent_online": "De nouveau en ligne",
+      "ddos_started": "Début d'attaque",
+      "ddos_ended": "Fin d'attaque",
+      "storage_threshold": "Seuil dépassé",
+      "backup_failed": "Sauvegarde en échec"
+    },
+    "descriptions": {
+      "asset_down": "Un serveur, une VM ou un conteneur ne répond plus.",
+      "asset_up": "Il se rétablit après une panne ou une dégradation.",
+      "asset_degraded": "Il répond mais quelque chose ne va pas.",
+      "monitor_down": "Une vérification échoue au-delà de son seuil.",
+      "monitor_up": "Une vérification en échec réussit de nouveau.",
+      "agent_offline": "Un agent cesse de remonter ses données.",
+      "agent_online": "Il remonte de nouveau ses données.",
+      "ddos_started": "Un fournisseur signale une attaque sur l'une de vos IP.",
+      "ddos_ended": "L'attaque est terminée.",
+      "storage_threshold": "Un pool dépasse le niveau d'alerte.",
+      "backup_failed": "Une tâche de sauvegarde signale un échec."
+    }
+  },
+  "test": {
+    "title": "Remise",
+    "lastSent": "Dernier envoi",
+    "description": "« Envoyer un test » remet une alerte d'exemple avec les paramètres enregistrés.",
+    "ok": "Message de test remis",
+    "failed": "Message de test non remis"
+  },
+  "sheet": {
+    "createTitle": "Ajouter un canal de notification",
+    "createDescription": "Choisissez où partent les alertes et quels événements envoyer.",
+    "create": "Ajouter le canal",
+    "webhookFormat": "Les requêtes sont des POST avec Content-Type: application/json et un corps {\"event\", \"data\", \"at\"}. Répondez avec un statut 2xx pour accuser réception."
+  },
+  "toast": {
+    "created": "{{name}} ajouté",
+    "createdHint": "Utilisez « Envoyer un test » pour vérifier la remise.",
+    "updated": "{{name}} enregistré",
+    "deleted": "{{name}} supprimé",
+    "enabled": "{{name}} activé",
+    "disabled": "{{name}} désactivé",
+    "testSent": "Message de test envoyé à {{name}}",
+    "testFailed": "Échec du message de test vers {{name}}"
+  },
+  "delete": {
+    "title": "Supprimer {{name}} ?",
+    "description": "Il ne recevra plus d'alertes et ses identifiants seront effacés. Cette action est irréversible.",
+    "confirm": "Supprimer le canal"
+  }
+}

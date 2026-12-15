@@ -1,0 +1,32 @@
+# InfraDash behind Caddy, with automatic HTTPS (Let's Encrypt / ZeroSSL).
+#
+# Used by deploy/caddy/docker-compose.caddy.yml, or copy the site block into
+# the Caddyfile of an existing Caddy (replace "infradash:8080" by the address
+# InfraDash listens on, e.g. 127.0.0.1:8080).
+#
+# Requirements for automatic HTTPS: a public DNS name pointing to this host,
+# and ports 80 and 443 reachable from the internet (ACME challenges).
+#
+# Matching InfraDash settings (deploy/.env):
+#   INFRADASH_PUBLIC_URL=https://dash.example.com
+#   INFRADASH_TRUSTED_PROXIES=<Caddy's address as seen by InfraDash>
+#     (with the compose override: the compose network subnet, e.g. 172.19.0.0/16:
+#      docker network inspect infradash_default -f '{{(index .IPAM.Config 0).Subnet}}')
+{
+	# ACME account e-mail: expiry warnings and account recovery.
+	email {$ACME_EMAIL:admin@example.com}
+}
+
+{$INFRADASH_DOMAIN:dash.example.com} {
+	encode zstd gzip
+
+	# Caddy keeps the Host header, sets X-Forwarded-For/-Proto (replacing any
+	# value sent by the client) and upgrades WebSockets (/api/v1/realtime/ws)
+	# on its own: nothing else to configure.
+	reverse_proxy infradash:8080
+
+	log {
+		output stdout
+		format console
+	}
+}

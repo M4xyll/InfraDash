@@ -1,0 +1,1 @@
+{"data":{"cores":2,"memory":"2048","name":"nas-vm","net0":"virtio=BC:24:11:AB:CD:EF,bridge=vmbr0","ostype":"l26","scsi0":"local-zfs:vm-100-disk-0,size=20G","sockets":1}}

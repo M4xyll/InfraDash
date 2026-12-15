@@ -1,0 +1,316 @@
+{
+  "ipam": {
+    "title": "Adresses IP",
+    "description": "Sous-réseaux, et les adresses libres, attribuées et réservées qu'ils contiennent."
+  },
+  "subnet": {
+    "title": "Sous-réseau"
+  },
+  "summary": {
+    "label": "Résumé de l'espace d'adressage",
+    "v4Used": "IPv4 utilisées",
+    "v4UsedHint": "<free/> libres sur <size/> utilisables",
+    "utilization": "Taux d'utilisation IPv4",
+    "utilizationHint": "{{assigned}} attribuées, {{reserved}} réservées",
+    "v6Assigned": "IPv6 attribuées",
+    "v6Hint_one": "{{count}} autre réservée ou DHCP",
+    "v6Hint_many": "{{count}} autres réservées ou DHCP",
+    "v6Hint_other": "{{count}} autres réservées ou DHCP",
+    "subnets": "Sous-réseaux",
+    "addresses_one": "{{count}} adresse enregistrée",
+    "addresses_many": "{{count}} adresses enregistrées",
+    "addresses_other": "{{count}} adresses enregistrées",
+    "publicV4": "IPv4 publiques attribuées",
+    "publicHint": "Attribuées dans des sous-réseaux publics"
+  },
+  "tabs": {
+    "label": "Vues IPAM",
+    "subnets": "Sous-réseaux",
+    "addresses": "Adresses"
+  },
+  "usage": {
+    "assigned": "Attribuées",
+    "reserved": "Réservées",
+    "dhcp": "DHCP",
+    "deprecated": "Obsolètes",
+    "free": "Libres",
+    "freeCount": "<n/> libres",
+    "aria": "{{pct}} utilisé : {{details}}",
+    "exact": "Exactement {{value}} adresses"
+  },
+  "source": {
+    "manual": "Manuelle",
+    "agent": "Agent",
+    "proxmox": "Proxmox"
+  },
+  "subnets": {
+    "add": "Ajouter un sous-réseau",
+    "caption": "Sous-réseaux",
+    "toolbar": "Filtres des sous-réseaux",
+    "search": "Rechercher réseau, nom, étiquette",
+    "versionFilter": "Version IP",
+    "publicFilter": "Sous-réseaux publics",
+    "publicOnly": "Publics uniquement",
+    "public": "Public",
+    "expandAll": "Tout déplier",
+    "collapseAll": "Tout replier",
+    "expand": "Afficher les sous-réseaux de {{cidr}}",
+    "collapse": "Masquer les sous-réseaux de {{cidr}}",
+    "hiddenChildren_one": "+{{count}}",
+    "hiddenChildren_many": "+{{count}}",
+    "hiddenChildren_other": "+{{count}}",
+    "actions": "Actions pour {{cidr}}",
+    "edit": "Modifier le sous-réseau",
+    "delete": "Supprimer le sous-réseau",
+    "columns": {
+      "cidr": "Réseau",
+      "name": "Nom",
+      "version": "Version",
+      "location": "Site",
+      "vlan": "VLAN",
+      "gateway": "Passerelle",
+      "routedTo": "Routé vers",
+      "usage": "Utilisation",
+      "actions": "Actions"
+    },
+    "empty": {
+      "title": "Aucun sous-réseau pour l'instant",
+      "description": "Ajoutez votre premier réseau pour voir quelles adresses sont libres, attribuées ou réservées.",
+      "filtered": "Aucun sous-réseau ne correspond à ces filtres"
+    }
+  },
+  "form": {
+    "createTitle": "Ajouter un sous-réseau",
+    "createDescription": "Déclarez un réseau une fois : chaque adresse qu'il contient est suivie automatiquement.",
+    "editTitle": "Modifier {{cidr}}",
+    "editDescription": "Mettez à jour la description et le routage de ce réseau.",
+    "sections": {
+      "network": "Réseau",
+      "routing": "Routage",
+      "placement": "Emplacement"
+    },
+    "cidr": "Réseau (CIDR)",
+    "cidrPlaceholder": "10.0.0.0/24",
+    "cidrHint": "IPv4 jusqu'à /8, IPv6 jusqu'à /32. Les bits d'hôte sont remis à zéro à l'enregistrement.",
+    "cidrLocked": "Le réseau d'un sous-réseau ne peut pas changer. Créez plutôt un nouveau sous-réseau.",
+    "name": "Nom",
+    "namePlaceholder": "ex. LAN serveurs",
+    "description": "Description",
+    "gateway": "Passerelle",
+    "useGateway": "Utiliser {{ip}}",
+    "vlan": "ID de VLAN",
+    "dns": "Serveurs DNS",
+    "dnsPlaceholder": "Ajouter un serveur DNS",
+    "dnsHint": "Appuyez sur Entrée après chaque adresse.",
+    "public": "Adresses publiques",
+    "publicHint": "Routables sur Internet. Comptées dans le total d'IPv4 publiques.",
+    "location": "Site",
+    "routedTo": "Routé vers",
+    "routedToHint": "Le serveur vers lequel ce bloc est routé, par exemple des IP failover ou un sous-réseau additionnel.",
+    "tags": "Étiquettes",
+    "submitCreate": "Ajouter le sous-réseau",
+    "submitEdit": "Enregistrer",
+    "created": "Sous-réseau {{cidr}} ajouté",
+    "updated": "Sous-réseau {{cidr}} mis à jour",
+    "errors": {
+      "prefixV4": "Les sous-réseaux IPv4 doivent être en /8 ou plus petits",
+      "prefixV6": "Les sous-réseaux IPv6 doivent être en /32 ou plus petits",
+      "gatewayOutside": "La passerelle doit se trouver dans le sous-réseau",
+      "dns": "Chaque serveur DNS doit être une adresse IP valide"
+    }
+  },
+  "preview": {
+    "title": "Calcul",
+    "empty": "Saisissez un réseau comme 10.0.0.0/24 ou 2001:db8::/48.",
+    "invalid": "Ce n'est pas encore un réseau valide.",
+    "normalized": "Des bits d'hôte sont présents : il sera enregistré en",
+    "prefix": "/{{prefix}}, {{bits}} bits d'hôte",
+    "network": "Réseau",
+    "broadcast": "Diffusion",
+    "none": "Aucune",
+    "firstUsable": "Première utilisable",
+    "lastUsable": "Dernière utilisable",
+    "size": "Adresses",
+    "usable": "Hôtes utilisables"
+  },
+  "deleteSubnet": {
+    "title": "Supprimer {{cidr}} ?",
+    "descriptionEmpty": "Il ne contient aucune adresse enregistrée. Les sous-réseaux qu'il contient sont conservés.",
+    "description_one": "Son adresse enregistrée est supprimée aussi. Les sous-réseaux qu'il contient sont conservés.",
+    "description_many": "Ses {{count}} adresses enregistrées sont supprimées aussi. Les sous-réseaux qu'il contient sont conservés.",
+    "description_other": "Ses {{count}} adresses enregistrées sont supprimées aussi. Les sous-réseaux qu'il contient sont conservés.",
+    "confirm": "Supprimer le sous-réseau",
+    "done": "Sous-réseau {{cidr}} supprimé"
+  },
+  "addresses": {
+    "add": "Ajouter une adresse",
+    "caption": "Adresses IP",
+    "toolbar": "Filtres des adresses",
+    "search": "Rechercher adresse, nom DNS, MAC, ressource",
+    "primary": "Principale",
+    "until": "jusqu'au {{date}}",
+    "noSubnet": "Hors de tout sous-réseau",
+    "actions": "Actions pour {{address}}",
+    "edit": "Modifier l'adresse",
+    "release": "Libérer",
+    "columns": {
+      "address": "Adresse",
+      "status": "Statut",
+      "subnet": "Sous-réseau",
+      "asset": "Ressource",
+      "dns": "Nom DNS",
+      "description": "Description",
+      "source": "Source",
+      "updated": "Mise à jour",
+      "actions": "Actions"
+    },
+    "filters": {
+      "status": "Statut",
+      "version": "Version IP",
+      "source": "Source",
+      "subnet": "Sous-réseau",
+      "anySubnet": "Tous les sous-réseaux",
+      "searchSubnets": "Rechercher un sous-réseau",
+      "noSubnets": "Aucun sous-réseau correspondant",
+      "asset": "Ressource",
+      "anyAsset": "Toutes les ressources"
+    },
+    "empty": {
+      "title": "Aucune adresse enregistrée",
+      "description": "Attribuez une adresse à une ressource, ou réservez-en une pour que personne d'autre ne la prenne.",
+      "filtered": "Aucune adresse ne correspond à ces filtres"
+    }
+  },
+  "address": {
+    "createTitle": "Ajouter une adresse",
+    "createDescription": "Le sous-réseau est déduit de l'adresse.",
+    "assignTitle": "Attribuer {{address}}",
+    "editTitle": "Modifier {{address}}",
+    "inSubnet": "Dans {{cidr}}",
+    "noSubnet": "Hors de tout sous-réseau enregistré",
+    "address": "Adresse",
+    "status": "Statut",
+    "statusHint": {
+      "assigned": "Utilisée par une ressource",
+      "reserved": "Mise de côté, jamais distribuée",
+      "dhcp": "Fait partie d'une plage DHCP",
+      "deprecated": "En cours de retrait, à ne pas réutiliser pour l'instant"
+    },
+    "asset": "Ressource",
+    "assetOptional": "Facultative pour ce statut.",
+    "interface": "Interface",
+    "mac": "Adresse MAC",
+    "dnsName": "Nom DNS",
+    "primary": "Adresse principale de la ressource",
+    "primaryHint": "Affichée comme IP principale de la ressource. Une par version d'IP.",
+    "reservedUntil": "Réservée jusqu'au",
+    "reservedUntilHint": "Facultatif. Laissez vide pour garder la réservation.",
+    "description": "Description",
+    "discoveredNotice": "Découverte par {{source}}. L'enregistrer la transforme en saisie manuelle que la découverte ne met plus à jour.",
+    "submitCreate": "Enregistrer l'adresse",
+    "submitEdit": "Enregistrer",
+    "created": "{{address}} enregistrée",
+    "updated": "{{address}} mise à jour",
+    "errors": {
+      "assetRequired": "Choisissez la ressource à laquelle cette adresse est attribuée",
+      "primaryNeedsAsset": "Seule une adresse liée à une ressource peut être principale",
+      "mac": "Saisissez une adresse MAC comme 00:1a:2b:3c:4d:5e",
+      "dnsName": "Saisissez un nom DNS valide"
+    }
+  },
+  "release": {
+    "title": "Libérer {{address}} ?",
+    "description": "L'enregistrement est supprimé et l'adresse redevient libre.",
+    "descriptionAsset": "Elle est retirée de {{asset}} et redevient libre.",
+    "confirm": "Libérer l'adresse",
+    "done": "{{address}} libérée"
+  },
+  "allocate": {
+    "title": "Attribuer la prochaine adresse libre",
+    "description": "InfraDash prend la première adresse libre de {{cidr}}, sans risque même si d'autres attribuent en même temps.",
+    "submit": "Attribuer",
+    "done": "{{address}} attribuée",
+    "full": "Ce sous-réseau n'a plus d'adresse libre."
+  },
+  "free": {
+    "title": "Adresses libres",
+    "description": "Les premières adresses d'hôte libres de {{cidr}}, prêtes à coller.",
+    "count": "Combien",
+    "copyAll": "Copier la liste",
+    "none": "Plus aucune adresse libre dans ce sous-réseau.",
+    "showing_one": "{{count}} adresse listée",
+    "showing_many": "{{count}} adresses listées",
+    "showing_other": "{{count}} adresses listées"
+  },
+  "detail": {
+    "notFound": "Sous-réseau introuvable",
+    "notFoundHint": "Il a peut-être été supprimé. Revenez à la liste pour en trouver un autre.",
+    "backToList": "Tous les sous-réseaux",
+    "copyFree": "Copier les adresses libres",
+    "allocate": "Attribuer la suivante",
+    "more": "Plus",
+    "vlanBadge": "VLAN {{id}}",
+    "donutLabel": "{{pct}} du sous-réseau utilisé",
+    "utilised": "utilisé",
+    "breakdown": "Répartition des adresses",
+    "network": "Réseau",
+    "broadcast": "Diffusion",
+    "usableRange": "Plage utilisable",
+    "size": "Taille",
+    "usable": "Adresses utilisables",
+    "gateway": "Passerelle",
+    "vlan": "VLAN",
+    "dns": "Serveurs DNS",
+    "location": "Site",
+    "routedTo": "Routé vers",
+    "parent": "Contenu dans",
+    "parentLink": "Sous-réseau parent",
+    "tags": "Étiquettes",
+    "updated": "Mise à jour",
+    "description": "Description"
+  },
+  "grid": {
+    "title": "Carte des adresses",
+    "label": "Adresses de {{first}} à {{last}}",
+    "legend": "Légende",
+    "hint": "Les flèches déplacent, Entrée attribue ou modifie, Ctrl+Début et Ctrl+Fin vont aux extrémités.",
+    "hintReadOnly": "Les flèches parcourent les adresses ; le détail s'affiche à droite.",
+    "hoverFree": "Libre : cliquez pour l'attribuer",
+    "block": "Bloc",
+    "blockOf": "{{page}} sur {{count}}",
+    "prev": "Bloc précédent",
+    "next": "Bloc suivant",
+    "jump": "Aller à",
+    "jumpInvalid": "Hors de ce sous-réseau",
+    "hideFree": "Masquer les adresses libres",
+    "listEmpty": "Toutes les adresses de ce bloc sont libres.",
+    "view": {
+      "label": "Affichage",
+      "grid": "Grille",
+      "list": "Liste"
+    },
+    "details": {
+      "title": "Adresse sélectionnée",
+      "none": "Sélectionnez une case pour voir son détail.",
+      "assign": "Attribuer",
+      "reserve": "Réserver",
+      "edit": "Modifier",
+      "free": "Personne n'utilise cette adresse. Attribuez-la à une ressource ou réservez-la.",
+      "gateway": "Passerelle du sous-réseau. Enregistrez-la pour la lier au routeur.",
+      "network": "Adresse réseau : identifie le sous-réseau, jamais attribuée à un hôte.",
+      "broadcast": "Adresse de diffusion : atteint tous les hôtes, jamais attribuée.",
+      "assigned": "Attribuée.",
+      "reserved": "Réservée.",
+      "dhcp": "Fait partie d'une plage DHCP.",
+      "deprecated": "Obsolète."
+    }
+  },
+  "v6": {
+    "title": "Adresses enregistrées",
+    "description": "Les sous-réseaux IPv6 sont trop grands pour être cartographiés adresse par adresse : celles que vous enregistrez sont listées ici.",
+    "empty": {
+      "title": "Aucune adresse enregistrée dans ce sous-réseau",
+      "description": "Enregistrez les adresses que vous distribuez pour les retrouver dans les recherches et sur les ressources."
+    }
+  }
+}

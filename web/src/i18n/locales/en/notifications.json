@@ -1,0 +1,169 @@
+{
+  "notifications": {
+    "title": "Notifications",
+    "description": "Channels that receive alerts: webhooks, Discord, Slack and Telegram. Each one picks the events it cares about."
+  },
+  "actions": {
+    "add": "Add channel",
+    "sendTest": "Send test",
+    "view": "View"
+  },
+  "table": {
+    "caption": "Notification channels",
+    "name": "Name",
+    "type": "Type",
+    "events": "Events",
+    "eventsCount_one": "{{count}} event",
+    "eventsCount_other": "{{count}} events",
+    "noEvents": "No event selected",
+    "enabled": "Enabled",
+    "enableLabel": "Enable {{name}}",
+    "lastSent": "Last sent",
+    "never": "Never",
+    "lastError": "Last error",
+    "lastErrorOf": "Last error of {{name}}: {{error}}",
+    "deliveryFailing": "Last delivery failed",
+    "actions": "Actions",
+    "actionsFor": "Actions for {{name}}"
+  },
+  "empty": {
+    "title": "No notification channel yet",
+    "description": "Add a Discord, Slack, Telegram or webhook channel to hear about outages, attacks and failed backups as they happen."
+  },
+  "types": {
+    "webhook": {
+      "name": "Webhook",
+      "description": "POST a JSON payload to your own endpoint.",
+      "namePlaceholder": "Incident pipeline"
+    },
+    "discord": {
+      "name": "Discord",
+      "description": "Post to a channel through a Discord webhook.",
+      "namePlaceholder": "Discord #alerts"
+    },
+    "slack": {
+      "name": "Slack",
+      "description": "Post to a channel through a Slack incoming webhook.",
+      "namePlaceholder": "Slack #ops"
+    },
+    "telegram": {
+      "name": "Telegram",
+      "description": "Message a chat or group through your Telegram bot.",
+      "namePlaceholder": "On-call Telegram"
+    }
+  },
+  "fields": {
+    "webhook": {
+      "url": {
+        "label": "Endpoint URL",
+        "help": "Receives a POST with a JSON body. Stored encrypted."
+      },
+      "signing_secret": {
+        "label": "Signing secret",
+        "help": "Optional. When set, each request carries X-InfraDash-Signature: sha256=<HMAC-SHA256 of the body>."
+      }
+    },
+    "discord": {
+      "webhook_url": {
+        "label": "Webhook URL",
+        "help": "Channel settings → Integrations → Webhooks → Copy webhook URL. Stored encrypted."
+      }
+    },
+    "slack": {
+      "webhook_url": {
+        "label": "Incoming webhook URL",
+        "help": "Create an app with Incoming Webhooks enabled and copy the URL of the target channel. Stored encrypted."
+      }
+    },
+    "telegram": {
+      "chat_id": {
+        "label": "Chat ID",
+        "help": "ID of the user, group or channel. Group IDs start with -100."
+      },
+      "bot_token": {
+        "label": "Bot token",
+        "help": "Given by @BotFather. Add the bot to the group before testing."
+      }
+    }
+  },
+  "form": {
+    "type": "Type",
+    "settings": "Channel settings",
+    "name": "Name",
+    "nameHelp": "Shown in the list and in test messages.",
+    "events": "Events",
+    "eventsHelp": "Only these events are sent to this channel.",
+    "eventsRequired": "Select at least one event",
+    "enabled": "Enabled",
+    "enabledHelp": "A disabled channel keeps its settings but receives nothing."
+  },
+  "events": {
+    "selected_one": "{{count}} of {{total}} selected",
+    "selected_other": "{{count}} of {{total}} selected",
+    "selectAll": "Select all",
+    "clearAll": "Clear all",
+    "selectGroup": "All {{group}} events",
+    "groups": {
+      "assets": "Assets",
+      "monitors": "Monitors",
+      "agents": "Agents",
+      "ddos": "Anti-DDoS",
+      "storage": "Storage",
+      "backups": "Backups"
+    },
+    "names": {
+      "asset_down": "Down",
+      "asset_up": "Back up",
+      "asset_degraded": "Degraded",
+      "monitor_down": "Down",
+      "monitor_up": "Recovered",
+      "agent_offline": "Offline",
+      "agent_online": "Back online",
+      "ddos_started": "Attack started",
+      "ddos_ended": "Attack ended",
+      "storage_threshold": "Threshold crossed",
+      "backup_failed": "Backup failed"
+    },
+    "descriptions": {
+      "asset_down": "A server, VM or container stops responding.",
+      "asset_up": "It recovers after being down or degraded.",
+      "asset_degraded": "It answers but something is wrong.",
+      "monitor_down": "A check fails past its threshold.",
+      "monitor_up": "A failing check passes again.",
+      "agent_offline": "An agent stops reporting.",
+      "agent_online": "It reports again.",
+      "ddos_started": "A provider reports an attack on one of your IPs.",
+      "ddos_ended": "The attack is over.",
+      "storage_threshold": "A pool fills past the warning level.",
+      "backup_failed": "A backup job reports a failure."
+    }
+  },
+  "test": {
+    "title": "Delivery",
+    "lastSent": "Last sent",
+    "description": "Send test delivers a sample alert with the saved settings.",
+    "ok": "Test message delivered",
+    "failed": "Test message not delivered"
+  },
+  "sheet": {
+    "createTitle": "Add a notification channel",
+    "createDescription": "Choose where alerts go and which events to send.",
+    "create": "Add channel",
+    "webhookFormat": "Requests are POST with Content-Type: application/json and a body {\"event\", \"data\", \"at\"}. Answer with a 2xx status to acknowledge."
+  },
+  "toast": {
+    "created": "{{name}} added",
+    "createdHint": "Use \"Send test\" to check the delivery.",
+    "updated": "{{name}} saved",
+    "deleted": "{{name}} deleted",
+    "enabled": "{{name}} enabled",
+    "disabled": "{{name}} disabled",
+    "testSent": "Test message sent to {{name}}",
+    "testFailed": "The test message to {{name}} failed"
+  },
+  "delete": {
+    "title": "Delete {{name}}?",
+    "description": "It stops receiving alerts and its credentials are erased. This cannot be undone.",
+    "confirm": "Delete channel"
+  }
+}

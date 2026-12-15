@@ -1,0 +1,49 @@
+# Build output
+/bin/
+/dist/
+/build/
+*.exe
+*.test
+*.out
+coverage.*
+
+# Embedded SPA build (copied from web/dist by `make web`)
+/internal/server/webui/dist/*
+!/internal/server/webui/dist/.gitkeep
+
+# Web
+/web/node_modules/
+/web/dist/
+/web/.vite/
+/web/coverage/
+/web/playwright-report/
+/web/test-results/
+
+# Environment & secrets
+/.dev/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+/deploy/data/
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Build orchestration scripts (local only)
+/.orchestration/
+
+# Python bytecode (scripts/e2e)
+__pycache__/
+*.pyc
+
+# Demo seeder state (holds agent tokens, webhook secret, demo passwords)
+infradash-seed-state.json
+*.seed-state.json

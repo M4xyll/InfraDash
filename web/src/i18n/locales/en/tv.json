@@ -1,0 +1,113 @@
+{
+  "tv": {
+    "title": "TV mode",
+    "subtitle": "Infrastructure status"
+  },
+  "connection": {
+    "live": "Live",
+    "connecting": "Connecting",
+    "reconnecting": "Reconnecting",
+    "polling": "Refreshing every 30 s",
+    "offline": "Server unreachable"
+  },
+  "updated": "Updated {{value}} ago",
+  "sound": {
+    "ready": "Outage chime on",
+    "blocked": "Click once to enable sound"
+  },
+  "banner": {
+    "operational": "All systems operational",
+    "down_one": "{{formatted}} down",
+    "down_other": "{{formatted}} down",
+    "degraded_one": "{{formatted}} degraded",
+    "degraded_other": "{{formatted}} degraded",
+    "unknown_one": "{{formatted}} unknown",
+    "unknown_other": "{{formatted}} unknown",
+    "maintenance_one": "{{formatted}} in maintenance",
+    "maintenance_other": "{{formatted}} in maintenance",
+    "alsoDegraded_one": "+ {{formatted}} degraded",
+    "alsoDegraded_other": "+ {{formatted}} degraded",
+    "alsoMaintenance_one": "+ {{formatted}} in maintenance",
+    "alsoMaintenance_other": "+ {{formatted}} in maintenance",
+    "empty": "No assets yet",
+    "emptyHint": "Add servers or install agents to fill this screen.",
+    "allUp_one": "{{formatted}} asset up and running",
+    "allUp_other": "{{formatted}} assets up and running",
+    "upOf_one": "{{up}} of {{formatted}} asset up",
+    "upOf_other": "{{up}} of {{formatted}} assets up",
+    "namesMore_one": "{{names}} and {{count}} more",
+    "namesMore_other": "{{names}} and {{count}} more"
+  },
+  "kinds": {
+    "server": "Servers",
+    "vm": "Virtual machines",
+    "container": "Containers"
+  },
+  "counter": {
+    "aria": "{{up}} up out of {{total}}",
+    "none": "None yet",
+    "allUp": "All up",
+    "noOutage": "None down or degraded",
+    "down_one": "{{formatted}} down",
+    "down_other": "{{formatted}} down",
+    "degraded_one": "{{formatted}} degraded",
+    "degraded_other": "{{formatted}} degraded",
+    "unknown_one": "{{formatted}} unknown",
+    "unknown_other": "{{formatted}} unknown",
+    "maintenance_one": "{{formatted}} in maintenance",
+    "maintenance_other": "{{formatted}} in maintenance"
+  },
+  "bandwidth": {
+    "title": "Bandwidth",
+    "in": "Inbound",
+    "out": "Outbound",
+    "ofCapacity": "of {{capacity}}",
+    "noCapacity": "No capacity set",
+    "chart": "Traffic over the last {{minutes}} minutes",
+    "capacityLine": "Capacity",
+    "filling_one": "Collecting live samples: the chart fills in over {{count}} minute",
+    "filling_other": "Collecting live samples: the chart fills in over {{count}} minutes",
+    "now": "Now",
+    "minutesAgo_one": "{{count}} min ago",
+    "minutesAgo_other": "{{count}} min ago"
+  },
+  "problems": {
+    "title": "Problems",
+    "page": "Page {{page}} of {{pages}}",
+    "noReason": "No reason reported",
+    "clearTitle": "Nothing to report",
+    "clearHint": "Every asset is up.",
+    "partialTitle": "Nothing down or degraded",
+    "partialHint": "Some assets have an unknown status or are in maintenance.",
+    "emptyTitle": "Waiting for assets",
+    "emptyHint": "Problems will show here once InfraDash watches something."
+  },
+  "ddos": {
+    "alert_one": "DDoS attack in progress",
+    "alert_other": "{{formatted}} DDoS attacks in progress",
+    "pps": "{{value}} pps",
+    "more_one": "And {{count}} more attack",
+    "more_other": "And {{count}} more attacks",
+    "calm": "No active DDoS attack",
+    "last24h_one": "{{count}} attack in the last 24 h",
+    "last24h_other": "{{count}} attacks in the last 24 h"
+  },
+  "capacity": {
+    "ipam": "IPv4",
+    "storage": "Storage",
+    "backup": "Backups",
+    "of": "{{used}} of {{total}}",
+    "ofAddresses": "{{used}} of {{total}} addresses",
+    "none": "Nothing configured",
+    "failed_one": "{{count}} failed job",
+    "failed_other": "{{count}} failed jobs"
+  },
+  "controls": {
+    "exit": "Dashboard",
+    "fullscreen": "Full screen",
+    "exitFullscreen": "Exit full screen"
+  },
+  "error": {
+    "retrying": "This screen keeps retrying on its own and will recover as soon as the server answers."
+  }
+}

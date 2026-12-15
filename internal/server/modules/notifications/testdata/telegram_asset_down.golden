@@ -1,0 +1,8 @@
+{
+  "chat_id": "-1001234567890",
+  "text": "<b>🔴 web-01 is DOWN</b>\nagent offline\n\n<b>Server:</b> web-01\n<b>Previous status:</b> up\n\n<a href=\"https://infradash.example.com/assets/4f1c2b8e-0000-4000-8000-000000000001\">Open in InfraDash</a> · <i>Home Lab</i>",
+  "parse_mode": "HTML",
+  "link_preview_options": {
+    "is_disabled": true
+  }
+}

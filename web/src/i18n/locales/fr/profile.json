@@ -1,0 +1,133 @@
+{
+  "profile": {
+    "title": "Profil",
+    "description": "Votre compte, votre mot de passe, la double authentification et vos sessions."
+  },
+  "account": {
+    "title": "Compte",
+    "memberSince": "Membre depuis le {{date}}",
+    "displayName": "Nom affiché",
+    "displayNameHint": "Affiché dans l’interface et le journal d’audit. Laissez vide pour utiliser votre identifiant.",
+    "saved": "Profil mis à jour",
+    "language": "Langue",
+    "languageHint": "S’applique immédiatement et vous suit sur tous vos appareils.",
+    "languageError": "Impossible d’enregistrer votre langue"
+  },
+  "password": {
+    "title": "Mot de passe",
+    "description": "Le changer vous déconnecte de vos autres sessions.",
+    "change": "Changer le mot de passe",
+    "policy": "Au moins 12 caractères, différent de votre identifiant et de votre e-mail. Une phrase de passe de quelques mots sans rapport est facile à retenir et difficile à deviner."
+  },
+  "twoFactor": {
+    "title": "Double authentification",
+    "description": "Un code d’une application d’authentification, en plus du mot de passe.",
+    "on": "Activée",
+    "off": "Désactivée",
+    "required": "Obligatoire",
+    "enabledText": "La connexion demande un code à 6 chiffres de votre application d’authentification. Si vous perdez votre téléphone, utilisez l’un de vos codes de secours.",
+    "disabledText": "Votre compte n’est protégé que par votre mot de passe. Ajoutez une application d’authentification pour qu’un mot de passe divulgué ne suffise pas à entrer.",
+    "recoveryNote": "Codes de secours perdus ? Désactivez puis réactivez la double authentification pour en obtenir de nouveaux.",
+    "setUp": "Configurer",
+    "disable": "Désactiver",
+    "setup": {
+      "title": "Configurer la double authentification",
+      "description": "Associez une application d’authentification à votre compte, puis confirmez avec un premier code.",
+      "qrLabel": "QR code pour ajouter ce compte à une application d’authentification",
+      "openApp": "Ouvrir dans mon application",
+      "scanTitle": "Scannez le QR code",
+      "scanText": "Avec une application d’authentification comme 1Password, Bitwarden, Aegis, Microsoft ou Google Authenticator.",
+      "manualTitle": "Ou saisissez la clé à la main",
+      "secretLabel": "Clé de configuration",
+      "copySecret": "Copier la clé de configuration",
+      "manualDetails": "Compte : {{account}} · Émetteur : {{issuer}} · Basé sur le temps, 6 chiffres, toutes les 30 secondes",
+      "codeTitle": "Saisissez le code à 6 chiffres affiché par l’application",
+      "codeHint": "Le code change toutes les 30 secondes ; n’importe quel code en cours fonctionne.",
+      "codeIncomplete": "Saisissez les 6 chiffres.",
+      "verify": "Vérifier et activer",
+      "restart": "Recommencer",
+      "enabledToast": "La double authentification est activée"
+    },
+    "codes": {
+      "title": "Enregistrez vos codes de secours",
+      "description": "La double authentification est activée. Ces codes ne sont affichés qu’une seule fois.",
+      "warning": "Si vous perdez votre téléphone, chacun de ces codes permet de vous connecter une fois à la place d’un code de l’application. Gardez-les dans un gestionnaire de mots de passe ou imprimez-les.",
+      "listLabel": "Codes de secours",
+      "copy": "Tout copier",
+      "download": "Télécharger en .txt",
+      "confirm": "J’ai enregistré mes codes de secours",
+      "confirmHint": "Vous ne pourrez plus les afficher.",
+      "done": "Terminé"
+    },
+    "disableDialog": {
+      "title": "Désactiver la double authentification ?",
+      "description": "Votre compte ne sera plus protégé que par votre mot de passe.",
+      "policyNote": "Si votre administrateur impose la double authentification, vous devrez la configurer à nouveau avant d’utiliser InfraDash.",
+      "password": "Mot de passe actuel",
+      "code": "Code d’authentification",
+      "codeHint": "Un code de votre application, ou l’un de vos codes de secours.",
+      "submit": "Désactiver",
+      "toast": "La double authentification est désactivée"
+    }
+  },
+  "mustSetup": {
+    "title": "Configurez la double authentification pour continuer",
+    "description": "Votre administrateur l’impose pour tous les comptes. Le reste d’InfraDash reste verrouillé d’ici là ; cela prend environ une minute.",
+    "step1": "Installez une application d’authentification",
+    "step2": "Scannez le QR code et saisissez un code",
+    "step3": "Enregistrez vos codes de secours",
+    "action": "La configurer maintenant"
+  },
+  "errors": {
+    "invalidCode": "Ce code n’est pas valide. Vérifiez l’heure de votre appareil et essayez le code en cours.",
+    "wrongPassword": "Mot de passe incorrect.",
+    "setupExpired": "Cette configuration a expiré. Recommencez pour obtenir un nouveau QR code."
+  },
+  "sessions": {
+    "title": "Sessions actives",
+    "description": "Navigateurs connectés à votre compte. En déconnecter un prend effet immédiatement.",
+    "current": "Cet appareil",
+    "activeNow": "Actif maintenant",
+    "lastSeen": "Actif",
+    "signedIn": "Connecté le {{date}}",
+    "device": {
+      "browserOnOs": "{{browser}} sur {{os}}",
+      "only": "{{name}}",
+      "unknown": "Appareil inconnu"
+    },
+    "empty": {
+      "title": "Aucune session de navigateur",
+      "description": "Vous utilisez un jeton d’API ; les connexions depuis un navigateur apparaîtront ici."
+    },
+    "revoke": {
+      "label": "Déconnecter {{device}}",
+      "title": "Déconnecter {{device}} ?",
+      "description": "Ce navigateur devra se reconnecter.",
+      "action": "Déconnecter",
+      "toast": "{{device}} déconnecté",
+      "error": "Impossible de déconnecter la session"
+    },
+    "revokeOthers": {
+      "button": "Déconnecter les autres sessions",
+      "buttonShort": "Déconnecter les autres",
+      "title": "Déconnecter vos autres sessions ?",
+      "description_one": "{{count}} autre navigateur devra se reconnecter. Celui-ci reste connecté.",
+      "description_many": "{{count}} autres navigateurs devront se reconnecter. Celui-ci reste connecté.",
+      "description_other": "{{count}} autres navigateurs devront se reconnecter. Celui-ci reste connecté.",
+      "action": "Déconnecter les autres",
+      "toast_one": "{{count}} session déconnectée",
+      "toast_many": "{{count}} sessions déconnectées",
+      "toast_other": "{{count}} sessions déconnectées"
+    }
+  },
+  "tokens": {
+    "title": "Jetons d’API personnels",
+    "description": "Des jetons qui agissent en votre nom, pour les scripts, les intégrations et les écrans TV.",
+    "add": "Nouveau jeton",
+    "manageAll": "Jetons de tous les utilisateurs",
+    "locked": {
+      "title": "Disponible après la double authentification",
+      "description": "Configurez la double authentification pour créer et gérer vos jetons."
+    }
+  }
+}

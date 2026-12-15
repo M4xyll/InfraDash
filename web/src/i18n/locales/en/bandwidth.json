@@ -1,0 +1,58 @@
+{
+  "bandwidth": {
+    "title": "Bandwidth",
+    "description": "Live and historical traffic of your servers and VMs, against the capacity you pay for.",
+    "capacitySettings": "Capacity settings"
+  },
+  "live": {
+    "title": "Live traffic",
+    "description": "Total of all servers, updated every 5 seconds.",
+    "live": "Live",
+    "reconnecting": "Reconnecting",
+    "inbound": "Inbound",
+    "outbound": "Outbound",
+    "ofCapacity": "of capacity",
+    "capacityOf": "of {{capacity}} capacity",
+    "noCapacity": "No capacity set",
+    "chartAria": "Inbound and outbound traffic of all servers over the last 10 minutes"
+  },
+  "chart": {
+    "capacity": "Capacity {{value}}",
+    "p95In": "p95 in {{value}}",
+    "p95Out": "p95 out {{value}}",
+    "historyAria": "Inbound and outbound traffic, {{range}}"
+  },
+  "history": {
+    "title": "History",
+    "description": "Total traffic of the servers. The 95th percentile is computed over 5-minute buckets.",
+    "chartTitle": "Traffic"
+  },
+  "stats": {
+    "avg": "Average",
+    "avgHint": "Mean rate over the period",
+    "max": "Peak",
+    "maxHint": "Highest rate reached",
+    "p95": "95th percentile",
+    "p95Hint": "What most transit is billed on",
+    "total": "Transferred",
+    "totalHint": "Volume over the period"
+  },
+  "assets": {
+    "title": "By server and VM",
+    "description": "Live traffic of each asset. Usage turns amber from {{pct}}% of its capacity. Select a row for its history.",
+    "alerts_one": "{{count}} asset above {{pct}}% of its capacity",
+    "alerts_other": "{{count}} assets above {{pct}}% of their capacity",
+    "asset": "Asset",
+    "capacity": "Capacity",
+    "usage": "Usage",
+    "noCapacity": "No capacity set",
+    "overThreshold": "Above the {{pct}}% alert threshold",
+    "empty": "No traffic data yet",
+    "emptyHint": "Servers and VMs appear here once their agent reports network counters."
+  },
+  "sheet": {
+    "description": "Traffic history against a {{capacity}} capacity.",
+    "descriptionNoCapacity": "Traffic history. Set a capacity on the asset to see its usage.",
+    "openAsset": "Open asset"
+  }
+}

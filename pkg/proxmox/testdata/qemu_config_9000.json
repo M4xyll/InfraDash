@@ -1,0 +1,13 @@
+{"data":{
+ "agent":"1",
+ "cores":2,
+ "digest":"1234567890abcdef1234567890abcdef12345678",
+ "ide2":"local-lvm:vm-9000-cloudinit,media=cdrom",
+ "memory":2048,
+ "name":"debian12-tpl",
+ "net0":"virtio=BC:24:11:00:90:00,bridge=vmbr0",
+ "ostype":"l26",
+ "scsi0":"local-lvm:base-9000-disk-0,size=3G",
+ "scsihw":"virtio-scsi-pci",
+ "template":1
+}}

@@ -1,0 +1,24 @@
+{
+  "read": "2026-12-15T10:00:00.000000000Z",
+  "preread": "0001-01-01T00:00:00Z",
+  "pids_stats": {"current": 5},
+  "blkio_stats": {"io_service_bytes_recursive": [
+    {"major": 8, "minor": 0, "op": "read", "value": 1000000},
+    {"major": 8, "minor": 0, "op": "write", "value": 2000000}
+  ]},
+  "cpu_stats": {
+    "cpu_usage": {"total_usage": 50000000000, "usage_in_kernelmode": 1, "usage_in_usermode": 2},
+    "system_cpu_usage": 1000000000000000,
+    "online_cpus": 4
+  },
+  "precpu_stats": {"cpu_usage": {"total_usage": 0}, "throttling_data": {}},
+  "memory_stats": {
+    "usage": 524288000,
+    "stats": {"inactive_file": 104857600, "active_file": 1, "anon": 300000000},
+    "limit": 2147483648
+  },
+  "networks": {
+    "eth0": {"rx_bytes": 10000000, "tx_bytes": 5000000},
+    "eth1": {"rx_bytes": 1000000, "tx_bytes": 500000}
+  }
+}

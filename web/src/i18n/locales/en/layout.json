@@ -1,0 +1,151 @@
+{
+  "home": "InfraDash home",
+  "breadcrumbs": "Breadcrumb",
+  "skipToContent": "Skip to content",
+  "nav": {
+    "label": "Main navigation",
+    "open": "Open navigation",
+    "drawerDescription": "Pages of InfraDash",
+    "groups": {
+      "overview": "Overview",
+      "infrastructure": "Infrastructure",
+      "network": "Network",
+      "storage": "Storage",
+      "monitoring": "Monitoring",
+      "administration": "Administration"
+    },
+    "dashboard": "Dashboard",
+    "tv": "TV mode",
+    "topology": "Topology",
+    "servers": "Servers",
+    "vms": "Virtual machines",
+    "containers": "Containers",
+    "locations": "Locations",
+    "ipam": "IP addresses",
+    "bandwidth": "Bandwidth",
+    "ddos": "Anti-DDoS",
+    "storage": "Storage",
+    "backups": "Backups",
+    "monitors": "Monitors",
+    "events": "Events",
+    "agents": "Agents",
+    "integrations": "Integrations",
+    "notifications": "Notifications",
+    "access": "Users & access",
+    "audit": "Audit log",
+    "settings": "Settings",
+    "downBadge_one": "{{count}} asset down",
+    "downBadge_other": "{{count}} assets down"
+  },
+  "sidebar": {
+    "expand": "Expand sidebar",
+    "collapse": "Collapse sidebar"
+  },
+  "fleet": {
+    "empty": "No assets yet",
+    "allUp": "All systems up",
+    "down_one": "{{count}} down",
+    "down_other": "{{count}} down",
+    "degraded_one": "{{count}} degraded",
+    "degraded_other": "{{count}} degraded",
+    "unknown_one": "{{count}} unknown",
+    "unknown_other": "{{count}} unknown",
+    "maintenance_one": "{{count}} in maintenance",
+    "maintenance_other": "{{count}} in maintenance",
+    "assets_one": "{{formatted}} asset",
+    "assets_other": "{{formatted}} assets"
+  },
+  "realtime": {
+    "idle": "Offline",
+    "connecting": "Connecting",
+    "open": "Live",
+    "reconnecting": "Reconnecting",
+    "closed": "Offline",
+    "hint": {
+      "idle": "Live updates are off.",
+      "connecting": "Opening the live connection…",
+      "open": "Statuses and metrics update in real time.",
+      "reconnecting": "Connection lost. Reconnecting automatically; data may be a few seconds old.",
+      "closed": "Live updates stopped. Reload the page to resume."
+    }
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "user": {
+    "menu": "Account menu for {{name}}",
+    "profile": "Profile",
+    "changePassword": "Change password",
+    "signOut": "Sign out"
+  },
+  "palette": {
+    "label": "Command palette",
+    "trigger": "Search or jump to…",
+    "placeholder": "Search assets, IPs, subnets, or type a command",
+    "typeToSearch": "Type at least 2 characters to search your infrastructure.",
+    "noResults": "Nothing matches “{{query}}”.",
+    "searching": "Searching…",
+    "groups": {
+      "results": "Search results",
+      "page": "This page",
+      "navigation": "Go to",
+      "actions": "Actions"
+    },
+    "types": {
+      "asset": "Asset",
+      "location": "Location",
+      "subnet": "Subnet",
+      "ip": "IP address",
+      "backup_target": "Backup target",
+      "monitor": "Monitor"
+    },
+    "actions": {
+      "addServer": "Add a server",
+      "addVm": "Add a virtual machine",
+      "addContainer": "Add a container",
+      "addSubnet": "Add a subnet",
+      "addMonitor": "Add a monitor",
+      "enrollAgent": "Install an agent",
+      "openTv": "Open TV mode",
+      "toggleTheme": "Switch between light and dark theme",
+      "switchLanguage": "Passer en français"
+    },
+    "hints": {
+      "navigate": "to move",
+      "open": "to open"
+    }
+  },
+  "twoFactorBanner": {
+    "title": "Two-factor authentication is required.",
+    "description": "Your administrator requires it for every account. Set it up to unlock the rest of InfraDash.",
+    "action": "Set it up"
+  },
+  "forbidden": {
+    "title": "You don't have access to this page",
+    "description": "Your role does not include the permission this page needs. Ask an administrator if you should have it.",
+    "back": "Back to the dashboard"
+  },
+  "notFound": {
+    "title": "This page does not exist",
+    "description": "The link may be outdated, or the item was deleted.",
+    "back": "Back to the dashboard"
+  },
+  "crash": {
+    "title": "This page stopped working",
+    "description": "An unexpected error interrupted the page. Reloading usually fixes it; the details are in the browser console.",
+    "updatedTitle": "InfraDash was updated",
+    "updatedDescription": "A newer version is available on the server. Reload to continue.",
+    "reload": "Reload"
+  },
+  "kiosk": {
+    "invalidTitle": "This TV link no longer works",
+    "invalidDescription": "The kiosk token was revoked or has expired. Create a new TV link in Users & access, or sign in on this screen.",
+    "signIn": "Sign in instead"
+  }
+}

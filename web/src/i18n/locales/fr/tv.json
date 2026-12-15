@@ -1,0 +1,132 @@
+{
+  "tv": {
+    "title": "Mode TV",
+    "subtitle": "État de l’infrastructure"
+  },
+  "connection": {
+    "live": "En direct",
+    "connecting": "Connexion",
+    "reconnecting": "Reconnexion",
+    "polling": "Actualisé toutes les 30 s",
+    "offline": "Serveur injoignable"
+  },
+  "updated": "Mis à jour il y a {{value}}",
+  "sound": {
+    "ready": "Alerte sonore activée",
+    "blocked": "Cliquez une fois pour activer le son"
+  },
+  "banner": {
+    "operational": "Tous les systèmes sont opérationnels",
+    "down_one": "{{formatted}} hors service",
+    "down_many": "{{formatted}} hors service",
+    "down_other": "{{formatted}} hors service",
+    "degraded_one": "{{formatted}} dégradé",
+    "degraded_many": "{{formatted}} dégradés",
+    "degraded_other": "{{formatted}} dégradés",
+    "unknown_one": "{{formatted}} à l’état inconnu",
+    "unknown_many": "{{formatted}} à l’état inconnu",
+    "unknown_other": "{{formatted}} à l’état inconnu",
+    "maintenance_one": "{{formatted}} en maintenance",
+    "maintenance_many": "{{formatted}} en maintenance",
+    "maintenance_other": "{{formatted}} en maintenance",
+    "alsoDegraded_one": "+ {{formatted}} dégradé",
+    "alsoDegraded_many": "+ {{formatted}} dégradés",
+    "alsoDegraded_other": "+ {{formatted}} dégradés",
+    "alsoMaintenance_one": "+ {{formatted}} en maintenance",
+    "alsoMaintenance_many": "+ {{formatted}} en maintenance",
+    "alsoMaintenance_other": "+ {{formatted}} en maintenance",
+    "empty": "Aucun équipement",
+    "emptyHint": "Ajoutez des serveurs ou installez des agents pour remplir cet écran.",
+    "allUp_one": "{{formatted}} équipement en ligne",
+    "allUp_many": "{{formatted}} équipements en ligne",
+    "allUp_other": "{{formatted}} équipements en ligne",
+    "upOf_one": "{{up}} en ligne sur {{formatted}} équipement",
+    "upOf_many": "{{up}} en ligne sur {{formatted}} équipements",
+    "upOf_other": "{{up}} en ligne sur {{formatted}} équipements",
+    "namesMore_one": "{{names}} et {{count}} autre",
+    "namesMore_many": "{{names}} et {{count}} autres",
+    "namesMore_other": "{{names}} et {{count}} autres"
+  },
+  "kinds": {
+    "server": "Serveurs",
+    "vm": "Machines virtuelles",
+    "container": "Conteneurs"
+  },
+  "counter": {
+    "aria": "{{up}} en ligne sur {{total}}",
+    "none": "Aucun pour l’instant",
+    "allUp": "Tous en ligne",
+    "noOutage": "Aucun hors service ni dégradé",
+    "down_one": "{{formatted}} hors service",
+    "down_many": "{{formatted}} hors service",
+    "down_other": "{{formatted}} hors service",
+    "degraded_one": "{{formatted}} dégradé",
+    "degraded_many": "{{formatted}} dégradés",
+    "degraded_other": "{{formatted}} dégradés",
+    "unknown_one": "{{formatted}} à l’état inconnu",
+    "unknown_many": "{{formatted}} à l’état inconnu",
+    "unknown_other": "{{formatted}} à l’état inconnu",
+    "maintenance_one": "{{formatted}} en maintenance",
+    "maintenance_many": "{{formatted}} en maintenance",
+    "maintenance_other": "{{formatted}} en maintenance"
+  },
+  "bandwidth": {
+    "title": "Bande passante",
+    "in": "Entrant",
+    "out": "Sortant",
+    "ofCapacity": "sur {{capacity}}",
+    "noCapacity": "Capacité non définie",
+    "chart": "Trafic des {{minutes}} dernières minutes",
+    "capacityLine": "Capacité",
+    "filling_one": "Collecte des mesures en direct : le graphique se remplit en {{count}} minute",
+    "filling_many": "Collecte des mesures en direct : le graphique se remplit en {{count}} minutes",
+    "filling_other": "Collecte des mesures en direct : le graphique se remplit en {{count}} minutes",
+    "now": "Maintenant",
+    "minutesAgo_one": "il y a {{count}} min",
+    "minutesAgo_many": "il y a {{count}} min",
+    "minutesAgo_other": "il y a {{count}} min"
+  },
+  "problems": {
+    "title": "Problèmes",
+    "page": "Page {{page}} sur {{pages}}",
+    "noReason": "Aucune cause signalée",
+    "clearTitle": "Rien à signaler",
+    "clearHint": "Tous les équipements sont en ligne.",
+    "partialTitle": "Rien n’est hors service ni dégradé",
+    "partialHint": "Certains équipements sont dans un état inconnu ou en maintenance.",
+    "emptyTitle": "En attente d’équipements",
+    "emptyHint": "Les problèmes s’afficheront ici dès qu’InfraDash surveillera quelque chose."
+  },
+  "ddos": {
+    "alert_one": "Attaque DDoS en cours",
+    "alert_many": "{{formatted}} attaques DDoS en cours",
+    "alert_other": "{{formatted}} attaques DDoS en cours",
+    "pps": "{{value}} paq./s",
+    "more_one": "Et {{count}} autre attaque",
+    "more_many": "Et {{count}} autres attaques",
+    "more_other": "Et {{count}} autres attaques",
+    "calm": "Aucune attaque DDoS en cours",
+    "last24h_one": "{{count}} attaque sur les dernières 24 h",
+    "last24h_many": "{{count}} attaques sur les dernières 24 h",
+    "last24h_other": "{{count}} attaques sur les dernières 24 h"
+  },
+  "capacity": {
+    "ipam": "IPv4",
+    "storage": "Stockage",
+    "backup": "Sauvegardes",
+    "of": "{{used}} sur {{total}}",
+    "ofAddresses": "{{used}} adresses sur {{total}}",
+    "none": "Rien de configuré",
+    "failed_one": "{{count}} tâche en échec",
+    "failed_many": "{{count}} tâches en échec",
+    "failed_other": "{{count}} tâches en échec"
+  },
+  "controls": {
+    "exit": "Tableau de bord",
+    "fullscreen": "Plein écran",
+    "exitFullscreen": "Quitter le plein écran"
+  },
+  "error": {
+    "retrying": "Cet écran réessaie tout seul et reprendra dès que le serveur répondra."
+  }
+}

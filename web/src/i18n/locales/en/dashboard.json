@@ -1,0 +1,202 @@
+{
+  "dashboard": {
+    "title": "Dashboard",
+    "description": "Health, capacity and traffic of your whole infrastructure at a glance."
+  },
+  "header": {
+    "greeting": {
+      "night": "Working late",
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "greetingNamed": "{{greeting}}, {{name}}",
+    "summary": {
+      "empty": "Nothing to watch yet. Add a server or install an agent to get started.",
+      "operational": "Everything is running smoothly.",
+      "partial_one": "Nothing is down, but {{count}} asset has an unknown status or is in maintenance.",
+      "partial_other": "Nothing is down, but {{count}} assets have an unknown status or are in maintenance.",
+      "attention_one": "{{count}} asset needs your attention.",
+      "attention_other": "{{count}} assets need your attention."
+    },
+    "attacks_one": "{{count}} attack in progress",
+    "attacks_other": "{{count}} attacks in progress",
+    "stale": "Couldn't refresh. Showing data from {{time}}.",
+    "openTv": "TV mode",
+    "clock": "Local time",
+    "freshLive": "Live · updated {{value}} ago",
+    "fresh": "Updated {{value}} ago"
+  },
+  "rates": {
+    "in": "Inbound",
+    "out": "Outbound"
+  },
+  "kpi": {
+    "label": "Key figures",
+    "ofTotal": "{{used}} of {{total}}",
+    "assets": {
+      "label": "Assets up",
+      "hint_one": "of {{total}} asset",
+      "hint_other": "of {{total}} assets",
+      "empty": "No assets yet",
+      "bar": "Assets by status"
+    },
+    "problems": {
+      "label": "Problems",
+      "hint": "{{down}} down · {{degraded}} degraded",
+      "none": "Nothing down or degraded"
+    },
+    "bandwidth": {
+      "label": "Live bandwidth",
+      "ofCapacity": "{{pct}} of {{capacity}} in use",
+      "noCapacity": "No capacity configured",
+      "trend": "Total traffic over the last 15 minutes"
+    },
+    "agents": {
+      "label": "Agents online",
+      "none": "No agent installed",
+      "offline_one": "{{count}} agent offline",
+      "offline_other": "{{count}} agents offline",
+      "allOnline": "All agents reporting"
+    },
+    "ddos": {
+      "label": "Active attacks",
+      "hint_one": "{{count}} in the last 24 h",
+      "hint_other": "{{count}} in the last 24 h"
+    },
+    "ipam": {
+      "label": "IPv4 used",
+      "hint": "{{used}} of {{size}} addresses",
+      "none": "No IPv4 subnet yet"
+    },
+    "storage": {
+      "label": "Storage used",
+      "none": "No storage pool yet"
+    },
+    "backup": {
+      "label": "Backup space used",
+      "failed_one": "{{count}} failed backup job",
+      "failed_other": "{{count}} failed backup jobs",
+      "none": "No backup target yet"
+    }
+  },
+  "problems": {
+    "title": "Problems",
+    "description": "Assets down or degraded, longest first",
+    "viewAll": "Monitoring",
+    "on": "on {{parent}}",
+    "noReason": "No reason reported",
+    "allClear": {
+      "title": "All systems operational",
+      "description_one": "Your {{formatted}} asset is up. Anything that goes down will show here.",
+      "description_other": "Your {{formatted}} assets are up. Anything that goes down will show here."
+    },
+    "partial": {
+      "title": "Nothing down or degraded",
+      "description_one": "{{formatted}} asset has an unknown status or is in maintenance. Anything that goes down will show here.",
+      "description_other": "{{formatted}} assets have an unknown status or are in maintenance. Anything that goes down will show here."
+    },
+    "empty": {
+      "title": "No assets yet",
+      "description": "Add your first server, or install an agent and let it register itself."
+    }
+  },
+  "bandwidth": {
+    "title": "Bandwidth",
+    "description": "Total traffic of your servers, updated live",
+    "details": "Details",
+    "stats": {
+      "now": "Right now",
+      "peak": "Peak",
+      "p95": "P95"
+    },
+    "waiting": {
+      "title": "Waiting for traffic data",
+      "description": "Agents report every few seconds; the chart fills in as samples arrive."
+    },
+    "top": {
+      "title": "Top consumers",
+      "empty": "No live traffic reported yet.",
+      "bar": "Traffic of {{name}}"
+    }
+  },
+  "composition": {
+    "title": "Infrastructure",
+    "description_one": "{{formatted}} asset by kind and status",
+    "description_other": "{{formatted}} assets by kind and status",
+    "loading": "Assets by kind and status",
+    "up": "{{up}}/{{total}} up",
+    "estimated": "Estimated split: some assets in maintenance or unknown state could belong to several kinds.",
+    "none": "None yet",
+    "kinds": {
+      "server": "Servers",
+      "vm": "Virtual machines",
+      "container": "Containers"
+    }
+  },
+  "capacity": {
+    "title": "Capacity",
+    "description": "Storage, backups and address space",
+    "storage": "Storage",
+    "storageUsed": "Used across pools",
+    "noStorage": "No storage pool yet.",
+    "backup": "Backups",
+    "backupUsed": "Used across targets",
+    "noBackup": "No backup target yet.",
+    "targets_one": "{{count}} target",
+    "targets_other": "{{count}} targets",
+    "failedJobs_one": "{{count}} failed job",
+    "failedJobs_other": "{{count}} failed jobs",
+    "ipam": "IPv4 addresses",
+    "ipamUsed": "Addresses in use",
+    "noIpam": "No IPv4 subnet yet.",
+    "subnets_one": "{{count}} subnet",
+    "subnets_other": "{{count}} subnets",
+    "ipFree_one": "{{formatted}} address still free",
+    "ipFree_other": "{{formatted}} addresses still free"
+  },
+  "ddos": {
+    "title": "Anti-DDoS",
+    "description": "Ongoing attacks on your protected addresses",
+    "last24h_one": "{{count}} attack in the last 24 h",
+    "last24h_other": "{{count}} attacks in the last 24 h",
+    "activeBadge_one": "{{count}} active",
+    "activeBadge_other": "{{count}} active",
+    "history": "History",
+    "more_one": "And {{count}} more attack",
+    "more_other": "And {{count}} more attacks",
+    "peak": "Peak",
+    "pps": "pps",
+    "calm": {
+      "title": "No active attack",
+      "description": "Mitigation providers report nothing right now."
+    }
+  },
+  "events": {
+    "title": "Recent status changes",
+    "description": "The last transitions of assets and monitors",
+    "viewAll": "All events",
+    "monitor": "Monitor {{name}}",
+    "to": "to",
+    "empty": {
+      "title": "No status change yet",
+      "description": "Transitions between up, down and degraded will appear here."
+    }
+  },
+  "actions": {
+    "title": "Quick actions",
+    "description": "Grow what InfraDash watches",
+    "addServer": {
+      "title": "Add a server",
+      "description": "Register a machine by hand"
+    },
+    "enrollAgent": {
+      "title": "Install an agent",
+      "description": "Live metrics and automatic inventory"
+    },
+    "createSubnet": {
+      "title": "Create a subnet",
+      "description": "Plan and track IP addresses"
+    }
+  }
+}

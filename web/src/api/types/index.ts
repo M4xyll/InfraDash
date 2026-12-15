@@ -1,0 +1,21 @@
+/**
+ * Barrel for every API type. Import from '@/api/types':
+ *   import type { Asset, List, Me } from '@/api/types'
+ */
+export type * from './common'
+export type * from './auth'
+export type * from './admin'
+export type * from './settings'
+export type * from './realtime'
+export { REALTIME_EVENT_TOPIC } from './realtime'
+export type * from './inventory'
+export type * from './ipam'
+export type * from './storage'
+export type * from './agents'
+export type * from './metrics'
+export type * from './monitoring'
+export type * from './integrations'
+export type * from './ddos'
+export type * from './topology'
+export type * from './overview'
+export type * from './search'

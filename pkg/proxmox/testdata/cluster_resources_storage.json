@@ -1,0 +1,4 @@
+{"data":[
+ {"content":"iso,vztmpl,backup","disk":15032385536,"id":"storage/pve1/local","maxdisk":100861726720,"node":"pve1","plugintype":"dir","shared":0,"status":"available","storage":"local","type":"storage"},
+ {"content":"images,rootdir","disk":214748364800,"id":"storage/pve1/ceph-pool","maxdisk":3298534883328,"node":"pve1","plugintype":"rbd","shared":1,"status":"available","storage":"ceph-pool","type":"storage"}
+]}

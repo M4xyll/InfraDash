@@ -1,0 +1,3 @@
+{"data":[
+ {"cpu":0.0215,"disk":8589934592,"id":"node/pve","level":"","maxcpu":8,"maxdisk":68719476736,"maxmem":34359738368,"mem":12884901888,"node":"pve","ssl_fingerprint":"AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89:AB:CD:EF:01:23:45:67:89","status":"online","type":"node","uptime":345600}
+]}

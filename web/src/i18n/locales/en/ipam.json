@@ -1,0 +1,311 @@
+{
+  "ipam": {
+    "title": "IP addresses",
+    "description": "Subnets, and the free, assigned and reserved addresses they hold."
+  },
+  "subnet": {
+    "title": "Subnet"
+  },
+  "summary": {
+    "label": "Address space summary",
+    "v4Used": "IPv4 in use",
+    "v4UsedHint": "<free/> free of <size/> usable",
+    "utilization": "IPv4 utilisation",
+    "utilizationHint": "{{assigned}} assigned, {{reserved}} reserved",
+    "v6Assigned": "IPv6 assigned",
+    "v6Hint_one": "{{count}} more reserved or DHCP",
+    "v6Hint_other": "{{count}} more reserved or DHCP",
+    "subnets": "Subnets",
+    "addresses_one": "{{count}} address recorded",
+    "addresses_other": "{{count}} addresses recorded",
+    "publicV4": "Public IPv4 assigned",
+    "publicHint": "Assigned in public subnets"
+  },
+  "tabs": {
+    "label": "IPAM views",
+    "subnets": "Subnets",
+    "addresses": "Addresses"
+  },
+  "usage": {
+    "assigned": "Assigned",
+    "reserved": "Reserved",
+    "dhcp": "DHCP",
+    "deprecated": "Deprecated",
+    "free": "Free",
+    "freeCount": "<n/> free",
+    "aria": "{{pct}} used: {{details}}",
+    "exact": "Exactly {{value}} addresses"
+  },
+  "source": {
+    "manual": "Manual",
+    "agent": "Agent",
+    "proxmox": "Proxmox"
+  },
+  "subnets": {
+    "add": "Add subnet",
+    "caption": "Subnets",
+    "toolbar": "Subnet filters",
+    "search": "Search networks, names, tags",
+    "versionFilter": "IP version",
+    "publicFilter": "Public subnets",
+    "publicOnly": "Public only",
+    "public": "Public",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
+    "expand": "Show subnets inside {{cidr}}",
+    "collapse": "Hide subnets inside {{cidr}}",
+    "hiddenChildren_one": "+{{count}}",
+    "hiddenChildren_other": "+{{count}}",
+    "actions": "Actions for {{cidr}}",
+    "edit": "Edit subnet",
+    "delete": "Delete subnet",
+    "columns": {
+      "cidr": "Network",
+      "name": "Name",
+      "version": "Version",
+      "location": "Location",
+      "vlan": "VLAN",
+      "gateway": "Gateway",
+      "routedTo": "Routed to",
+      "usage": "Usage",
+      "actions": "Actions"
+    },
+    "empty": {
+      "title": "No subnets yet",
+      "description": "Add your first network to see which addresses are free, assigned or reserved.",
+      "filtered": "No subnet matches these filters"
+    }
+  },
+  "form": {
+    "createTitle": "Add subnet",
+    "createDescription": "Record a network once; every address inside it is tracked automatically.",
+    "editTitle": "Edit {{cidr}}",
+    "editDescription": "Update how this network is described and routed.",
+    "sections": {
+      "network": "Network",
+      "routing": "Routing",
+      "placement": "Placement"
+    },
+    "cidr": "Network (CIDR)",
+    "cidrPlaceholder": "10.0.0.0/24",
+    "cidrHint": "IPv4 up to /8, IPv6 up to /32. Host bits are cleared on save.",
+    "cidrLocked": "A subnet's network cannot change. Create a new subnet instead.",
+    "name": "Name",
+    "namePlaceholder": "e.g. Servers LAN",
+    "description": "Description",
+    "gateway": "Gateway",
+    "useGateway": "Use {{ip}}",
+    "vlan": "VLAN ID",
+    "dns": "DNS servers",
+    "dnsPlaceholder": "Add a DNS server",
+    "dnsHint": "Press Enter after each address.",
+    "public": "Public addresses",
+    "publicHint": "Routable on the internet. Counted in the public IPv4 total.",
+    "location": "Location",
+    "routedTo": "Routed to",
+    "routedToHint": "The server this block is routed to, e.g. failover IPs or an additional subnet.",
+    "tags": "Tags",
+    "submitCreate": "Add subnet",
+    "submitEdit": "Save changes",
+    "created": "Subnet {{cidr}} added",
+    "updated": "Subnet {{cidr}} updated",
+    "errors": {
+      "prefixV4": "IPv4 subnets must be /8 or smaller",
+      "prefixV6": "IPv6 subnets must be /32 or smaller",
+      "gatewayOutside": "The gateway must be inside the subnet",
+      "dns": "Each DNS server must be a valid IP address"
+    }
+  },
+  "preview": {
+    "title": "Calculated",
+    "empty": "Type a network such as 10.0.0.0/24 or 2001:db8::/48.",
+    "invalid": "Not a valid network yet.",
+    "normalized": "Host bits are set: it will be saved as",
+    "prefix": "/{{prefix}}, {{bits}} host bits",
+    "network": "Network",
+    "broadcast": "Broadcast",
+    "none": "None",
+    "firstUsable": "First usable",
+    "lastUsable": "Last usable",
+    "size": "Addresses",
+    "usable": "Usable hosts"
+  },
+  "deleteSubnet": {
+    "title": "Delete {{cidr}}?",
+    "descriptionEmpty": "It holds no address record. Subnets inside it are kept.",
+    "description_one": "Its {{count}} address record is deleted too. Subnets inside it are kept.",
+    "description_other": "Its {{count}} address records are deleted too. Subnets inside it are kept.",
+    "confirm": "Delete subnet",
+    "done": "Subnet {{cidr}} deleted"
+  },
+  "addresses": {
+    "add": "Add address",
+    "caption": "IP addresses",
+    "toolbar": "Address filters",
+    "search": "Search address, DNS name, MAC, asset",
+    "primary": "Primary",
+    "until": "until {{date}}",
+    "noSubnet": "Outside any subnet",
+    "actions": "Actions for {{address}}",
+    "edit": "Edit address",
+    "release": "Release",
+    "columns": {
+      "address": "Address",
+      "status": "Status",
+      "subnet": "Subnet",
+      "asset": "Asset",
+      "dns": "DNS name",
+      "description": "Description",
+      "source": "Source",
+      "updated": "Updated",
+      "actions": "Actions"
+    },
+    "filters": {
+      "status": "Status",
+      "version": "IP version",
+      "source": "Source",
+      "subnet": "Subnet",
+      "anySubnet": "Any subnet",
+      "searchSubnets": "Search subnets",
+      "noSubnets": "No matching subnet",
+      "asset": "Asset",
+      "anyAsset": "Any asset"
+    },
+    "empty": {
+      "title": "No addresses recorded",
+      "description": "Assign an address to an asset, or reserve one so nobody else takes it.",
+      "filtered": "No address matches these filters"
+    }
+  },
+  "address": {
+    "createTitle": "Add address",
+    "createDescription": "The subnet is detected from the address.",
+    "assignTitle": "Assign {{address}}",
+    "editTitle": "Edit {{address}}",
+    "inSubnet": "In {{cidr}}",
+    "noSubnet": "Not inside any recorded subnet",
+    "address": "Address",
+    "status": "Status",
+    "statusHint": {
+      "assigned": "In use by an asset",
+      "reserved": "Held for later, never handed out",
+      "dhcp": "Part of a DHCP pool",
+      "deprecated": "Being retired, avoid reusing it yet"
+    },
+    "asset": "Asset",
+    "assetOptional": "Optional for this status.",
+    "interface": "Interface",
+    "mac": "MAC address",
+    "dnsName": "DNS name",
+    "primary": "Primary address of the asset",
+    "primaryHint": "Shown as the asset's main IP. One per IP version.",
+    "reservedUntil": "Reserved until",
+    "reservedUntilHint": "Optional. Leave empty to keep the reservation.",
+    "description": "Description",
+    "discoveredNotice": "Discovered by {{source}}. Saving turns it into a manual record that discovery no longer updates.",
+    "submitCreate": "Save address",
+    "submitEdit": "Save changes",
+    "created": "{{address}} recorded",
+    "updated": "{{address}} updated",
+    "errors": {
+      "assetRequired": "Choose the asset this address is assigned to",
+      "primaryNeedsAsset": "Only an address linked to an asset can be primary",
+      "mac": "Enter a MAC address like 00:1a:2b:3c:4d:5e",
+      "dnsName": "Enter a valid DNS name"
+    }
+  },
+  "release": {
+    "title": "Release {{address}}?",
+    "description": "The record is deleted and the address becomes free again.",
+    "descriptionAsset": "It is removed from {{asset}} and becomes free again.",
+    "confirm": "Release address",
+    "done": "{{address}} released"
+  },
+  "allocate": {
+    "title": "Allocate the next free address",
+    "description": "InfraDash takes the first free address of {{cidr}}, safely even if others allocate at the same time.",
+    "submit": "Allocate",
+    "done": "{{address}} allocated",
+    "full": "This subnet has no free address left."
+  },
+  "free": {
+    "title": "Free addresses",
+    "description": "The first free host addresses of {{cidr}}, ready to paste.",
+    "count": "How many",
+    "copyAll": "Copy the list",
+    "none": "No free address left in this subnet.",
+    "showing_one": "{{count}} address listed",
+    "showing_other": "{{count}} addresses listed"
+  },
+  "detail": {
+    "notFound": "Subnet not found",
+    "notFoundHint": "It may have been deleted. Go back to the list to find another one.",
+    "backToList": "All subnets",
+    "copyFree": "Copy free addresses",
+    "allocate": "Allocate next free",
+    "more": "More",
+    "vlanBadge": "VLAN {{id}}",
+    "donutLabel": "{{pct}} of the subnet in use",
+    "utilised": "in use",
+    "breakdown": "Address breakdown",
+    "network": "Network",
+    "broadcast": "Broadcast",
+    "usableRange": "Usable range",
+    "size": "Size",
+    "usable": "Usable addresses",
+    "gateway": "Gateway",
+    "vlan": "VLAN",
+    "dns": "DNS servers",
+    "location": "Location",
+    "routedTo": "Routed to",
+    "parent": "Inside",
+    "parentLink": "Parent subnet",
+    "tags": "Tags",
+    "updated": "Updated",
+    "description": "Description"
+  },
+  "grid": {
+    "title": "Address map",
+    "label": "Addresses {{first}} to {{last}}",
+    "legend": "Legend",
+    "hint": "Arrow keys move, Enter assigns or edits, Ctrl+Home and Ctrl+End jump to the ends.",
+    "hintReadOnly": "Arrow keys move through the addresses; details show on the right.",
+    "hoverFree": "Free: click to assign",
+    "block": "Block",
+    "blockOf": "{{page}} of {{count}}",
+    "prev": "Previous block",
+    "next": "Next block",
+    "jump": "Go to",
+    "jumpInvalid": "Not in this subnet",
+    "hideFree": "Hide free addresses",
+    "listEmpty": "Every address of this block is free.",
+    "view": {
+      "label": "Display",
+      "grid": "Grid",
+      "list": "List"
+    },
+    "details": {
+      "title": "Selected address",
+      "none": "Select a cell to see its details.",
+      "assign": "Assign",
+      "reserve": "Reserve",
+      "edit": "Edit",
+      "free": "Nobody uses this address. Assign it to an asset or reserve it.",
+      "gateway": "Gateway of the subnet. Record it to link it to the router.",
+      "network": "Network address: identifies the subnet, never assigned to a host.",
+      "broadcast": "Broadcast address: reaches every host, never assigned.",
+      "assigned": "Assigned.",
+      "reserved": "Reserved.",
+      "dhcp": "Part of a DHCP pool.",
+      "deprecated": "Deprecated."
+    }
+  },
+  "v6": {
+    "title": "Recorded addresses",
+    "description": "IPv6 subnets are too large to map address by address: the ones you record are listed here.",
+    "empty": {
+      "title": "No address recorded in this subnet",
+      "description": "Record the addresses you hand out so they show up in searches and on assets."
+    }
+  }
+}

@@ -1,0 +1,7 @@
+dist
+node_modules
+coverage
+pnpm-lock.yaml
+public/theme-init.js
+test-results
+playwright-report

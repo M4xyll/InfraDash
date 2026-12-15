@@ -1,0 +1,4 @@
+{"data":[
+ {"hardware-address":"00:00:00:00:00:00","hwaddr":"00:00:00:00:00:00","inet":"127.0.0.1/8","inet6":"::1/128","ip-addresses":[{"ip-address":"127.0.0.1","ip-address-type":"inet","prefix":8},{"ip-address":"::1","ip-address-type":"inet6","prefix":128}],"name":"lo"},
+ {"hardware-address":"bc:24:11:7e:2a:10","hwaddr":"bc:24:11:7e:2a:10","inet":"10.0.10.53/24","inet6":"fe80::be24:11ff:fe7e:2a10/64","ip-addresses":[{"ip-address":"10.0.10.53","ip-address-type":"inet","prefix":24},{"ip-address":"2001:db8:10::53","ip-address-type":"inet6","prefix":64},{"ip-address":"fe80::be24:11ff:fe7e:2a10","ip-address-type":"inet6","prefix":64}],"name":"eth0"}
+]}

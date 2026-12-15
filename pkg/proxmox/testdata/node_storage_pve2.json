@@ -1,0 +1,6 @@
+{"data":[
+ {"active":1,"avail":"88046829568","content":"iso,vztmpl,backup","enabled":"1","shared":"0","storage":"local","total":"100861726720","type":"dir","used":"12814897152"},
+ {"active":1,"avail":1717986918400,"content":"rootdir,images","enabled":1,"shared":0,"storage":"local-lvm","total":1879048192000,"type":"lvmthin","used":161061273600},
+ {"active":1,"avail":3083786518528,"content":"images,rootdir","enabled":1,"shared":1,"storage":"ceph-pool","total":3298534883328,"type":"rbd","used":214748364800},
+ {"active":1,"avail":6597069766656,"content":"backup","enabled":1,"shared":1,"storage":"nfs-backup","total":8796093022208,"type":"nfs","used":2199023255552}
+]}

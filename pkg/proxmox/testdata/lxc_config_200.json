@@ -1,0 +1,17 @@
+{"data":{
+ "arch":"amd64",
+ "cores":2,
+ "digest":"abcdefabcdefabcdefabcdefabcdefabcdefabcd",
+ "features":"nesting=1",
+ "hostname":"dns",
+ "memory":512,
+ "mp0":"ceph-pool:vm-200-disk-1,mp=/var/lib/bind,backup=1,size=2G",
+ "mp1":"/mnt/pve/shared,mp=/shared",
+ "net0":"name=eth0,bridge=vmbr0,firewall=1,gw=10.0.10.1,hwaddr=BC:24:11:7E:2A:10,ip=10.0.10.53/24,type=veth",
+ "onboot":1,
+ "ostype":"debian",
+ "rootfs":"local-lvm:vm-200-disk-0,size=8G",
+ "swap":512,
+ "tags":"infra",
+ "unprivileged":1
+}}

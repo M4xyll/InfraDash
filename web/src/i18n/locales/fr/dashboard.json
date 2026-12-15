@@ -1,0 +1,219 @@
+{
+  "dashboard": {
+    "title": "Tableau de bord",
+    "description": "La santé, la capacité et le trafic de toute votre infrastructure en un coup d'œil."
+  },
+  "header": {
+    "greeting": {
+      "night": "Bonsoir",
+      "morning": "Bonjour",
+      "afternoon": "Bon après-midi",
+      "evening": "Bonsoir"
+    },
+    "greetingNamed": "{{greeting}}, {{name}}",
+    "summary": {
+      "empty": "Rien à surveiller pour l'instant. Ajoutez un serveur ou installez un agent pour commencer.",
+      "operational": "Tout fonctionne normalement.",
+      "partial_one": "Rien n'est hors service, mais {{count}} équipement est dans un état inconnu ou en maintenance.",
+      "partial_many": "Rien n'est hors service, mais {{count}} équipements sont dans un état inconnu ou en maintenance.",
+      "partial_other": "Rien n'est hors service, mais {{count}} équipements sont dans un état inconnu ou en maintenance.",
+      "attention_one": "{{count}} équipement demande votre attention.",
+      "attention_many": "{{count}} équipements demandent votre attention.",
+      "attention_other": "{{count}} équipements demandent votre attention."
+    },
+    "attacks_one": "{{count}} attaque en cours",
+    "attacks_many": "{{count}} attaques en cours",
+    "attacks_other": "{{count}} attaques en cours",
+    "stale": "Actualisation impossible. Données de {{time}}.",
+    "openTv": "Mode TV",
+    "clock": "Heure locale",
+    "freshLive": "En direct · mis à jour il y a {{value}}",
+    "fresh": "Mis à jour il y a {{value}}"
+  },
+  "rates": {
+    "in": "Entrant",
+    "out": "Sortant"
+  },
+  "kpi": {
+    "label": "Chiffres clés",
+    "ofTotal": "{{used}} sur {{total}}",
+    "assets": {
+      "label": "Équipements en ligne",
+      "hint_one": "sur {{total}} équipement",
+      "hint_many": "sur {{total}} équipements",
+      "hint_other": "sur {{total}} équipements",
+      "empty": "Aucun équipement",
+      "bar": "Équipements par état"
+    },
+    "problems": {
+      "label": "Problèmes",
+      "hint": "{{down}} hors service · {{degraded}} en mode dégradé",
+      "none": "Rien d'hors service ni de dégradé"
+    },
+    "bandwidth": {
+      "label": "Bande passante en direct",
+      "ofCapacity": "{{pct}} des {{capacity}} utilisés",
+      "noCapacity": "Aucune capacité configurée",
+      "trend": "Trafic total des 15 dernières minutes"
+    },
+    "agents": {
+      "label": "Agents connectés",
+      "none": "Aucun agent installé",
+      "offline_one": "{{count}} agent déconnecté",
+      "offline_many": "{{count}} agents déconnectés",
+      "offline_other": "{{count}} agents déconnectés",
+      "allOnline": "Tous les agents remontent"
+    },
+    "ddos": {
+      "label": "Attaques en cours",
+      "hint_one": "{{count}} sur les dernières 24 h",
+      "hint_many": "{{count}} sur les dernières 24 h",
+      "hint_other": "{{count}} sur les dernières 24 h"
+    },
+    "ipam": {
+      "label": "IPv4 utilisées",
+      "hint": "{{used}} sur {{size}} adresses",
+      "none": "Aucun sous-réseau IPv4"
+    },
+    "storage": {
+      "label": "Stockage utilisé",
+      "none": "Aucun pool de stockage"
+    },
+    "backup": {
+      "label": "Espace de sauvegarde utilisé",
+      "failed_one": "{{count}} tâche de sauvegarde en échec",
+      "failed_many": "{{count}} tâches de sauvegarde en échec",
+      "failed_other": "{{count}} tâches de sauvegarde en échec",
+      "none": "Aucune cible de sauvegarde"
+    }
+  },
+  "problems": {
+    "title": "Problèmes",
+    "description": "Équipements hors service ou dégradés, les plus anciens d'abord",
+    "viewAll": "Supervision",
+    "on": "sur {{parent}}",
+    "noReason": "Aucune cause signalée",
+    "allClear": {
+      "title": "Tous les systèmes sont opérationnels",
+      "description_one": "Votre équipement est en ligne. Tout incident apparaîtra ici.",
+      "description_many": "Vos {{formatted}} équipements sont en ligne. Tout incident apparaîtra ici.",
+      "description_other": "Vos {{formatted}} équipements sont en ligne. Tout incident apparaîtra ici."
+    },
+    "partial": {
+      "title": "Rien n'est hors service ni dégradé",
+      "description_one": "{{formatted}} équipement est dans un état inconnu ou en maintenance. Tout incident apparaîtra ici.",
+      "description_many": "{{formatted}} équipements sont dans un état inconnu ou en maintenance. Tout incident apparaîtra ici.",
+      "description_other": "{{formatted}} équipements sont dans un état inconnu ou en maintenance. Tout incident apparaîtra ici."
+    },
+    "empty": {
+      "title": "Aucun équipement",
+      "description": "Ajoutez votre premier serveur, ou installez un agent qui s'enregistrera tout seul."
+    }
+  },
+  "bandwidth": {
+    "title": "Bande passante",
+    "description": "Trafic total de vos serveurs, en direct",
+    "details": "Détails",
+    "stats": {
+      "now": "En ce moment",
+      "peak": "Pic",
+      "p95": "P95"
+    },
+    "waiting": {
+      "title": "En attente des données de trafic",
+      "description": "Les agents remontent leurs mesures toutes les quelques secondes ; le graphique se remplit au fil des échantillons."
+    },
+    "top": {
+      "title": "Plus gros consommateurs",
+      "empty": "Aucun trafic remonté pour l'instant.",
+      "bar": "Trafic de {{name}}"
+    }
+  },
+  "composition": {
+    "title": "Infrastructure",
+    "description_one": "{{formatted}} équipement par type et par état",
+    "description_many": "{{formatted}} équipements par type et par état",
+    "description_other": "{{formatted}} équipements par type et par état",
+    "loading": "Équipements par type et par état",
+    "up": "{{up}}/{{total}} en ligne",
+    "estimated": "Répartition estimée : certains équipements en maintenance ou à l'état inconnu peuvent appartenir à plusieurs types.",
+    "none": "Aucun pour l'instant",
+    "kinds": {
+      "server": "Serveurs",
+      "vm": "Machines virtuelles",
+      "container": "Conteneurs"
+    }
+  },
+  "capacity": {
+    "title": "Capacité",
+    "description": "Stockage, sauvegardes et espace d'adressage",
+    "storage": "Stockage",
+    "storageUsed": "Utilisé sur l'ensemble des pools",
+    "noStorage": "Aucun pool de stockage pour l'instant.",
+    "backup": "Sauvegardes",
+    "backupUsed": "Utilisé sur l'ensemble des cibles",
+    "noBackup": "Aucune cible de sauvegarde pour l'instant.",
+    "targets_one": "{{count}} cible",
+    "targets_many": "{{count}} cibles",
+    "targets_other": "{{count}} cibles",
+    "failedJobs_one": "{{count}} tâche en échec",
+    "failedJobs_many": "{{count}} tâches en échec",
+    "failedJobs_other": "{{count}} tâches en échec",
+    "ipam": "Adresses IPv4",
+    "ipamUsed": "Adresses utilisées",
+    "noIpam": "Aucun sous-réseau IPv4 pour l'instant.",
+    "subnets_one": "{{count}} sous-réseau",
+    "subnets_many": "{{count}} sous-réseaux",
+    "subnets_other": "{{count}} sous-réseaux",
+    "ipFree_one": "{{formatted}} adresse encore libre",
+    "ipFree_many": "{{formatted}} adresses encore libres",
+    "ipFree_other": "{{formatted}} adresses encore libres"
+  },
+  "ddos": {
+    "title": "Anti-DDoS",
+    "description": "Attaques en cours sur vos adresses protégées",
+    "last24h_one": "{{count}} attaque sur les dernières 24 h",
+    "last24h_many": "{{count}} attaques sur les dernières 24 h",
+    "last24h_other": "{{count}} attaques sur les dernières 24 h",
+    "activeBadge_one": "{{count}} en cours",
+    "activeBadge_many": "{{count}} en cours",
+    "activeBadge_other": "{{count}} en cours",
+    "history": "Historique",
+    "more_one": "Et {{count}} autre attaque",
+    "more_many": "Et {{count}} autres attaques",
+    "more_other": "Et {{count}} autres attaques",
+    "peak": "Pic",
+    "pps": "paq./s",
+    "calm": {
+      "title": "Aucune attaque en cours",
+      "description": "Les fournisseurs de mitigation ne signalent rien pour le moment."
+    }
+  },
+  "events": {
+    "title": "Changements d'état récents",
+    "description": "Les dernières transitions des équipements et des sondes",
+    "viewAll": "Tous les événements",
+    "monitor": "Sonde {{name}}",
+    "to": "vers",
+    "empty": {
+      "title": "Aucun changement d'état",
+      "description": "Les passages entre en ligne, hors service et dégradé apparaîtront ici."
+    }
+  },
+  "actions": {
+    "title": "Actions rapides",
+    "description": "Étendez ce que surveille InfraDash",
+    "addServer": {
+      "title": "Ajouter un serveur",
+      "description": "Enregistrer une machine à la main"
+    },
+    "enrollAgent": {
+      "title": "Installer un agent",
+      "description": "Métriques en direct et inventaire automatique"
+    },
+    "createSubnet": {
+      "title": "Créer un sous-réseau",
+      "description": "Planifier et suivre les adresses IP"
+    }
+  }
+}

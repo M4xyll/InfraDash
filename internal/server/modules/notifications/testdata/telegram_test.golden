@@ -1,0 +1,8 @@
+{
+  "chat_id": "-1001234567890",
+  "text": "<b>🔔 Test notification from Home Lab</b>\nIf you can read this, the channel “ops” works.\n\n<b>Channel:</b> ops\n\n<i>Home Lab</i>",
+  "parse_mode": "HTML",
+  "link_preview_options": {
+    "is_disabled": true
+  }
+}

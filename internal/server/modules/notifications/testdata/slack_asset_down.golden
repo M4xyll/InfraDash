@@ -1,0 +1,42 @@
+{
+  "text": "🔴 web-01 is DOWN — agent offline",
+  "blocks": [
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "🔴 web-01 is DOWN",
+        "emoji": true
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "agent offline"
+      }
+    },
+    {
+      "type": "section",
+      "fields": [
+        {
+          "type": "mrkdwn",
+          "text": "*Server*\nweb-01"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*Previous status*\nup"
+        }
+      ]
+    },
+    {
+      "type": "context",
+      "elements": [
+        {
+          "type": "mrkdwn",
+          "text": "Home Lab · 2026-03-01 12:34:56 UTC · <https://infradash.example.com/assets/4f1c2b8e-0000-4000-8000-000000000001|Open in InfraDash>"
+        }
+      ]
+    }
+  ]
+}

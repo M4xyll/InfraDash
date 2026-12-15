@@ -1,0 +1,487 @@
+{
+  "title": "Administration",
+  "access": {
+    "navigation": "Access management"
+  },
+  "users": {
+    "title": "Users",
+    "description": "People who can sign in, their role and how they authenticate.",
+    "add": "Add user",
+    "you": "You",
+    "neverSignedIn": "Never",
+    "columns": {
+      "user": "User",
+      "email": "Email",
+      "role": "Role",
+      "state": "State",
+      "twoFactor": "Two-factor",
+      "lastLogin": "Last sign-in",
+      "actions": "Actions"
+    },
+    "state": {
+      "active": "Active",
+      "inactive": "Deactivated"
+    },
+    "twoFactor": {
+      "on": "Enabled",
+      "off": "Off"
+    },
+    "filters": {
+      "label": "Filter users",
+      "search": "Search name, username or email",
+      "role": "Role",
+      "allRoles": "All roles",
+      "state": "Account state"
+    },
+    "empty": {
+      "title": "No users yet",
+      "description": "Invite your team: each person gets their own account and role.",
+      "filteredTitle": "No users match these filters",
+      "filteredDescription": "Try another search, role or state."
+    },
+    "actions": {
+      "menu": "Actions for {{name}}",
+      "edit": "Edit",
+      "resetPassword": "Reset password",
+      "resetTwoFactor": "Reset two-factor",
+      "activate": "Reactivate",
+      "deactivate": "Deactivate",
+      "delete": "Delete",
+      "selfHint": "You can't deactivate or delete your own account.",
+      "exceeds": "This account has permissions you don't hold, so you can't manage it."
+    },
+    "form": {
+      "createTitle": "Add a user",
+      "createDescription": "They sign in with this username or email and the password you set.",
+      "editTitle": "Edit user",
+      "create": "Create user",
+      "displayName": "Display name",
+      "displayNameHint": "Shown in the interface and the audit log. Defaults to the username.",
+      "username": "Username",
+      "email": "Email",
+      "role": "Role",
+      "roleHint": "The role decides what this person can see and change.",
+      "rolePlaceholder": "Choose a role",
+      "rolesLoading": "Loading roles…",
+      "roleExceeds": "Has permissions you don't hold",
+      "password": "Initial password",
+      "mustChange": "Require a new password at next sign-in",
+      "mustChangeHint": "Recommended: only they will know their password.",
+      "selfTitle": "This is your account",
+      "selfHint": "Changing your own role can remove your access to this page.",
+      "createdAt": "Created",
+      "passwordState": "Password",
+      "passwordMustChange": "Must be changed at next sign-in",
+      "passwordSet": "Set by the user"
+    },
+    "password": {
+      "generate": "Generate",
+      "generated": "Generated:",
+      "copy": "Copy password"
+    },
+    "resetPassword": {
+      "title": "Reset password",
+      "description": "Choose a new password for {{name}}.",
+      "sessionsNote": "They are signed out on every device and need the new password to sign in again.",
+      "newPassword": "New password",
+      "confirm": "Confirm the password",
+      "submit": "Reset password",
+      "toast": "Password of {{name}} reset"
+    },
+    "confirm": {
+      "resetTwoFactor": {
+        "title": "Reset two-factor for {{name}}?",
+        "description": "Use this when they lost their authenticator. They sign in with their password only until they set up two-factor again (required at next sign-in if your instance enforces it).",
+        "action": "Reset two-factor",
+        "toast": "Two-factor reset for {{name}}"
+      },
+      "deactivate": {
+        "title": "Deactivate {{name}}?",
+        "description": "They are signed out everywhere and can no longer sign in. Their API tokens stop working. You can reactivate the account later.",
+        "action": "Deactivate",
+        "toast": "{{name}} deactivated"
+      },
+      "activate": {
+        "title": "Reactivate {{name}}?",
+        "description": "They can sign in again with their current password.",
+        "action": "Reactivate",
+        "toast": "{{name}} reactivated"
+      },
+      "delete": {
+        "title": "Delete {{name}}?",
+        "description": "The account, its sessions and its API tokens are removed for good. The audit log keeps their past actions.",
+        "action": "Delete user",
+        "toast": "{{name}} deleted"
+      }
+    },
+    "toast": {
+      "created": "{{name}} added",
+      "updated": "{{name}} updated"
+    }
+  },
+  "roles": {
+    "title": "Roles",
+    "description": "Permission sets assigned to users. Built-in roles cover the usual needs; add your own for finer control.",
+    "add": "New role",
+    "system": "Built-in",
+    "noDescription": "No description.",
+    "updated": "Updated",
+    "duplicate": "Duplicate {{name}}",
+    "copyName": "{{name}} (copy)",
+    "moreGroups_one": "+{{count}} more",
+    "moreGroups_other": "+{{count}} more",
+    "userCount_one": "{{count}} user",
+    "userCount_other": "{{count}} users",
+    "editor": {
+      "createTitle": "New role",
+      "createDescription": "Name it after a job, then pick what it can read and change.",
+      "editTitle": "Edit {{name}}",
+      "create": "Create role",
+      "duplicate": "Duplicate as a new role"
+    },
+    "readOnly": {
+      "system": {
+        "title": "Built-in role",
+        "description": "Built-in roles can't be changed or deleted. Duplicate one to start a custom role from it."
+      },
+      "noWrite": {
+        "title": "Read-only",
+        "description": "You need the “Manage users, roles and API tokens” permission to change roles."
+      },
+      "exceeds": {
+        "title": "Beyond your own permissions",
+        "description": "This role grants permissions you don't hold, so you can't change it. Ask an administrator."
+      }
+    },
+    "form": {
+      "name": "Name",
+      "description": "Description",
+      "descriptionHint": "Who it is for, in a sentence.",
+      "permissions": "Permissions",
+      "permissionsHint": "Write access includes read access. You can only grant permissions you hold yourself."
+    },
+    "delete": {
+      "action": "Delete role",
+      "title": "Delete the role {{name}}?",
+      "description": "No user holds it any more. This can't be undone.",
+      "inUse_one": "Assigned to {{count}} user. Move them to another role first.",
+      "inUse_other": "Assigned to {{count}} users. Move them to another role first."
+    },
+    "toast": {
+      "created": "Role {{name}} created",
+      "updated": "Role {{name}} saved",
+      "deleted": "Role {{name}} deleted"
+    }
+  },
+  "permissions": {
+    "level": {
+      "read": "Read",
+      "write": "Write"
+    },
+    "full": {
+      "label": "Full access",
+      "description": "Every permission, including those added in future versions. Equivalent to an administrator.",
+      "notAllowed": "Only users with full access can grant it."
+    },
+    "matrix": {
+      "caption": "Permissions by area",
+      "area": "Area",
+      "allRead": "Read everything",
+      "clear": "Clear",
+      "count": "{{granted}}/{{total}}",
+      "columnLabel": "{{level}} access to {{group}}",
+      "notApplicable": "Not applicable",
+      "notHeld": "You don't hold it"
+    },
+    "summary": {
+      "full": "Full access",
+      "none": "No permissions",
+      "readOnly_one": "Read-only · {{count}}",
+      "readOnly_other": "Read-only · {{count}}",
+      "custom_one": "{{count}} permission",
+      "custom_other": "{{count}} permissions"
+    },
+    "groups": {
+      "overview": "Overview",
+      "inventory": "Inventory",
+      "network": "Network",
+      "storage": "Storage & backups",
+      "monitoring": "Monitoring",
+      "topology": "Topology",
+      "agents": "Agents",
+      "integrations": "Integrations",
+      "administration": "Administration"
+    },
+    "keys": {
+      "overview_read": "View the dashboard and TV overview",
+      "assets_read": "View locations, servers, VMs and containers",
+      "assets_write": "Create, edit and delete locations and assets",
+      "ipam_read": "View subnets and IP addresses",
+      "ipam_write": "Manage subnets and IP addresses",
+      "metrics_read": "View metrics and bandwidth",
+      "ddos_read": "View anti-DDoS events and protected IPs",
+      "storage_read": "View storage pools and backups",
+      "storage_write": "Manage storage pools, allocations and backups",
+      "monitoring_read": "View monitors, status history and notification channels",
+      "monitoring_write": "Manage monitors and notification channels",
+      "topology_read": "View the topology graph",
+      "topology_write": "Save topology layouts",
+      "agents_read": "View agents and enrollment tokens",
+      "agents_write": "Enroll, configure and revoke agents",
+      "integrations_read": "View integrations",
+      "integrations_write": "Manage integrations and their credentials",
+      "users_read": "View users, roles and API tokens",
+      "users_write": "Manage users, roles and API tokens",
+      "audit_read": "View the audit log",
+      "settings_read": "View instance settings",
+      "settings_write": "Change instance settings"
+    }
+  },
+  "tokens": {
+    "title": "API tokens",
+    "description": "Tokens for scripts, integrations and TV screens, across every account.",
+    "descriptionOwn": "Your tokens for scripts, integrations and TV screens.",
+    "add": "New token",
+    "neverUsed": "Never used",
+    "noExpiry": "Never",
+    "kind": {
+      "api": "API",
+      "kiosk": "TV kiosk"
+    },
+    "columns": {
+      "name": "Name",
+      "owner": "Owner",
+      "permissions": "Permissions",
+      "prefix": "Prefix",
+      "lastUsed": "Last used",
+      "expires": "Expires",
+      "state": "State",
+      "actions": "Actions"
+    },
+    "owner": {
+      "label": "Token owner",
+      "all": "All users",
+      "me": "My tokens"
+    },
+    "empty": {
+      "title": "No tokens",
+      "description": "Create a token to call the API from a script, or to show the dashboard on a TV."
+    },
+    "form": {
+      "title": "New token",
+      "description": "The token acts on your behalf, with at most your own permissions.",
+      "name": "Name",
+      "nameHint": "Where it is used, e.g. “Backup script” or “Ops room TV”.",
+      "kind": "Type",
+      "kindApi": "For scripts and integrations calling the REST API.",
+      "kindKiosk": "Opens the read-only TV dashboard on a screen, no sign-in needed.",
+      "kioskNotAllowed": "Requires the “View the dashboard” permission.",
+      "kioskScopeTitle": "Read-only by design",
+      "kioskScope": "TV tokens can only display the overview. Anyone with the link can see it, so keep it on trusted screens.",
+      "permissions": "Permissions",
+      "permissionsHint": "Grant only what the script needs. Locked rows are permissions you don't hold.",
+      "expiry": "Expires",
+      "customDays": "Days",
+      "submit": "Create token"
+    },
+    "expiry": {
+      "presets": {
+        "7": "In 7 days",
+        "30": "In 30 days",
+        "90": "In 90 days",
+        "365": "In 1 year",
+        "never": "Never",
+        "custom": "Custom"
+      },
+      "daysUnit": "days",
+      "preview": "Expires on {{date}}.",
+      "neverWarning": "A token that never expires stays valid until you revoke it. Prefer an expiry for scripts."
+    },
+    "created": {
+      "title": "Token created",
+      "description": "Copy it now and store it somewhere safe.",
+      "secret": "Secret of {{name}}",
+      "warning": "This is the only time the token is shown. If you lose it, revoke it and create another one.",
+      "tvTitle": "Open on the TV",
+      "tvHint": "Scan the code with the TV's browser or a phone, or copy the address. The token stays in the link's #fragment, which browsers never send to servers.",
+      "qrLabel": "QR code of the TV dashboard address",
+      "copyUrl": "Copy TV address",
+      "openTv": "Open the TV view",
+      "done": "I've saved it"
+    },
+    "revoke": {
+      "label": "Revoke {{name}}",
+      "title": "Revoke {{name}}?",
+      "description": "Scripts using it stop working immediately. This can't be undone.",
+      "descriptionKiosk": "Screens showing this dashboard are disconnected immediately. This can't be undone.",
+      "action": "Revoke token"
+    },
+    "toast": {
+      "revoked": "Token {{name}} revoked"
+    }
+  },
+  "audit": {
+    "title": "Audit log",
+    "description": "Who did what, and when: sign-ins, changes and access decisions.",
+    "columns": {
+      "time": "Time",
+      "actor": "Actor",
+      "action": "Action",
+      "target": "Target",
+      "ip": "IP address",
+      "result": "Result"
+    },
+    "result": {
+      "success": "Succeeded",
+      "failure": "Failed"
+    },
+    "actorTypes": {
+      "user": "User",
+      "api_token": "API token",
+      "agent": "Agent",
+      "system": "System",
+      "anonymous": "Anonymous"
+    },
+    "targetTypes": {
+      "user": "User",
+      "role": "Role",
+      "api_token": "API token",
+      "session": "Session",
+      "settings": "Settings",
+      "asset": "Asset",
+      "agent": "Agent",
+      "location": "Location",
+      "integration": "Integration",
+      "monitor": "Monitor"
+    },
+    "filters": {
+      "label": "Filter the audit log",
+      "action": "Action, e.g. user.* or auth.login",
+      "actionLabel": "Action (ends with * to match a prefix)",
+      "actorType": "Actor type",
+      "anyActor": "Any actor",
+      "targetType": "Target type",
+      "anyTarget": "Any target",
+      "range": "Period",
+      "allTime": "All time",
+      "ranges": {
+        "24h": "Last 24 hours",
+        "7d": "Last 7 days",
+        "30d": "Last 30 days",
+        "custom": "Custom period"
+      },
+      "result": "Result",
+      "from": "From",
+      "to": "To",
+      "invertedRange": "The end must come after the start.",
+      "actorId": "Actor {{id}}",
+      "targetId": "Target {{id}}"
+    },
+    "empty": {
+      "title": "Nothing recorded yet",
+      "description": "Sign-ins and changes appear here as they happen.",
+      "filteredTitle": "No entries match these filters",
+      "filteredDescription": "Widen the period or remove a filter."
+    },
+    "detail": {
+      "actorId": "Actor ID",
+      "targetId": "Target ID",
+      "entryId": "Entry",
+      "metadata": "Details",
+      "noMetadata": "No additional details were recorded.",
+      "byActor": "All entries by this actor",
+      "forTarget": "All entries for this target"
+    },
+    "actions": {
+      "auth_login": "Signed in",
+      "auth_logout": "Signed out",
+      "auth_mfa_challenge": "Answered a two-factor challenge",
+      "auth_password_changed": "Changed their password",
+      "auth_profile_updated": "Updated their profile",
+      "auth_setup": "Completed the initial setup",
+      "auth_2fa_setup": "Started two-factor setup",
+      "auth_2fa_enabled": "Enabled two-factor authentication",
+      "auth_2fa_disabled": "Disabled two-factor authentication",
+      "session_revoke": "Signed out a session",
+      "user_create": "Created a user",
+      "user_update": "Updated a user",
+      "user_delete": "Deleted a user",
+      "user_reset_password": "Reset a user's password",
+      "user_reset_2fa": "Reset a user's two-factor",
+      "role_create": "Created a role",
+      "role_update": "Updated a role",
+      "role_delete": "Deleted a role",
+      "token_create": "Created an API token",
+      "token_revoke": "Revoked an API token",
+      "settings_update": "Changed instance settings",
+      "audit_purge": "Purged old audit entries",
+      "agent_enroll": "Enrolled an agent",
+      "agent_update": "Updated an agent",
+      "agent_revoke": "Revoked an agent",
+      "agent_delete": "Deleted an agent",
+      "asset_create": "Created an asset",
+      "asset_update": "Updated an asset",
+      "asset_delete": "Deleted an asset",
+      "location_create": "Created a location",
+      "location_update": "Updated a location",
+      "location_delete": "Deleted a location",
+      "integration_create": "Created an integration",
+      "integration_update": "Updated an integration",
+      "integration_delete": "Deleted an integration",
+      "integration_sync": "Synchronised an integration",
+      "integration_test": "Tested an integration",
+      "monitor_create": "Created a monitor",
+      "monitor_update": "Updated a monitor",
+      "monitor_delete": "Deleted a monitor",
+      "agent_enrollment_token_create": "Created an agent enrollment token",
+      "agent_enrollment_token_revoke": "Revoked an agent enrollment token",
+      "monitor_check": "Ran a monitor check",
+      "ddos_event_ingest": "Received an anti-DDoS event"
+    }
+  },
+  "guard": {
+    "lastAdmin": {
+      "title": "At least one administrator must remain",
+      "description": "This would leave nobody with full access. Give another active user full access first."
+    },
+    "self": {
+      "title": "Not on your own account",
+      "description": "You can't deactivate or delete the account you are signed in with. Ask another administrator."
+    },
+    "exceedsPermissions": {
+      "title": "Beyond your own permissions",
+      "description": "You can only grant, or manage accounts holding, permissions you have yourself."
+    },
+    "systemRole": {
+      "title": "Built-in roles can't be changed",
+      "description": "Duplicate the role and edit the copy instead."
+    },
+    "roleInUse": {
+      "title": "This role is still assigned",
+      "description": "Move its users to another role, then delete it."
+    },
+    "emailTaken": {
+      "title": "Email already in use",
+      "description": "Another account uses this email address.",
+      "field": "Another account uses this email address"
+    },
+    "usernameTaken": {
+      "title": "Username already taken",
+      "description": "Choose another username.",
+      "field": "This username is already taken"
+    },
+    "roleNameTaken": {
+      "title": "Name already used",
+      "description": "Another role has this name.",
+      "field": "Another role has this name"
+    }
+  },
+  "validation": {
+    "username": "Use 3–32 letters, digits, dots, dashes or underscores",
+    "roleRequired": "Choose a role",
+    "passwordTooShort": "Use at least 12 characters",
+    "passwordMismatch": "The passwords do not match",
+    "passwordIdentity": "The password must differ from the username and the email",
+    "permissionsRequired": "Grant at least one permission"
+  }
+}

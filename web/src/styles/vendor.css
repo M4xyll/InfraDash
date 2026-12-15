@@ -1,0 +1,43 @@
+/*
+ * Theme bridges for third-party widgets. Only CSS variables live here: the
+ * libraries' own stylesheets are imported by the features that use them
+ * (e.g. the topology feature imports '@xyflow/react/dist/style.css').
+ */
+.react-flow {
+  --xy-background-color: transparent;
+  --xy-background-pattern-color: var(--c-grid-dot);
+  --xy-edge-stroke: var(--c-line-strong);
+  --xy-edge-stroke-selected: var(--c-accent);
+  --xy-edge-stroke-width: 1.5;
+  --xy-connectionline-stroke: var(--c-accent);
+  --xy-node-color: var(--c-fg);
+  --xy-node-border: 1px solid var(--c-line);
+  --xy-node-background-color: var(--c-surface-1);
+  --xy-node-boxshadow-hover: var(--sh-md);
+  --xy-node-boxshadow-selected: 0 0 0 2px var(--c-accent);
+  --xy-node-border-radius: var(--radius-md);
+  --xy-handle-background-color: var(--c-line-strong);
+  --xy-handle-border-color: var(--c-surface-1);
+  --xy-selection-background-color: var(--c-accent-soft);
+  --xy-selection-border: 1px dashed var(--c-accent-line);
+  --xy-minimap-background-color: var(--c-surface-1);
+  --xy-minimap-mask-background-color: var(--c-overlay);
+  --xy-minimap-node-background-color: var(--c-line-strong);
+  --xy-minimap-node-stroke-color: transparent;
+  --xy-controls-button-background-color: var(--c-surface-2);
+  --xy-controls-button-background-color-hover: var(--c-surface-3);
+  --xy-controls-button-color: var(--c-fg-muted);
+  --xy-controls-button-color-hover: var(--c-fg);
+  --xy-controls-button-border-color: var(--c-line);
+  --xy-controls-box-shadow: var(--sh-sm);
+  --xy-edge-label-background-color: var(--c-surface-2);
+  --xy-edge-label-color: var(--c-fg-muted);
+  --xy-attribution-background-color: transparent;
+}
+
+/* Recharts: remove the default focus outline on the SVG surface, our
+   containers provide a visible focus ring instead. */
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}

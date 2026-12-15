@@ -1,0 +1,59 @@
+{
+  "bandwidth": {
+    "title": "Bande passante",
+    "description": "Trafic en direct et historique de vos serveurs et VM, comparé à la capacité que vous payez.",
+    "capacitySettings": "Réglages de capacité"
+  },
+  "live": {
+    "title": "Trafic en direct",
+    "description": "Total de tous les serveurs, mis à jour toutes les 5 secondes.",
+    "live": "En direct",
+    "reconnecting": "Reconnexion",
+    "inbound": "Entrant",
+    "outbound": "Sortant",
+    "ofCapacity": "de la capacité",
+    "capacityOf": "sur {{capacity}} de capacité",
+    "noCapacity": "Aucune capacité définie",
+    "chartAria": "Trafic entrant et sortant de tous les serveurs sur les 10 dernières minutes"
+  },
+  "chart": {
+    "capacity": "Capacité {{value}}",
+    "p95In": "p95 entrant {{value}}",
+    "p95Out": "p95 sortant {{value}}",
+    "historyAria": "Trafic entrant et sortant, {{range}}"
+  },
+  "history": {
+    "title": "Historique",
+    "description": "Trafic total des serveurs. Le 95e centile est calculé sur des tranches de 5 minutes.",
+    "chartTitle": "Trafic"
+  },
+  "stats": {
+    "avg": "Moyenne",
+    "avgHint": "Débit moyen sur la période",
+    "max": "Pic",
+    "maxHint": "Débit le plus élevé atteint",
+    "p95": "95e centile",
+    "p95Hint": "Base de facturation du transit",
+    "total": "Volume transféré",
+    "totalHint": "Volume sur la période"
+  },
+  "assets": {
+    "title": "Par serveur et VM",
+    "description": "Trafic en direct de chaque équipement. L'utilisation passe à l'orange à partir de {{pct}} % de sa capacité. Sélectionnez une ligne pour voir son historique.",
+    "alerts_one": "{{count}} équipement au-delà de {{pct}} % de sa capacité",
+    "alerts_many": "{{count}} équipements au-delà de {{pct}} % de leur capacité",
+    "alerts_other": "{{count}} équipements au-delà de {{pct}} % de leur capacité",
+    "asset": "Équipement",
+    "capacity": "Capacité",
+    "usage": "Utilisation",
+    "noCapacity": "Aucune capacité définie",
+    "overThreshold": "Au-delà du seuil d'alerte de {{pct}} %",
+    "empty": "Pas encore de données de trafic",
+    "emptyHint": "Les serveurs et VM apparaissent ici dès que leur agent remonte des compteurs réseau."
+  },
+  "sheet": {
+    "description": "Historique du trafic face à une capacité de {{capacity}}.",
+    "descriptionNoCapacity": "Historique du trafic. Définissez une capacité sur l'équipement pour voir son utilisation.",
+    "openAsset": "Ouvrir l'équipement"
+  }
+}

@@ -1,0 +1,8 @@
+{"data":[
+ {"cpu":0.0523,"disk":0,"diskread":5368709120,"diskwrite":10737418240,"id":"qemu/100","maxcpu":4,"maxdisk":34359738368,"maxmem":8589934592,"mem":4294967296,"name":"web-01","netin":1073741824,"netout":2147483648,"node":"pve1","status":"running","tags":"prod;web","template":0,"type":"qemu","uptime":86400,"vmid":100},
+ {"cpu":0.2,"disk":0,"diskread":1048576,"diskwrite":2097152,"id":"qemu/101","maxcpu":2,"maxdisk":85899345920,"maxmem":4294967296,"mem":3221225472,"name":"win-srv","netin":524288,"netout":1048576,"node":"pve1","status":"running","template":0,"type":"qemu","uptime":3600,"vmid":101},
+ {"cpu":0,"disk":0,"diskread":0,"diskwrite":0,"id":"qemu/9000","maxcpu":2,"maxdisk":3221225472,"maxmem":2147483648,"mem":0,"name":"debian12-tpl","netin":0,"netout":0,"node":"pve1","status":"stopped","template":1,"type":"qemu","uptime":0,"vmid":9000},
+ {"cpu":0.0031,"disk":1073741824,"diskread":104857600,"diskwrite":209715200,"id":"lxc/200","maxcpu":2,"maxdisk":8589934592,"maxmem":536870912,"mem":134217728,"name":"dns","netin":31457280,"netout":15728640,"node":"pve1","status":"running","tags":"infra","template":0,"type":"lxc","uptime":172800,"vmid":200},
+ {"cpu":0.11,"disk":0,"diskread":"7340032","diskwrite":"14680064","id":"qemu/102","maxcpu":"8","maxdisk":"107374182400","maxmem":"17179869184","mem":"12884901888","name":"db-01","netin":"3145728","netout":"6291456","node":"pve2","status":"running","template":"0","type":"qemu","uptime":"432000","vmid":"102"},
+ {"id":"lxc/201","name":"proxy","node":"pve3","status":"unknown","type":"lxc","vmid":201}
+]}

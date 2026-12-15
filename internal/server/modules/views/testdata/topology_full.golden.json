@@ -1,0 +1,262 @@
+{
+  "nodes": [
+    {
+      "id": "internet",
+      "type": "internet",
+      "ref_id": null,
+      "label": "Internet",
+      "sublabel": "",
+      "status": null,
+      "parent": null,
+      "data": {}
+    },
+    {
+      "id": "location:10000000-0000-4000-8000-000000000002",
+      "type": "location",
+      "ref_id": "10000000-0000-4000-8000-000000000002",
+      "label": "Homelab",
+      "sublabel": "homelab",
+      "status": null,
+      "parent": null,
+      "data": {
+        "subtype": "homelab",
+        "children_count": 1
+      }
+    },
+    {
+      "id": "location:10000000-0000-4000-8000-000000000001",
+      "type": "location",
+      "ref_id": "10000000-0000-4000-8000-000000000001",
+      "label": "Paris DC",
+      "sublabel": "Paris, FR",
+      "status": null,
+      "parent": null,
+      "data": {
+        "subtype": "datacenter",
+        "children_count": 1
+      }
+    },
+    {
+      "id": "server:20000000-0000-4000-8000-000000000003",
+      "type": "server",
+      "ref_id": "20000000-0000-4000-8000-000000000003",
+      "label": "edge-vps",
+      "sublabel": "edge.example.org",
+      "status": "unknown",
+      "parent": null,
+      "data": {
+        "subtype": "other",
+        "children_count": 0,
+        "tags": []
+      }
+    },
+    {
+      "id": "server:20000000-0000-4000-8000-000000000002",
+      "type": "server",
+      "ref_id": "20000000-0000-4000-8000-000000000002",
+      "label": "nas",
+      "sublabel": "nas",
+      "status": "down",
+      "parent": "location:10000000-0000-4000-8000-000000000002",
+      "data": {
+        "subtype": "nas",
+        "children_count": 0,
+        "agent_online": false,
+        "tags": []
+      }
+    },
+    {
+      "id": "server:20000000-0000-4000-8000-000000000001",
+      "type": "server",
+      "ref_id": "20000000-0000-4000-8000-000000000001",
+      "label": "pve-01",
+      "sublabel": "203.0.113.10",
+      "status": "up",
+      "parent": "location:10000000-0000-4000-8000-000000000001",
+      "data": {
+        "subtype": "dedicated",
+        "primary_ip": "203.0.113.10",
+        "rx_bps": 250000000,
+        "tx_bps": 50000000,
+        "cpu_pct": 12.35,
+        "mem_pct": 37.5,
+        "capacity_mbps": 1000,
+        "usage_pct": 25,
+        "children_count": 2,
+        "agent_online": true,
+        "tags": [
+          "prod"
+        ]
+      }
+    },
+    {
+      "id": "vm:30000000-0000-4000-8000-000000000001",
+      "type": "vm",
+      "ref_id": "30000000-0000-4000-8000-000000000001",
+      "label": "web",
+      "sublabel": "10.0.0.20",
+      "status": "degraded",
+      "parent": "server:20000000-0000-4000-8000-000000000001",
+      "data": {
+        "subtype": "vm",
+        "primary_ip": "10.0.0.20",
+        "rx_bps": 1000,
+        "tx_bps": 0,
+        "children_count": 1,
+        "tags": []
+      }
+    },
+    {
+      "id": "container:40000000-0000-4000-8000-000000000002",
+      "type": "container",
+      "ref_id": "40000000-0000-4000-8000-000000000002",
+      "label": "exporter",
+      "sublabel": "docker",
+      "status": "up",
+      "parent": "server:20000000-0000-4000-8000-000000000001",
+      "data": {
+        "subtype": "docker",
+        "children_count": 0,
+        "tags": []
+      }
+    },
+    {
+      "id": "container:40000000-0000-4000-8000-000000000001",
+      "type": "container",
+      "ref_id": "40000000-0000-4000-8000-000000000001",
+      "label": "nginx",
+      "sublabel": "nginx:1.27",
+      "status": "up",
+      "parent": "vm:30000000-0000-4000-8000-000000000001",
+      "data": {
+        "subtype": "docker",
+        "children_count": 0,
+        "tags": []
+      }
+    },
+    {
+      "id": "backup_target:50000000-0000-4000-8000-000000000002",
+      "type": "backup_target",
+      "ref_id": "50000000-0000-4000-8000-000000000002",
+      "label": "offsite",
+      "sublabel": "s3 · Wasabi",
+      "status": null,
+      "parent": null,
+      "data": {
+        "subtype": "s3"
+      }
+    },
+    {
+      "id": "backup_target:50000000-0000-4000-8000-000000000001",
+      "type": "backup_target",
+      "ref_id": "50000000-0000-4000-8000-000000000001",
+      "label": "pbs",
+      "sublabel": "pbs",
+      "status": null,
+      "parent": "location:10000000-0000-4000-8000-000000000002",
+      "data": {
+        "subtype": "pbs",
+        "usage_pct": 25
+      }
+    },
+    {
+      "id": "storage_pool:60000000-0000-4000-8000-000000000001",
+      "type": "storage_pool",
+      "ref_id": "60000000-0000-4000-8000-000000000001",
+      "label": "rpool",
+      "sublabel": "zfs",
+      "status": null,
+      "parent": "server:20000000-0000-4000-8000-000000000001",
+      "data": {
+        "subtype": "zfs",
+        "usage_pct": 25
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "uplink:internet-\u003eserver:20000000-0000-4000-8000-000000000001",
+      "source": "internet",
+      "target": "server:20000000-0000-4000-8000-000000000001",
+      "type": "uplink",
+      "data": {
+        "rx_bps": 250000000,
+        "tx_bps": 50000000
+      }
+    },
+    {
+      "id": "uplink:internet-\u003eserver:20000000-0000-4000-8000-000000000002",
+      "source": "internet",
+      "target": "server:20000000-0000-4000-8000-000000000002",
+      "type": "uplink",
+      "data": {}
+    },
+    {
+      "id": "uplink:internet-\u003eserver:20000000-0000-4000-8000-000000000003",
+      "source": "internet",
+      "target": "server:20000000-0000-4000-8000-000000000003",
+      "type": "uplink",
+      "data": {}
+    },
+    {
+      "id": "contains:location:10000000-0000-4000-8000-000000000001-\u003eserver:20000000-0000-4000-8000-000000000001",
+      "source": "location:10000000-0000-4000-8000-000000000001",
+      "target": "server:20000000-0000-4000-8000-000000000001",
+      "type": "contains",
+      "data": {}
+    },
+    {
+      "id": "contains:location:10000000-0000-4000-8000-000000000002-\u003eserver:20000000-0000-4000-8000-000000000002",
+      "source": "location:10000000-0000-4000-8000-000000000002",
+      "target": "server:20000000-0000-4000-8000-000000000002",
+      "type": "contains",
+      "data": {}
+    },
+    {
+      "id": "hosts:server:20000000-0000-4000-8000-000000000001-\u003econtainer:40000000-0000-4000-8000-000000000002",
+      "source": "server:20000000-0000-4000-8000-000000000001",
+      "target": "container:40000000-0000-4000-8000-000000000002",
+      "type": "hosts",
+      "data": {}
+    },
+    {
+      "id": "hosts:server:20000000-0000-4000-8000-000000000001-\u003evm:30000000-0000-4000-8000-000000000001",
+      "source": "server:20000000-0000-4000-8000-000000000001",
+      "target": "vm:30000000-0000-4000-8000-000000000001",
+      "type": "hosts",
+      "data": {
+        "rx_bps": 1000,
+        "tx_bps": 0
+      }
+    },
+    {
+      "id": "hosts:vm:30000000-0000-4000-8000-000000000001-\u003econtainer:40000000-0000-4000-8000-000000000001",
+      "source": "vm:30000000-0000-4000-8000-000000000001",
+      "target": "container:40000000-0000-4000-8000-000000000001",
+      "type": "hosts",
+      "data": {}
+    },
+    {
+      "id": "backup:container:40000000-0000-4000-8000-000000000001-\u003ebackup_target:50000000-0000-4000-8000-000000000002",
+      "source": "container:40000000-0000-4000-8000-000000000001",
+      "target": "backup_target:50000000-0000-4000-8000-000000000002",
+      "type": "backup",
+      "data": {}
+    },
+    {
+      "id": "backup:vm:30000000-0000-4000-8000-000000000001-\u003ebackup_target:50000000-0000-4000-8000-000000000001",
+      "source": "vm:30000000-0000-4000-8000-000000000001",
+      "target": "backup_target:50000000-0000-4000-8000-000000000001",
+      "type": "backup",
+      "data": {}
+    },
+    {
+      "id": "storage:server:20000000-0000-4000-8000-000000000001-\u003estorage_pool:60000000-0000-4000-8000-000000000001",
+      "source": "server:20000000-0000-4000-8000-000000000001",
+      "target": "storage_pool:60000000-0000-4000-8000-000000000001",
+      "type": "storage",
+      "data": {}
+    }
+  ],
+  "generated_at": "2026-12-15T09:00:00Z"
+}

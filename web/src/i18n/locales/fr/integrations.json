@@ -1,0 +1,228 @@
+{
+  "integrations": {
+    "title": "Intégrations",
+    "description": "Connectez Proxmox VE pour découvrir vos machines virtuelles et vos fournisseurs anti-DDoS pour suivre les attaques."
+  },
+  "actions": {
+    "add": "Ajouter une intégration",
+    "test": "Tester la connexion",
+    "syncNow": "Synchroniser",
+    "view": "Afficher"
+  },
+  "categories": {
+    "hypervisor": "Hyperviseurs",
+    "ddos": "Anti-DDoS"
+  },
+  "catalog": {
+    "title": "Intégrations disponibles",
+    "description": "Choisissez un service à connecter. Les identifiants sont chiffrés sur le serveur et ne sont plus jamais affichés.",
+    "sync": "Synchro",
+    "webhook": "Webhook",
+    "configured_one": "{{count}} configurée",
+    "configured_many": "{{count}} configurées",
+    "configured_other": "{{count}} configurées",
+    "addType": "Ajouter {{name}}"
+  },
+  "picker": {
+    "title": "Ajouter une intégration",
+    "description": "Choisissez le service à connecter. L'étape suivante demande ses paramètres."
+  },
+  "list": {
+    "title": "Configurées",
+    "description": "Chaque intégration se synchronise en arrière-plan. Les erreurs du dernier passage s'affichent en dessous.",
+    "lastSync": "Synchronisée",
+    "neverSynced": "jamais",
+    "every": "toutes les {{every}}",
+    "enabledLabel": "Activer {{name}}",
+    "actions": "Actions pour {{name}}",
+    "lastError": "Dernière erreur",
+    "showError": "Détails",
+    "hideError": "Masquer",
+    "emptyTitle": "Aucune intégration connectée",
+    "emptyDescription": "Choisissez un service ci-dessous : Proxmox VE découvre vos VM, les fournisseurs anti-DDoS signalent les attaques sur vos IP.",
+    "emptyReadOnly": "Un administrateur peut connecter ici Proxmox VE ou un fournisseur anti-DDoS."
+  },
+  "sheet": {
+    "createTitle": "Ajouter {{name}}",
+    "create": "Ajouter l'intégration",
+    "general": "Général",
+    "name": "Nom",
+    "nameHelp": "Affiché dans les listes et les alertes, par exemple « Cluster Proxmox Paris ».",
+    "enabled": "Activée",
+    "enabledHelp": "Une intégration désactivée garde ses paramètres mais ne se synchronise plus et n'accepte plus d'événements.",
+    "connection": "Connexion",
+    "sync": "Synchronisation",
+    "syncInterval": "Intervalle de synchronisation",
+    "syncIntervalHelp": "S'exécute toutes les {{every}}.",
+    "syncIntervalRange": "Entre {{min}} secondes et {{max}}.",
+    "secondsUnit": "s"
+  },
+  "form": {
+    "listCount_one": "{{count}} entrée",
+    "listCount_many": "{{count}} entrées",
+    "listCount_other": "{{count}} entrées"
+  },
+  "secret": {
+    "configured": "Configuré",
+    "replace": "Remplacer",
+    "clear": "Supprimer",
+    "undo": "Annuler",
+    "willClear": "Sera supprimé à l'enregistrement",
+    "keepCurrent": "Conserver la valeur actuelle",
+    "newValue": "Nouvelle valeur",
+    "replaceHint": "La valeur enregistrée n'est jamais affichée. Choisissez « Conserver la valeur actuelle » pour ne rien changer.",
+    "replaceEmpty": "Saisissez la nouvelle valeur ou conservez l'actuelle",
+    "cannotClear": "Cette valeur est obligatoire et ne peut pas être supprimée",
+    "reenterHint": "{{field}} a changé : saisissez de nouveau ce secret. Un secret enregistré n'est jamais envoyé à une nouvelle adresse.",
+    "reenterRequired": "Saisissez de nouveau ce secret : l'adresse à laquelle il est envoyé a changé."
+  },
+  "check": {
+    "title": "Vérification de la connexion",
+    "savedOnly": "Les vérifications utilisent les paramètres enregistrés.",
+    "savedOnlyDirty": "Modifications non enregistrées : les vérifications utilisent les paramètres enregistrés tant que vous n'avez pas enregistré.",
+    "testTitle": "Tester la connexion",
+    "syncTitle": "Synchroniser",
+    "testRunning": "Connexion au service…",
+    "syncRunning": "Synchronisation en cours…",
+    "testOk": "Connexion réussie",
+    "testFailed": "Échec de la connexion",
+    "syncOk": "Synchronisation terminée",
+    "syncFailed": "Échec de la synchronisation",
+    "runAgain": "Relancer"
+  },
+  "webhook": {
+    "title": "Webhook entrant",
+    "copyUrl": "Copier l'URL",
+    "afterCreate": "L'URL du webhook s'affiche ici une fois l'intégration créée.",
+    "signing": "Chaque envoi doit porter <code>{{timestamp}}</code> (secondes Unix, à moins de 5 minutes près) et <code>{{signature}}</code> : <code>sha256=</code> suivi du HMAC-SHA256 hexadécimal de <code>timestamp.body</code> calculé avec votre secret de signature.",
+    "snippetCaption": "Envoyer un événement de test signé avec curl et openssl",
+    "secretPlaceholder": "votre-secret-de-signature"
+  },
+  "toast": {
+    "created": "{{name}} ajoutée",
+    "createdWebhook": "Configurez votre fournisseur avec l'URL du webhook affichée dans le panneau.",
+    "updated": "{{name}} enregistrée",
+    "deleted": "{{name}} supprimée",
+    "enabled": "{{name}} activée",
+    "disabled": "{{name}} désactivée",
+    "unknownType": "Ce serveur ne propose plus le type d'intégration « {{type}} »"
+  },
+  "delete": {
+    "title": "Supprimer {{name}} ?",
+    "description": "Ses identifiants et l'historique des événements anti-DDoS qu'elle a remontés sont supprimés. Les équipements découverts grâce à elle restent dans l'inventaire.",
+    "confirm": "Supprimer l'intégration"
+  },
+  "types": {
+    "proxmox": {
+      "name": "Proxmox VE",
+      "description": "Synchronisation sans agent d'un nœud ou d'un cluster Proxmox VE : nœuds, VM et conteneurs, leur état et leurs ressources.",
+      "fields": {
+        "base_url": {
+          "label": "URL de l'API",
+          "help": "Adresse de n'importe quel nœud du cluster, avec le port (généralement 8006).",
+          "placeholder": "https://pve.example.com:8006"
+        },
+        "token_id": {
+          "label": "Identifiant du jeton d'API",
+          "help": "Format utilisateur@realm!jeton. Un jeton en lecture seule avec le rôle PVEAuditor suffit.",
+          "placeholder": "infradash@pve!sync"
+        },
+        "token_secret": {
+          "label": "Secret du jeton d'API"
+        },
+        "verify_tls": {
+          "label": "Vérifier le certificat TLS",
+          "help": "À désactiver uniquement pour un certificat auto-signé, en épinglant plutôt l'empreinte ci-dessous."
+        },
+        "tls_fingerprint_sha256": {
+          "label": "Empreinte du certificat (SHA-256)",
+          "help": "Épinglage facultatif du certificat du nœud, par exemple via : openssl x509 -noout -fingerprint -sha256 -in /etc/pve/local/pve-ssl.pem",
+          "placeholder": "AB:CD:…"
+        }
+      }
+    },
+    "ddos_ovh": {
+      "name": "Anti-DDoS OVHcloud",
+      "description": "Lit les attaques et l'état de mitigation de vos blocs IP OVHcloud via l'API OVHcloud.",
+      "fields": {
+        "endpoint": {
+          "label": "Point d'accès de l'API",
+          "help": "La région de votre compte OVHcloud."
+        },
+        "application_key": {
+          "label": "Clé d'application"
+        },
+        "application_secret": {
+          "label": "Secret d'application"
+        },
+        "consumer_key": {
+          "label": "Clé consommateur",
+          "help": "Accordez uniquement la lecture de GET /ip et GET /ip/*."
+        },
+        "ip_blocks": {
+          "label": "Blocs IP",
+          "help": "Un bloc par ligne. Laissez vide pour suivre tous les blocs du compte.",
+          "placeholder": "203.0.113.0/24"
+        }
+      }
+    },
+    "ddos_generic_http": {
+      "name": "API HTTP générique",
+      "description": "Interroge n'importe quelle API JSON listant des attaques et associe ses champs aux événements InfraDash.",
+      "fields": {
+        "url": {
+          "label": "URL de l'API",
+          "placeholder": "https://api.provider.example/v1/attacks"
+        },
+        "headers": {
+          "label": "En-têtes de requête",
+          "help": "Un « Nom: valeur » par ligne, par exemple un en-tête Authorization. Stockés chiffrés.",
+          "placeholder": "Authorization: Bearer …"
+        },
+        "items_path": {
+          "label": "Chemin de la liste",
+          "help": "Chemin pointé vers le tableau d'attaques dans la réponse ; vide si la réponse est le tableau.",
+          "placeholder": "data.attacks"
+        },
+        "id_field": {
+          "label": "Champ identifiant"
+        },
+        "ip_field": {
+          "label": "Champ IP"
+        },
+        "status_field": {
+          "label": "Champ statut"
+        },
+        "active_value": {
+          "label": "Valeur signifiant « en cours »",
+          "help": "Valeur du champ statut pour une attaque en cours ; toute autre valeur la considère terminée."
+        },
+        "started_field": {
+          "label": "Champ heure de début"
+        },
+        "ended_field": {
+          "label": "Champ heure de fin"
+        },
+        "vector_field": {
+          "label": "Champ vecteur d'attaque"
+        },
+        "bps_field": {
+          "label": "Champ pic en bits par seconde"
+        },
+        "pps_field": {
+          "label": "Champ pic en paquets par seconde"
+        }
+      }
+    },
+    "ddos_webhook": {
+      "name": "Webhook signé",
+      "description": "Votre fournisseur ou votre script envoie les attaques à InfraDash. Les envois sont signés en HMAC-SHA256.",
+      "fields": {
+        "signing_secret": {
+          "label": "Secret de signature",
+          "help": "Partagé avec l'émetteur pour signer chaque envoi. Utilisez une longue valeur aléatoire."
+        }
+      }
+    }
+  }
+}

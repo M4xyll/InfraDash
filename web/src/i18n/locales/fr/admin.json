@@ -1,0 +1,492 @@
+{
+  "title": "Administration",
+  "access": {
+    "navigation": "Gestion des accès"
+  },
+  "users": {
+    "title": "Utilisateurs",
+    "description": "Les personnes autorisées à se connecter, leur rôle et leur méthode d’authentification.",
+    "add": "Ajouter un utilisateur",
+    "you": "Vous",
+    "neverSignedIn": "Jamais",
+    "columns": {
+      "user": "Utilisateur",
+      "email": "E-mail",
+      "role": "Rôle",
+      "state": "État",
+      "twoFactor": "Double authentification",
+      "lastLogin": "Dernière connexion",
+      "actions": "Actions"
+    },
+    "state": {
+      "active": "Actif",
+      "inactive": "Désactivé"
+    },
+    "twoFactor": {
+      "on": "Activée",
+      "off": "Inactive"
+    },
+    "filters": {
+      "label": "Filtrer les utilisateurs",
+      "search": "Rechercher un nom, identifiant ou e-mail",
+      "role": "Rôle",
+      "allRoles": "Tous les rôles",
+      "state": "État du compte"
+    },
+    "empty": {
+      "title": "Aucun utilisateur pour l’instant",
+      "description": "Invitez votre équipe : chaque personne a son propre compte et son rôle.",
+      "filteredTitle": "Aucun utilisateur ne correspond à ces filtres",
+      "filteredDescription": "Essayez une autre recherche, un autre rôle ou un autre état."
+    },
+    "actions": {
+      "menu": "Actions pour {{name}}",
+      "edit": "Modifier",
+      "resetPassword": "Réinitialiser le mot de passe",
+      "resetTwoFactor": "Réinitialiser la double authentification",
+      "activate": "Réactiver",
+      "deactivate": "Désactiver",
+      "delete": "Supprimer",
+      "selfHint": "Vous ne pouvez ni désactiver ni supprimer votre propre compte.",
+      "exceeds": "Ce compte détient des permissions que vous n’avez pas : vous ne pouvez pas le gérer."
+    },
+    "form": {
+      "createTitle": "Ajouter un utilisateur",
+      "createDescription": "La personne se connecte avec cet identifiant ou cet e-mail et le mot de passe que vous définissez.",
+      "editTitle": "Modifier l’utilisateur",
+      "create": "Créer l’utilisateur",
+      "displayName": "Nom affiché",
+      "displayNameHint": "Affiché dans l’interface et le journal d’audit. Par défaut, l’identifiant.",
+      "username": "Identifiant",
+      "email": "E-mail",
+      "role": "Rôle",
+      "roleHint": "Le rôle détermine ce que cette personne peut voir et modifier.",
+      "rolePlaceholder": "Choisir un rôle",
+      "rolesLoading": "Chargement des rôles…",
+      "roleExceeds": "Contient des permissions que vous n’avez pas",
+      "password": "Mot de passe initial",
+      "mustChange": "Exiger un nouveau mot de passe à la prochaine connexion",
+      "mustChangeHint": "Recommandé : elle seule connaîtra son mot de passe.",
+      "selfTitle": "C’est votre compte",
+      "selfHint": "Changer votre propre rôle peut vous retirer l’accès à cette page.",
+      "createdAt": "Créé le",
+      "passwordState": "Mot de passe",
+      "passwordMustChange": "À changer à la prochaine connexion",
+      "passwordSet": "Défini par l’utilisateur"
+    },
+    "password": {
+      "generate": "Générer",
+      "generated": "Généré :",
+      "copy": "Copier le mot de passe"
+    },
+    "resetPassword": {
+      "title": "Réinitialiser le mot de passe",
+      "description": "Choisissez un nouveau mot de passe pour {{name}}.",
+      "sessionsNote": "La personne est déconnectée de tous ses appareils et devra utiliser le nouveau mot de passe.",
+      "newPassword": "Nouveau mot de passe",
+      "confirm": "Confirmer le mot de passe",
+      "submit": "Réinitialiser",
+      "toast": "Mot de passe de {{name}} réinitialisé"
+    },
+    "confirm": {
+      "resetTwoFactor": {
+        "title": "Réinitialiser la double authentification de {{name}} ?",
+        "description": "À utiliser en cas de perte de l’application d’authentification. La personne se connectera avec son seul mot de passe jusqu’à ce qu’elle reconfigure la double authentification (exigée dès la prochaine connexion si votre instance l’impose).",
+        "action": "Réinitialiser",
+        "toast": "Double authentification de {{name}} réinitialisée"
+      },
+      "deactivate": {
+        "title": "Désactiver {{name}} ?",
+        "description": "La personne est déconnectée partout et ne peut plus se connecter. Ses jetons d’API cessent de fonctionner. Vous pourrez réactiver le compte plus tard.",
+        "action": "Désactiver",
+        "toast": "{{name}} désactivé"
+      },
+      "activate": {
+        "title": "Réactiver {{name}} ?",
+        "description": "La personne pourra se reconnecter avec son mot de passe actuel.",
+        "action": "Réactiver",
+        "toast": "{{name}} réactivé"
+      },
+      "delete": {
+        "title": "Supprimer {{name}} ?",
+        "description": "Le compte, ses sessions et ses jetons d’API sont supprimés définitivement. Le journal d’audit conserve ses actions passées.",
+        "action": "Supprimer l’utilisateur",
+        "toast": "{{name}} supprimé"
+      }
+    },
+    "toast": {
+      "created": "{{name}} ajouté",
+      "updated": "{{name}} mis à jour"
+    }
+  },
+  "roles": {
+    "title": "Rôles",
+    "description": "Ensembles de permissions attribués aux utilisateurs. Les rôles intégrés couvrent les besoins courants ; créez les vôtres pour un contrôle plus fin.",
+    "add": "Nouveau rôle",
+    "system": "Intégré",
+    "noDescription": "Aucune description.",
+    "updated": "Modifié",
+    "duplicate": "Dupliquer {{name}}",
+    "copyName": "{{name}} (copie)",
+    "moreGroups_one": "+{{count}} autre",
+    "moreGroups_many": "+{{count}} autres",
+    "moreGroups_other": "+{{count}} autres",
+    "userCount_one": "{{count}} utilisateur",
+    "userCount_many": "{{count}} utilisateurs",
+    "userCount_other": "{{count}} utilisateurs",
+    "editor": {
+      "createTitle": "Nouveau rôle",
+      "createDescription": "Nommez-le d’après un métier, puis choisissez ce qu’il peut consulter et modifier.",
+      "editTitle": "Modifier {{name}}",
+      "create": "Créer le rôle",
+      "duplicate": "Dupliquer en nouveau rôle"
+    },
+    "readOnly": {
+      "system": {
+        "title": "Rôle intégré",
+        "description": "Les rôles intégrés ne peuvent être ni modifiés ni supprimés. Dupliquez-en un pour créer un rôle personnalisé à partir de celui-ci."
+      },
+      "noWrite": {
+        "title": "Lecture seule",
+        "description": "La permission « Gérer les utilisateurs, rôles et jetons d’API » est nécessaire pour modifier les rôles."
+      },
+      "exceeds": {
+        "title": "Au-delà de vos permissions",
+        "description": "Ce rôle accorde des permissions que vous n’avez pas : vous ne pouvez pas le modifier. Demandez à un administrateur."
+      }
+    },
+    "form": {
+      "name": "Nom",
+      "description": "Description",
+      "descriptionHint": "À qui il s’adresse, en une phrase.",
+      "permissions": "Permissions",
+      "permissionsHint": "L’écriture inclut la lecture. Vous ne pouvez accorder que les permissions que vous détenez."
+    },
+    "delete": {
+      "action": "Supprimer le rôle",
+      "title": "Supprimer le rôle {{name}} ?",
+      "description": "Plus aucun utilisateur ne le détient. Cette action est irréversible.",
+      "inUse_one": "Attribué à {{count}} utilisateur. Changez-lui d’abord de rôle.",
+      "inUse_many": "Attribué à {{count}} utilisateurs. Changez-leur d’abord de rôle.",
+      "inUse_other": "Attribué à {{count}} utilisateurs. Changez-leur d’abord de rôle."
+    },
+    "toast": {
+      "created": "Rôle {{name}} créé",
+      "updated": "Rôle {{name}} enregistré",
+      "deleted": "Rôle {{name}} supprimé"
+    }
+  },
+  "permissions": {
+    "level": {
+      "read": "Lecture",
+      "write": "Écriture"
+    },
+    "full": {
+      "label": "Accès complet",
+      "description": "Toutes les permissions, y compris celles des versions futures. Équivaut à un administrateur.",
+      "notAllowed": "Seuls les utilisateurs disposant d’un accès complet peuvent l’accorder."
+    },
+    "matrix": {
+      "caption": "Permissions par domaine",
+      "area": "Domaine",
+      "allRead": "Tout en lecture",
+      "clear": "Effacer",
+      "count": "{{granted}}/{{total}}",
+      "columnLabel": "{{level}} sur {{group}}",
+      "notApplicable": "Sans objet",
+      "notHeld": "Vous ne la détenez pas"
+    },
+    "summary": {
+      "full": "Accès complet",
+      "none": "Aucune permission",
+      "readOnly_one": "Lecture seule · {{count}}",
+      "readOnly_many": "Lecture seule · {{count}}",
+      "readOnly_other": "Lecture seule · {{count}}",
+      "custom_one": "{{count}} permission",
+      "custom_many": "{{count}} permissions",
+      "custom_other": "{{count}} permissions"
+    },
+    "groups": {
+      "overview": "Vue d’ensemble",
+      "inventory": "Inventaire",
+      "network": "Réseau",
+      "storage": "Stockage et sauvegardes",
+      "monitoring": "Supervision",
+      "topology": "Topologie",
+      "agents": "Agents",
+      "integrations": "Intégrations",
+      "administration": "Administration"
+    },
+    "keys": {
+      "overview_read": "Voir le tableau de bord et la vue TV",
+      "assets_read": "Voir les emplacements, serveurs, VM et conteneurs",
+      "assets_write": "Créer, modifier et supprimer les emplacements et équipements",
+      "ipam_read": "Voir les sous-réseaux et adresses IP",
+      "ipam_write": "Gérer les sous-réseaux et adresses IP",
+      "metrics_read": "Voir les métriques et la bande passante",
+      "ddos_read": "Voir les attaques DDoS et les IP protégées",
+      "storage_read": "Voir les pools de stockage et les sauvegardes",
+      "storage_write": "Gérer les pools de stockage, allocations et sauvegardes",
+      "monitoring_read": "Voir les sondes, l’historique d’état et les canaux de notification",
+      "monitoring_write": "Gérer les sondes et les canaux de notification",
+      "topology_read": "Voir le graphe de topologie",
+      "topology_write": "Enregistrer les dispositions de la topologie",
+      "agents_read": "Voir les agents et les jetons d’enrôlement",
+      "agents_write": "Enrôler, configurer et révoquer les agents",
+      "integrations_read": "Voir les intégrations",
+      "integrations_write": "Gérer les intégrations et leurs identifiants",
+      "users_read": "Voir les utilisateurs, rôles et jetons d’API",
+      "users_write": "Gérer les utilisateurs, rôles et jetons d’API",
+      "audit_read": "Consulter le journal d’audit",
+      "settings_read": "Voir les paramètres de l’instance",
+      "settings_write": "Modifier les paramètres de l’instance"
+    }
+  },
+  "tokens": {
+    "title": "Jetons d’API",
+    "description": "Jetons pour les scripts, les intégrations et les écrans TV, tous comptes confondus.",
+    "descriptionOwn": "Vos jetons pour les scripts, les intégrations et les écrans TV.",
+    "add": "Nouveau jeton",
+    "neverUsed": "Jamais utilisé",
+    "noExpiry": "Jamais",
+    "kind": {
+      "api": "API",
+      "kiosk": "Kiosque TV"
+    },
+    "columns": {
+      "name": "Nom",
+      "owner": "Propriétaire",
+      "permissions": "Permissions",
+      "prefix": "Préfixe",
+      "lastUsed": "Dernière utilisation",
+      "expires": "Expiration",
+      "state": "État",
+      "actions": "Actions"
+    },
+    "owner": {
+      "label": "Propriétaire des jetons",
+      "all": "Tous les utilisateurs",
+      "me": "Mes jetons"
+    },
+    "empty": {
+      "title": "Aucun jeton",
+      "description": "Créez un jeton pour appeler l’API depuis un script ou afficher le tableau de bord sur une TV."
+    },
+    "form": {
+      "title": "Nouveau jeton",
+      "description": "Le jeton agit en votre nom, avec au plus vos propres permissions.",
+      "name": "Nom",
+      "nameHint": "Là où il sert, par ex. « Script de sauvegarde » ou « TV salle d’exploitation ».",
+      "kind": "Type",
+      "kindApi": "Pour les scripts et intégrations qui appellent l’API REST.",
+      "kindKiosk": "Affiche le tableau de bord TV en lecture seule sur un écran, sans connexion.",
+      "kioskNotAllowed": "Nécessite la permission « Voir le tableau de bord ».",
+      "kioskScopeTitle": "Lecture seule par conception",
+      "kioskScope": "Les jetons TV ne peuvent afficher que la vue d’ensemble. Toute personne disposant du lien peut la voir : réservez-le à des écrans de confiance.",
+      "permissions": "Permissions",
+      "permissionsHint": "N’accordez que ce dont le script a besoin. Les lignes verrouillées sont des permissions que vous n’avez pas.",
+      "expiry": "Expiration",
+      "customDays": "Jours",
+      "submit": "Créer le jeton"
+    },
+    "expiry": {
+      "presets": {
+        "7": "Dans 7 jours",
+        "30": "Dans 30 jours",
+        "90": "Dans 90 jours",
+        "365": "Dans 1 an",
+        "never": "Jamais",
+        "custom": "Personnalisée"
+      },
+      "daysUnit": "jours",
+      "preview": "Expire le {{date}}.",
+      "neverWarning": "Un jeton sans expiration reste valide jusqu’à sa révocation. Préférez une expiration pour les scripts."
+    },
+    "created": {
+      "title": "Jeton créé",
+      "description": "Copiez-le maintenant et conservez-le en lieu sûr.",
+      "secret": "Secret de {{name}}",
+      "warning": "Le jeton n’est affiché qu’une seule fois. Si vous le perdez, révoquez-le et créez-en un autre.",
+      "tvTitle": "Ouvrir sur la TV",
+      "tvHint": "Scannez le code avec le navigateur de la TV ou un téléphone, ou copiez l’adresse. Le jeton reste dans le #fragment du lien, que les navigateurs n’envoient jamais aux serveurs.",
+      "qrLabel": "QR code de l’adresse du tableau de bord TV",
+      "copyUrl": "Copier l’adresse TV",
+      "openTv": "Ouvrir la vue TV",
+      "done": "Je l’ai enregistré"
+    },
+    "revoke": {
+      "label": "Révoquer {{name}}",
+      "title": "Révoquer {{name}} ?",
+      "description": "Les scripts qui l’utilisent cessent immédiatement de fonctionner. Cette action est irréversible.",
+      "descriptionKiosk": "Les écrans qui affichent ce tableau de bord sont déconnectés immédiatement. Cette action est irréversible.",
+      "action": "Révoquer le jeton"
+    },
+    "toast": {
+      "revoked": "Jeton {{name}} révoqué"
+    }
+  },
+  "audit": {
+    "title": "Journal d’audit",
+    "description": "Qui a fait quoi, et quand : connexions, modifications et décisions d’accès.",
+    "columns": {
+      "time": "Date",
+      "actor": "Auteur",
+      "action": "Action",
+      "target": "Cible",
+      "ip": "Adresse IP",
+      "result": "Résultat"
+    },
+    "result": {
+      "success": "Réussie",
+      "failure": "Échouée"
+    },
+    "actorTypes": {
+      "user": "Utilisateur",
+      "api_token": "Jeton d’API",
+      "agent": "Agent",
+      "system": "Système",
+      "anonymous": "Anonyme"
+    },
+    "targetTypes": {
+      "user": "Utilisateur",
+      "role": "Rôle",
+      "api_token": "Jeton d’API",
+      "session": "Session",
+      "settings": "Paramètres",
+      "asset": "Équipement",
+      "agent": "Agent",
+      "location": "Emplacement",
+      "integration": "Intégration",
+      "monitor": "Sonde"
+    },
+    "filters": {
+      "label": "Filtrer le journal d’audit",
+      "action": "Action, par ex. user.* ou auth.login",
+      "actionLabel": "Action (terminez par * pour un préfixe)",
+      "actorType": "Type d’auteur",
+      "anyActor": "Tous les auteurs",
+      "targetType": "Type de cible",
+      "anyTarget": "Toutes les cibles",
+      "range": "Période",
+      "allTime": "Depuis le début",
+      "ranges": {
+        "24h": "Dernières 24 heures",
+        "7d": "7 derniers jours",
+        "30d": "30 derniers jours",
+        "custom": "Période personnalisée"
+      },
+      "result": "Résultat",
+      "from": "Du",
+      "to": "Au",
+      "invertedRange": "La fin doit être postérieure au début.",
+      "actorId": "Auteur {{id}}",
+      "targetId": "Cible {{id}}"
+    },
+    "empty": {
+      "title": "Rien d’enregistré pour l’instant",
+      "description": "Les connexions et modifications apparaissent ici au fil de l’eau.",
+      "filteredTitle": "Aucune entrée ne correspond à ces filtres",
+      "filteredDescription": "Élargissez la période ou retirez un filtre."
+    },
+    "detail": {
+      "actorId": "ID de l’auteur",
+      "targetId": "ID de la cible",
+      "entryId": "Entrée",
+      "metadata": "Détails",
+      "noMetadata": "Aucun détail supplémentaire n’a été enregistré.",
+      "byActor": "Toutes les entrées de cet auteur",
+      "forTarget": "Toutes les entrées de cette cible"
+    },
+    "actions": {
+      "auth_login": "Connexion",
+      "auth_logout": "Déconnexion",
+      "auth_mfa_challenge": "Vérification en deux étapes",
+      "auth_password_changed": "Changement de mot de passe",
+      "auth_profile_updated": "Mise à jour du profil",
+      "auth_setup": "Configuration initiale",
+      "auth_2fa_setup": "Début de configuration de la double authentification",
+      "auth_2fa_enabled": "Activation de la double authentification",
+      "auth_2fa_disabled": "Désactivation de la double authentification",
+      "session_revoke": "Fermeture d’une session",
+      "user_create": "Création d’un utilisateur",
+      "user_update": "Modification d’un utilisateur",
+      "user_delete": "Suppression d’un utilisateur",
+      "user_reset_password": "Réinitialisation d’un mot de passe",
+      "user_reset_2fa": "Réinitialisation d’une double authentification",
+      "role_create": "Création d’un rôle",
+      "role_update": "Modification d’un rôle",
+      "role_delete": "Suppression d’un rôle",
+      "token_create": "Création d’un jeton d’API",
+      "token_revoke": "Révocation d’un jeton d’API",
+      "settings_update": "Modification des paramètres",
+      "audit_purge": "Purge des anciennes entrées d’audit",
+      "agent_enroll": "Enrôlement d’un agent",
+      "agent_update": "Modification d’un agent",
+      "agent_revoke": "Révocation d’un agent",
+      "agent_delete": "Suppression d’un agent",
+      "asset_create": "Création d’un équipement",
+      "asset_update": "Modification d’un équipement",
+      "asset_delete": "Suppression d’un équipement",
+      "location_create": "Création d’un emplacement",
+      "location_update": "Modification d’un emplacement",
+      "location_delete": "Suppression d’un emplacement",
+      "integration_create": "Création d’une intégration",
+      "integration_update": "Modification d’une intégration",
+      "integration_delete": "Suppression d’une intégration",
+      "integration_sync": "Synchronisation d’une intégration",
+      "integration_test": "Test d’une intégration",
+      "monitor_create": "Création d’une sonde",
+      "monitor_update": "Modification d’une sonde",
+      "monitor_delete": "Suppression d’une sonde",
+      "agent_enrollment_token_create": "Création d’un jeton d’enrôlement d’agent",
+      "agent_enrollment_token_revoke": "Révocation d’un jeton d’enrôlement d’agent",
+      "monitor_check": "Exécution d’une vérification de sonde",
+      "ddos_event_ingest": "Réception d’un événement anti-DDoS"
+    }
+  },
+  "guard": {
+    "lastAdmin": {
+      "title": "Il doit rester au moins un administrateur",
+      "description": "Plus personne n’aurait l’accès complet. Accordez d’abord l’accès complet à un autre utilisateur actif."
+    },
+    "self": {
+      "title": "Impossible sur votre propre compte",
+      "description": "Vous ne pouvez ni désactiver ni supprimer le compte avec lequel vous êtes connecté. Demandez à un autre administrateur."
+    },
+    "exceedsPermissions": {
+      "title": "Au-delà de vos permissions",
+      "description": "Vous ne pouvez accorder, ou gérer des comptes détenant, que des permissions que vous avez vous-même."
+    },
+    "systemRole": {
+      "title": "Les rôles intégrés ne sont pas modifiables",
+      "description": "Dupliquez le rôle et modifiez la copie."
+    },
+    "roleInUse": {
+      "title": "Ce rôle est encore attribué",
+      "description": "Attribuez un autre rôle à ses utilisateurs, puis supprimez-le."
+    },
+    "emailTaken": {
+      "title": "E-mail déjà utilisé",
+      "description": "Un autre compte utilise cette adresse e-mail.",
+      "field": "Un autre compte utilise cette adresse e-mail"
+    },
+    "usernameTaken": {
+      "title": "Identifiant déjà pris",
+      "description": "Choisissez un autre identifiant.",
+      "field": "Cet identifiant est déjà pris"
+    },
+    "roleNameTaken": {
+      "title": "Nom déjà utilisé",
+      "description": "Un autre rôle porte ce nom.",
+      "field": "Un autre rôle porte ce nom"
+    }
+  },
+  "validation": {
+    "username": "Utilisez 3 à 32 lettres, chiffres, points, tirets ou tirets bas",
+    "roleRequired": "Choisissez un rôle",
+    "passwordTooShort": "Utilisez au moins 12 caractères",
+    "passwordMismatch": "Les mots de passe ne correspondent pas",
+    "passwordIdentity": "Le mot de passe doit différer de l’identifiant et de l’e-mail",
+    "permissionsRequired": "Accordez au moins une permission"
+  }
+}

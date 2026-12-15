@@ -1,0 +1,226 @@
+{
+  "integrations": {
+    "title": "Integrations",
+    "description": "Connect Proxmox VE to discover virtual machines and anti-DDoS providers to follow attacks."
+  },
+  "actions": {
+    "add": "Add integration",
+    "test": "Test connection",
+    "syncNow": "Sync now",
+    "view": "View"
+  },
+  "categories": {
+    "hypervisor": "Hypervisors",
+    "ddos": "Anti-DDoS"
+  },
+  "catalog": {
+    "title": "Available integrations",
+    "description": "Pick a provider to connect. Credentials are encrypted on the server and never shown again.",
+    "sync": "Sync",
+    "webhook": "Webhook",
+    "configured_one": "{{count}} configured",
+    "configured_other": "{{count}} configured",
+    "addType": "Add {{name}}"
+  },
+  "picker": {
+    "title": "Add an integration",
+    "description": "Choose the service to connect. The next step asks for its settings."
+  },
+  "list": {
+    "title": "Configured",
+    "description": "Each integration syncs in the background. Errors from the last run appear under it.",
+    "lastSync": "Synced",
+    "neverSynced": "never",
+    "every": "every {{every}}",
+    "enabledLabel": "Enable {{name}}",
+    "actions": "Actions for {{name}}",
+    "lastError": "Last error",
+    "showError": "Details",
+    "hideError": "Hide",
+    "emptyTitle": "No integration connected yet",
+    "emptyDescription": "Pick a provider below: Proxmox VE discovers your VMs, anti-DDoS providers report attacks on your IPs.",
+    "emptyReadOnly": "An administrator can connect Proxmox VE or an anti-DDoS provider here."
+  },
+  "sheet": {
+    "createTitle": "Add {{name}}",
+    "create": "Add integration",
+    "general": "General",
+    "name": "Name",
+    "nameHelp": "Shown in lists and alerts, e.g. \"Proxmox cluster Paris\".",
+    "enabled": "Enabled",
+    "enabledHelp": "Disabled integrations keep their settings but stop syncing and accepting events.",
+    "connection": "Connection",
+    "sync": "Synchronisation",
+    "syncInterval": "Sync interval",
+    "syncIntervalHelp": "Runs every {{every}}.",
+    "syncIntervalRange": "Between {{min}} seconds and {{max}}.",
+    "secondsUnit": "s"
+  },
+  "form": {
+    "listCount_one": "{{count}} entry",
+    "listCount_other": "{{count}} entries"
+  },
+  "secret": {
+    "configured": "Configured",
+    "replace": "Replace",
+    "clear": "Remove",
+    "undo": "Undo",
+    "willClear": "Will be removed when you save",
+    "keepCurrent": "Keep current value",
+    "newValue": "New value",
+    "replaceHint": "The stored value is never shown. Choose \"Keep current value\" to leave it unchanged.",
+    "replaceEmpty": "Enter the new value or keep the current one",
+    "cannotClear": "This value is required and cannot be removed",
+    "reenterHint": "{{field}} changed: enter this secret again. A stored secret is never sent to a new address.",
+    "reenterRequired": "Enter this secret again: the address it is sent to changed."
+  },
+  "check": {
+    "title": "Connection check",
+    "savedOnly": "Checks use the saved settings.",
+    "savedOnlyDirty": "You have unsaved changes: checks use the saved settings until you save.",
+    "testTitle": "Test connection",
+    "syncTitle": "Sync now",
+    "testRunning": "Contacting the provider…",
+    "syncRunning": "Synchronising…",
+    "testOk": "Connection succeeded",
+    "testFailed": "Connection failed",
+    "syncOk": "Sync completed",
+    "syncFailed": "Sync failed",
+    "runAgain": "Run again"
+  },
+  "webhook": {
+    "title": "Inbound webhook",
+    "copyUrl": "Copy URL",
+    "afterCreate": "The webhook URL appears here once the integration is created.",
+    "signing": "Each delivery must carry <code>{{timestamp}}</code> (Unix seconds, within 5 minutes) and <code>{{signature}}</code>: <code>sha256=</code> followed by the hex HMAC-SHA256 of <code>timestamp.body</code> with your signing secret.",
+    "snippetCaption": "Send a signed test event with curl and openssl",
+    "secretPlaceholder": "your-signing-secret"
+  },
+  "toast": {
+    "created": "{{name}} added",
+    "createdWebhook": "Configure your provider with the webhook URL shown in the panel.",
+    "updated": "{{name}} saved",
+    "deleted": "{{name}} deleted",
+    "enabled": "{{name}} enabled",
+    "disabled": "{{name}} disabled",
+    "unknownType": "This server no longer provides the \"{{type}}\" integration type"
+  },
+  "delete": {
+    "title": "Delete {{name}}?",
+    "description": "Its credentials and the history of anti-DDoS events it reported are deleted. Assets discovered through it stay in the inventory.",
+    "confirm": "Delete integration"
+  },
+  "types": {
+    "proxmox": {
+      "name": "Proxmox VE",
+      "description": "Agentless sync of a Proxmox VE node or cluster: nodes, VMs and containers, their state and resources.",
+      "fields": {
+        "base_url": {
+          "label": "API URL",
+          "help": "Address of any node of the cluster, with the port (usually 8006).",
+          "placeholder": "https://pve.example.com:8006"
+        },
+        "token_id": {
+          "label": "API token ID",
+          "help": "Format user@realm!token. A read-only token with the PVEAuditor role is enough.",
+          "placeholder": "infradash@pve!sync"
+        },
+        "token_secret": {
+          "label": "API token secret"
+        },
+        "verify_tls": {
+          "label": "Verify the TLS certificate",
+          "help": "Turn off only for self-signed certificates, and pin the fingerprint below instead."
+        },
+        "tls_fingerprint_sha256": {
+          "label": "Certificate fingerprint (SHA-256)",
+          "help": "Optional pin of the node certificate, e.g. from: openssl x509 -noout -fingerprint -sha256 -in /etc/pve/local/pve-ssl.pem",
+          "placeholder": "AB:CD:…"
+        }
+      }
+    },
+    "ddos_ovh": {
+      "name": "OVHcloud Anti-DDoS",
+      "description": "Reads attacks and mitigation state of your OVHcloud IP blocks through the OVHcloud API.",
+      "fields": {
+        "endpoint": {
+          "label": "API endpoint",
+          "help": "The region of your OVHcloud account."
+        },
+        "application_key": {
+          "label": "Application key"
+        },
+        "application_secret": {
+          "label": "Application secret"
+        },
+        "consumer_key": {
+          "label": "Consumer key",
+          "help": "Grant read access to GET /ip and GET /ip/* only."
+        },
+        "ip_blocks": {
+          "label": "IP blocks",
+          "help": "One block per line. Leave empty to follow every block of the account.",
+          "placeholder": "203.0.113.0/24"
+        }
+      }
+    },
+    "ddos_generic_http": {
+      "name": "Generic HTTP API",
+      "description": "Polls any JSON API listing attacks and maps its fields to InfraDash events.",
+      "fields": {
+        "url": {
+          "label": "API URL",
+          "placeholder": "https://api.provider.example/v1/attacks"
+        },
+        "headers": {
+          "label": "Request headers",
+          "help": "One \"Name: value\" per line, e.g. an Authorization header. Stored encrypted.",
+          "placeholder": "Authorization: Bearer …"
+        },
+        "items_path": {
+          "label": "Path to the list",
+          "help": "Dotted path to the array of attacks in the response; empty when the response is the array.",
+          "placeholder": "data.attacks"
+        },
+        "id_field": {
+          "label": "ID field"
+        },
+        "ip_field": {
+          "label": "IP field"
+        },
+        "status_field": {
+          "label": "Status field"
+        },
+        "active_value": {
+          "label": "Value meaning \"ongoing\"",
+          "help": "Value of the status field for an ongoing attack; anything else counts as ended."
+        },
+        "started_field": {
+          "label": "Start time field"
+        },
+        "ended_field": {
+          "label": "End time field"
+        },
+        "vector_field": {
+          "label": "Attack vector field"
+        },
+        "bps_field": {
+          "label": "Peak bits per second field"
+        },
+        "pps_field": {
+          "label": "Peak packets per second field"
+        }
+      }
+    },
+    "ddos_webhook": {
+      "name": "Signed webhook",
+      "description": "Your provider or script pushes attacks to InfraDash. Deliveries are signed with HMAC-SHA256.",
+      "fields": {
+        "signing_secret": {
+          "label": "Signing secret",
+          "help": "Shared with the sender to sign each delivery. Use a long random value."
+        }
+      }
+    }
+  }
+}

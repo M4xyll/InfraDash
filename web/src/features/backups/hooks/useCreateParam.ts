@@ -1,0 +1,24 @@
+import { useCallback } from 'react'
+import { useSearchParams } from 'react-router'
+
+/**
+ * `?create=1` support: links such as `/backups?create=1` open
+ * the create dialog. Returns whether it is set and a function that removes it
+ * (call it when the dialog closes so a reload does not reopen it).
+ */
+export function useCreateParam(): [boolean, () => void] {
+  const [params, setParams] = useSearchParams()
+  const requested = params.get('create') === '1'
+  const clear = useCallback(() => {
+    setParams(
+      (prev) => {
+        if (!prev.has('create')) return prev
+        const next = new URLSearchParams(prev)
+        next.delete('create')
+        return next
+      },
+      { replace: true },
+    )
+  }, [setParams])
+  return [requested, clear]
+}

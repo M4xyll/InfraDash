@@ -1,0 +1,188 @@
+{
+  "topology": {
+    "title": "Topology",
+    "description": "Interactive map of locations, servers, VMs and containers, arranged automatically or by hand."
+  },
+  "nodeType": {
+    "internet": "Internet",
+    "location": "Location",
+    "server": "Server",
+    "vm": "Virtual machine",
+    "container": "Container",
+    "backup_target": "Backup target",
+    "storage_pool": "Storage pool"
+  },
+  "node": {
+    "a11y": "{{kind}}, {{status}}",
+    "expand_one": "Show {{count}} hidden item",
+    "expand_other": "Show {{count}} hidden items",
+    "collapse_one": "Hide {{count}} child",
+    "collapse_other": "Hide {{count}} children",
+    "agentOnline": "Agent online",
+    "agentOffline": "Agent offline"
+  },
+  "metrics": {
+    "cpuShort": "CPU",
+    "cpu": "CPU",
+    "memory": "Memory",
+    "rx": "Inbound",
+    "tx": "Outbound",
+    "usage": "Usage"
+  },
+  "canvas": {
+    "label": "Infrastructure map",
+    "minimap": "Overview map",
+    "loading": "Loading the infrastructure map",
+    "arranging": "Arranging…",
+    "layoutFailed": "Automatic layout is unavailable",
+    "layoutFailedHint": "Nodes were placed in simple rows. Reload the page to try again.",
+    "a11y": {
+      "node": "Press Enter or Space to select a node and show its details. Then use the arrow keys to move it, or Escape to cancel.",
+      "moved": "Moved the selected node {{direction}}. New position: x {{x}}, y {{y}}.",
+      "edge": "Link between two nodes.",
+      "directions": {
+        "up": "up",
+        "down": "down",
+        "left": "left",
+        "right": "right"
+      }
+    }
+  },
+  "zoom": {
+    "label": "Zoom and view",
+    "in": "Zoom in",
+    "out": "Zoom out",
+    "reset": "Reset zoom to 100%",
+    "fit": "Fit the map to the screen",
+    "snap": "Snap to grid",
+    "minimap": "Overview map"
+  },
+  "toolbar": {
+    "arrange": "Auto-arrange",
+    "fullscreen": "Full screen",
+    "exitFullscreen": "Exit full screen"
+  },
+  "direction": {
+    "label": "Tree direction",
+    "down": "Top to bottom",
+    "right": "Left to right"
+  },
+  "filters": {
+    "label": "Filters",
+    "labelActive_one": "Filters ({{count}} active)",
+    "labelActive_other": "Filters ({{count}} active)",
+    "layers": "Show",
+    "include": {
+      "containers": "Containers",
+      "backups": "Backup targets",
+      "storage": "Storage pools"
+    },
+    "location": "Location",
+    "allLocations": "All locations",
+    "noLocations": "No locations yet"
+  },
+  "search": {
+    "label": "Find a node",
+    "placeholder": "Find a server, IP, tag…",
+    "none": "No match",
+    "position": "{{current}} of {{total}}",
+    "previous": "Previous match",
+    "next": "Next match"
+  },
+  "legend": {
+    "title": "Legend",
+    "links": "Links",
+    "statuses": "Statuses",
+    "shortcuts": "Shortcuts",
+    "edge": {
+      "uplink": "Internet uplink (thicker and faster with more traffic)",
+      "hosts": "Contains or hosts",
+      "backup": "Backed up to",
+      "storage": "Uses storage"
+    },
+    "shortcut": {
+      "search": "<kbd>/</kbd> find a node",
+      "select": "<kbd>Shift</kbd> + drag to select several nodes",
+      "focus": "Double-click a node to zoom on it",
+      "pan": "Drag the background to move around, scroll to zoom"
+    }
+  },
+  "layouts": {
+    "title": "Layouts",
+    "automatic": "Automatic layout",
+    "menuLabel": "Layout: {{name}}",
+    "defaultBadge": "Default",
+    "saveAsNew": "Save as new layout…",
+    "rename": "Rename…",
+    "setDefault": "Set as default",
+    "isDefault": "Default layout",
+    "autosave": "Autosave",
+    "autosaveHint": "Saves the selected layout after each change",
+    "delete": "Delete layout…",
+    "save": "Save",
+    "saveLayout": "Save layout",
+    "viewOnly": "View only",
+    "viewOnlyHint": "You can move nodes around to explore, but your changes are not saved.",
+    "status": {
+      "saving": "Saving…",
+      "pendingAutosave": "Saving soon…",
+      "unsaved": "Unsaved changes",
+      "saved": "All changes saved"
+    },
+    "toast": {
+      "saved": "Layout saved",
+      "saveFailed": "Couldn't save the layout",
+      "autosaveFailed": "Autosave failed",
+      "created": "Layout “{{name}}” saved",
+      "renamed": "Layout renamed",
+      "defaultSet": "“{{name}}” is now the default layout",
+      "deleted": "Layout “{{name}}” deleted",
+      "loadFailed": "Couldn't load saved layouts"
+    },
+    "dialog": {
+      "createTitle": "Save as new layout",
+      "createDescription": "Keeps node positions, collapsed groups, direction and the current view.",
+      "renameTitle": "Rename layout",
+      "name": "Name",
+      "namePlaceholder": "e.g. Network room wall screen",
+      "default": "Use as default layout",
+      "defaultHint": "Everyone opening the topology sees this layout first.",
+      "createSubmit": "Save layout",
+      "renameSubmit": "Rename"
+    },
+    "deleteDialog": {
+      "title": "Delete this layout?",
+      "description": "<strong>{{name}}</strong> and its saved positions will be deleted for everyone. The infrastructure itself is not affected.",
+      "confirm": "Delete layout"
+    },
+    "discardDialog": {
+      "title": "Discard unsaved changes?",
+      "description": "Your changes to the current arrangement have not been saved and will be lost.",
+      "confirm": "Discard and switch"
+    }
+  },
+  "panel": {
+    "label": "Details of {{name}}",
+    "subtitle": "{{kind}} · {{detail}}",
+    "live": "Live",
+    "address": "Address",
+    "subtype": "Type",
+    "capacity": "Bandwidth capacity",
+    "agent": "Agent",
+    "children_one": "{{count}} child",
+    "children_other": "{{count}} children",
+    "moreChildren_one": "and {{value}} more",
+    "moreChildren_other": "and {{value}} more",
+    "center": "Center",
+    "openAsset": "Open asset",
+    "open": "Open"
+  },
+  "empty": {
+    "title": "Your map is empty",
+    "description": "Add a server or install an agent: it appears here with its virtual machines, containers, storage and backups.",
+    "addServer": "Add a server",
+    "installAgent": "Install an agent",
+    "filteredTitle": "Nothing in this location yet",
+    "filteredDescription": "No server, storage or backup target is assigned to this location."
+  }
+}

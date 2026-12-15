@@ -1,0 +1,122 @@
+{
+  "title": "Paramètres",
+  "description": "Configuration de l’instance : identité, capacité, conservation des données, sécurité et seuils d’alerte.",
+  "readOnly": {
+    "badge": "Lecture seule",
+    "description": "Vous pouvez consulter ces paramètres. Les modifier nécessite la permission « Modifier les paramètres de l’instance »."
+  },
+  "range": "{{min}} à {{max}} {{unit}} · par défaut {{def}}",
+  "keptFor": "Conservées {{value}}",
+  "units": {
+    "mbps": "Mbit/s",
+    "minutes": "minutes",
+    "hours": "heures",
+    "days": "jours"
+  },
+  "sections": {
+    "general": {
+      "title": "Général",
+      "description": "Comment l’instance se présente, et l’adresse que les personnes et les agents utilisent pour la joindre."
+    },
+    "bandwidth": {
+      "title": "Bande passante",
+      "description": "Capacité totale des liens montants : le 100 % de la jauge de bande passante du parc."
+    },
+    "retention": {
+      "title": "Conservation des données",
+      "description": "Durée de conservation de l’historique. Plus elle est longue, plus la base de données occupe d’espace disque.",
+      "note": "Les données anciennes sont purgées automatiquement en arrière-plan. Raccourcir une durée supprime les données au-delà lors de la purge suivante."
+    },
+    "security": {
+      "title": "Sécurité",
+      "description": "Durée des sessions et double authentification pour tous les comptes."
+    },
+    "alerts": {
+      "title": "Seuils d’alerte",
+      "description": "Niveaux d’utilisation à partir desquels jauges et listes passent à l’orange dans tout le tableau de bord."
+    }
+  },
+  "fields": {
+    "instanceName": {
+      "label": "Nom de l’instance",
+      "hint": "Affiché dans l’onglet du navigateur, la barre latérale et la vue TV."
+    },
+    "publicUrl": {
+      "label": "URL publique",
+      "hint": "Les commandes d’installation des agents et les liens TV utilisent cette adresse : elle doit être joignable depuis vos serveurs.",
+      "hintEmpty": "Non définie : les commandes d’installation des agents utilisent INFRADASH_PUBLIC_URL du serveur, sinon l’adresse de votre navigateur ({{origin}}).",
+      "useCurrent": "Utiliser {{origin}}"
+    },
+    "capacity": {
+      "label": "Capacité totale",
+      "auto": "0 : la somme des capacités de chaque serveur est utilisée.",
+      "equals": "= {{value}}"
+    },
+    "rawRetention": {
+      "label": "Métriques brutes"
+    },
+    "rollupRetention": {
+      "label": "Métriques agrégées"
+    },
+    "monitorRetention": {
+      "label": "Résultats des sondes"
+    },
+    "auditRetention": {
+      "label": "Journal d’audit"
+    },
+    "sessionIdle": {
+      "label": "Délai d’inactivité",
+      "hint": "Déconnexion après {{value}} sans activité"
+    },
+    "sessionMax": {
+      "label": "Durée maximale d’une session",
+      "hint": "Déconnexion au plus tard après {{value}}"
+    },
+    "sessionNote": "Les nouvelles limites s’appliquent aux sessions dès leur prochaine utilisation.",
+    "require2fa": {
+      "label": "Exiger la double authentification",
+      "hint": "Chaque compte doit utiliser une application d’authentification. Les utilisateurs qui n’en ont pas doivent la configurer avant toute chose."
+    },
+    "storageWarn": {
+      "label": "Alerte de stockage",
+      "hint": "Les pools et disques au-delà de ce niveau sont signalés."
+    },
+    "bandwidthWarn": {
+      "label": "Alerte de bande passante",
+      "hint": "Les liens au-delà de cette part de leur capacité sont signalés."
+    }
+  },
+  "require2fa": {
+    "title": "Exiger la double authentification ?",
+    "description": "Le changement prend effet dès l’enregistrement.",
+    "confirm": "L’exiger",
+    "effectUsers": "Les utilisateurs sans application d’authentification sont redirigés vers leur profil et ne peuvent rien faire d’autre avant de la configurer.",
+    "effectTokens": "Les jetons d’API et TV continuent de fonctionner.",
+    "effectSave": "Vous pourrez la désactiver à tout moment.",
+    "selfWarning": "Vous n’avez pas encore configuré la double authentification : elle vous sera demandée juste après l’enregistrement."
+  },
+  "unsaved": {
+    "label": "Modifications non enregistrées",
+    "message_one": "{{count}} modification non enregistrée",
+    "message_many": "{{count}} modifications non enregistrées",
+    "message_other": "{{count}} modifications non enregistrées",
+    "discard": "Annuler",
+    "save": "Enregistrer"
+  },
+  "leave": {
+    "title": "Quitter sans enregistrer ?",
+    "description": "Vos modifications des paramètres seront perdues.",
+    "confirm": "Abandonner et quitter",
+    "stay": "Rester"
+  },
+  "toast": {
+    "saved": "Paramètres enregistrés",
+    "savedDetail_one": "{{count}} paramètre mis à jour.",
+    "savedDetail_many": "{{count}} paramètres mis à jour.",
+    "savedDetail_other": "{{count}} paramètres mis à jour."
+  },
+  "validation": {
+    "outOfRange": "En dehors de la plage autorisée",
+    "publicUrl": "Saisissez une adresse complète, par ex. https://infradash.example.com"
+  }
+}

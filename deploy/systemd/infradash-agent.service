@@ -1,0 +1,42 @@
+# InfraDash agent service (docs/agent-protocol.md §7).
+# Installed as /etc/systemd/system/infradash-agent.service by the installers.
+[Unit]
+Description=InfraDash agent
+Documentation=https://github.com/infradash/infradash
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=infradash-agent
+Group=infradash-agent
+# The installer adds "docker" only if the user opted in (systemd does not
+# allow trailing comments, so the note lives on its own line).
+SupplementaryGroups=
+ExecStart=/usr/local/bin/infradash-agent run --config /etc/infradash-agent/agent.yaml
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+# read-only, not true: statfs must see the real /home filesystem (disk sizes)
+ProtectHome=read-only
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictRealtime=true
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+ReadWritePaths=/var/lib/infradash-agent
+StateDirectory=infradash-agent
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

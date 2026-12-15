@@ -1,0 +1,6 @@
+{"data":{"result":[
+ {"hardware-address":"00:00:00:00:00:00","ip-addresses":[{"ip-address":"127.0.0.1","ip-address-type":"ipv4","prefix":8},{"ip-address":"::1","ip-address-type":"ipv6","prefix":128}],"name":"lo","statistics":{"rx-bytes":1024,"rx-dropped":0,"rx-errs":0,"rx-packets":12,"tx-bytes":1024,"tx-dropped":0,"tx-errs":0,"tx-packets":12}},
+ {"hardware-address":"bc:24:11:3a:5f:01","ip-addresses":[{"ip-address":"10.0.10.21","ip-address-type":"ipv4","prefix":24},{"ip-address":"2001:db8:10::21","ip-address-type":"ipv6","prefix":64},{"ip-address":"fe80::be24:11ff:fe3a:5f01","ip-address-type":"ipv6","prefix":64}],"name":"ens18","statistics":{"rx-bytes":1073741824,"rx-dropped":0,"rx-errs":0,"rx-packets":900000,"tx-bytes":2147483648,"tx-dropped":0,"tx-errs":0,"tx-packets":1200000}},
+ {"hardware-address":"bc:24:11:3a:5f:02","ip-addresses":[{"ip-address":"192.168.20.21","ip-address-type":"ipv4","prefix":24}],"name":"ens19"},
+ {"hardware-address":"02:42:5a:1b:7c:3d","ip-addresses":[{"ip-address":"172.17.0.1","ip-address-type":"ipv4","prefix":16}],"name":"docker0"}
+]}}

@@ -1,0 +1,4 @@
+{"data":[
+ {"active":1,"avail":51539607552,"content":"iso,vztmpl,backup","enabled":1,"shared":0,"storage":"local","total":68719476736,"type":"dir","used":17179869184},
+ {"active":1,"avail":858993459200,"content":"images,rootdir","enabled":1,"shared":0,"storage":"local-zfs","total":966367641600,"type":"zfspool","used":107374182400}
+]}

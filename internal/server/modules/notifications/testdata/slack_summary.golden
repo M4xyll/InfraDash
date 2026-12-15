@@ -1,0 +1,42 @@
+{
+  "text": "📣 5 notifications in a burst",
+  "blocks": [
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "📣 5 notifications in a burst",
+        "emoji": true
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "🔴 web-01 is DOWN — agent offline\n🔴 web-02 is DOWN — agent offline\n🔴 db-01 is DOWN — agent offline\n…and 2 more"
+      }
+    },
+    {
+      "type": "section",
+      "fields": [
+        {
+          "type": "mrkdwn",
+          "text": "*asset.down*\n3"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*monitor.down*\n2"
+        }
+      ]
+    },
+    {
+      "type": "context",
+      "elements": [
+        {
+          "type": "mrkdwn",
+          "text": "Home Lab · 2026-03-01 12:34:56 UTC · <https://infradash.example.com/|Open in InfraDash>"
+        }
+      ]
+    }
+  ]
+}

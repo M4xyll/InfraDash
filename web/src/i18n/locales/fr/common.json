@@ -1,0 +1,215 @@
+{
+  "actions": {
+    "add": "Ajouter",
+    "back": "Retour",
+    "cancel": "Annuler",
+    "clear": "Effacer",
+    "close": "Fermer",
+    "copy": "Copier",
+    "create": "Créer",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "refresh": "Actualiser",
+    "remove": "Retirer",
+    "retry": "Réessayer",
+    "save": "Enregistrer",
+    "search": "Rechercher"
+  },
+  "state": {
+    "loading": "Chargement",
+    "saving": "Enregistrement",
+    "never": "Jamais"
+  },
+  "feedback": {
+    "copied": "Copié"
+  },
+  "status": {
+    "asset": {
+      "up": "En ligne",
+      "down": "Hors service",
+      "degraded": "Dégradé",
+      "unknown": "Inconnu",
+      "maintenance": "Maintenance"
+    },
+    "monitor": {
+      "up": "En ligne",
+      "down": "Hors service",
+      "unknown": "En attente",
+      "paused": "En pause"
+    },
+    "backup": {
+      "success": "Réussie",
+      "warning": "Avertissement",
+      "failed": "Échouée",
+      "running": "En cours",
+      "unknown": "Aucun rapport"
+    },
+    "integration": {
+      "ok": "Connectée",
+      "error": "Erreur",
+      "pending": "En attente",
+      "disabled": "Désactivée"
+    },
+    "agent": {
+      "online": "Connecté",
+      "offline": "Déconnecté",
+      "revoked": "Révoqué"
+    },
+    "ddos": {
+      "active": "En cours",
+      "ended": "Terminée"
+    },
+    "token": {
+      "active": "Actif",
+      "expired": "Expiré",
+      "exhausted": "Épuisé",
+      "revoked": "Révoqué"
+    },
+    "ip": {
+      "assigned": "Attribuée",
+      "reserved": "Réservée",
+      "dhcp": "DHCP",
+      "deprecated": "Obsolète",
+      "free": "Libre",
+      "network": "Réseau",
+      "broadcast": "Diffusion",
+      "gateway": "Passerelle"
+    }
+  },
+  "assetKind": {
+    "server": "Serveur",
+    "vm": "Machine virtuelle",
+    "container": "Conteneur"
+  },
+  "locationKind": {
+    "datacenter": "Datacenter",
+    "homelab": "Homelab",
+    "office": "Bureau",
+    "cloud": "Cloud",
+    "colocation": "Colocation",
+    "other": "Autre"
+  },
+  "units": {
+    "unit": "Unité"
+  },
+  "timeRange": {
+    "label": "Période",
+    "short": {
+      "1h": "1 h",
+      "6h": "6 h",
+      "24h": "24 h",
+      "7d": "7 j",
+      "30d": "30 j"
+    },
+    "long": {
+      "1h": "Dernière heure",
+      "6h": "6 dernières heures",
+      "24h": "24 dernières heures",
+      "7d": "7 derniers jours",
+      "30d": "30 derniers jours"
+    }
+  },
+  "errors": {
+    "codes": {
+      "bad_request": "La requête n’a pas été comprise",
+      "validation_failed": "Certains champs sont à corriger",
+      "unauthorized": "Votre session a expiré. Reconnectez-vous",
+      "mfa_required": "Une vérification en deux étapes est nécessaire",
+      "forbidden": "Vous n’avez pas l’autorisation de faire cela",
+      "not_found": "Cet élément n’existe plus",
+      "conflict": "Cela entre en conflit avec des données existantes",
+      "rate_limited": "Trop de tentatives. Patientez une minute avant de réessayer",
+      "payload_too_large": "La requête est trop volumineuse",
+      "setup_required": "InfraDash n’est pas encore configuré",
+      "setup_completed": "InfraDash est déjà configuré",
+      "invalid_token": "Le jeton est invalide ou a expiré",
+      "unsupported_protocol": "Version de protocole non prise en charge",
+      "internal": "Le serveur a rencontré une erreur",
+      "network_error": "Impossible de joindre le serveur InfraDash",
+      "unavailable": "Le serveur InfraDash est indisponible",
+      "invalid_response": "Le serveur a envoyé une réponse inattendue",
+      "aborted": "La requête a été annulée"
+    },
+    "connection": {
+      "title": "Impossible de joindre le serveur InfraDash",
+      "description": "Vérifiez que le serveur est démarré et que votre réseau fonctionne. InfraDash réessaie automatiquement en arrière-plan."
+    },
+    "unexpected": "Une erreur est survenue"
+  },
+  "empty": {
+    "noResults": "Aucun résultat pour ces filtres",
+    "noData": "Aucune donnée sur cette période"
+  },
+  "filters": {
+    "all": "Tous",
+    "remove": "Retirer le filtre",
+    "clearAll": "Effacer les filtres"
+  },
+  "pagination": {
+    "label": "Pagination",
+    "range": "{{from}}–{{to}} sur {{total}}",
+    "perPage": "Lignes par page",
+    "previous": "Page précédente",
+    "next": "Page suivante"
+  },
+  "table": {
+    "selectAll": "Sélectionner toutes les lignes",
+    "selectRow": "Sélectionner la ligne"
+  },
+  "secret": {
+    "label": "Secret",
+    "hidden": "Masqué",
+    "show": "Afficher",
+    "hide": "Masquer",
+    "warning": "Copiez-le maintenant : il n’est affiché qu’une seule fois et ne pourra pas être récupéré."
+  },
+  "confirm": {
+    "typeToConfirm": "Saisissez <code>{{text}}</code> pour confirmer."
+  },
+  "usage": {
+    "used": "Utilisé",
+    "allocated": "Alloué",
+    "overcommit": "Surallocation ({{value}} alloués)"
+  },
+  "charts": {
+    "bandwidth": "Bande passante",
+    "inbound": "Entrant",
+    "outbound": "Sortant",
+    "capacity": "Capacité {{value}}"
+  },
+  "tags": {
+    "placeholder": "Ajouter une étiquette",
+    "remove": "Retirer l’étiquette {{tag}}",
+    "more": "+{{count}} de plus : {{tags}}"
+  },
+  "keyValue": {
+    "key": "Clé",
+    "value": "Valeur",
+    "keyN": "Clé {{n}}",
+    "valueN": "Valeur {{n}}",
+    "remove": "Retirer l’entrée",
+    "add": "Ajouter une entrée"
+  },
+  "pickers": {
+    "asset": "Choisir un équipement",
+    "searchAssets": "Rechercher un équipement",
+    "noAssets": "Aucun équipement correspondant",
+    "location": "Choisir un site",
+    "searchLocations": "Rechercher un site",
+    "noLocations": "Aucun site correspondant"
+  },
+  "validation": {
+    "required": "Obligatoire",
+    "tooLong": "Trop long",
+    "email": "Saisissez une adresse e-mail valide",
+    "ip": "Saisissez une adresse IPv4 ou IPv6 valide",
+    "cidr": "Saisissez un réseau en notation CIDR (ex. 10.0.0.0/24)",
+    "url": "Saisissez une URL commençant par http:// ou https://",
+    "number": "Saisissez un nombre",
+    "integer": "Saisissez un nombre entier",
+    "tooSmall": "Trop petit",
+    "tooLarge": "Trop grand",
+    "invalid": "Valeur invalide",
+    "tooMany": "Trop d’entrées"
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "monitors": {
+    "title": "Sondes",
+    "description": "Des vérifications ping, TCP et HTTP qui surveillent vos services, et la santé de toute l'infrastructure.",
+    "listTitle": "Sondes",
+    "empty": "Aucune sonde pour l'instant",
+    "emptyHint": "Ajoutez une vérification ping, TCP ou HTTP pour savoir dès qu'un service ne répond plus.",
+    "noMatch": "Aucune sonde ne correspond à ces filtres",
+    "noMatchHint": "Essayez un autre statut, un autre type ou une autre recherche."
+  },
+  "monitor": {
+    "title": "Sonde",
+    "enabledFor": "Exécuter les vérifications de {{name}}"
+  },
+  "events": {
+    "title": "Historique des statuts",
+    "description": "Chaque changement de statut de vos équipements et de vos sondes, du plus récent au plus ancien.",
+    "empty": "Aucun changement de statut pour l'instant",
+    "emptyHint": "Les transitions apparaissent ici dès qu'un équipement ou une sonde change d'état.",
+    "noMatch": "Aucun changement de statut ne correspond à ces filtres",
+    "noMatchHint": "Élargissez la période ou retirez un filtre.",
+    "today": "Aujourd'hui",
+    "yesterday": "Hier",
+    "count_one": "{{formatted}} changement",
+    "count_many": "{{formatted}} changements",
+    "count_other": "{{formatted}} changements",
+    "new": "Nouveau",
+    "becomes": "est passé à",
+    "noReason": "Aucune raison indiquée"
+  },
+  "summary": {
+    "assets": "Équipements",
+    "monitors": "Sondes",
+    "agents": "Agents",
+    "manageAgents": "Gérer"
+  },
+  "problems": {
+    "title": "Problèmes en cours",
+    "description": "Équipements hors service ou dégradés, les plus anciens en premier.",
+    "count_one": "{{count}} équipement demande votre attention",
+    "count_many": "{{count}} équipements demandent votre attention",
+    "count_other": "{{count}} équipements demandent votre attention",
+    "none": "Tout va bien",
+    "noneHint": "Aucun équipement n'est hors service ni dégradé en ce moment.",
+    "noReason": "Aucune raison signalée",
+    "since": "depuis {{duration}}"
+  },
+  "filters": {
+    "label": "Filtres",
+    "search": "Rechercher une sonde",
+    "status": "Filtrer par statut",
+    "type": "Filtrer par type",
+    "allTypes": "Tous les types",
+    "asset": "Filtrer par équipement",
+    "anyAsset": "Tous les équipements",
+    "monitor": "Filtrer par sonde",
+    "anyMonitor": "Toutes les sondes",
+    "searchMonitors": "Rechercher une sonde",
+    "noMonitors": "Aucune sonde correspondante"
+  },
+  "dateRange": {
+    "presets": "Période",
+    "any": "Toute la période",
+    "today": "Aujourd'hui",
+    "7d": "7 jours",
+    "30d": "30 jours",
+    "from": "Du",
+    "to": "Au"
+  },
+  "types": {
+    "icmp": {
+      "short": "ICMP",
+      "name": "Ping (ICMP)",
+      "description": "L'hôte est-il joignable ?"
+    },
+    "tcp": {
+      "short": "TCP",
+      "name": "Port TCP",
+      "description": "Un port accepte-t-il les connexions ?"
+    },
+    "http": {
+      "short": "HTTP",
+      "name": "HTTP(S)",
+      "description": "Une URL répond-elle comme prévu ?"
+    }
+  },
+  "table": {
+    "status": "Statut",
+    "name": "Nom",
+    "type": "Type",
+    "target": "Cible",
+    "asset": "Équipement",
+    "latency": "Latence",
+    "uptime": "Disponibilité",
+    "period24h": "24 h",
+    "period7d": "7 j",
+    "lastCheck": "Dernière vérif.",
+    "never": "Jamais",
+    "enabled": "Active",
+    "actions": "Actions"
+  },
+  "actions": {
+    "add": "Ajouter une sonde",
+    "open": "Voir le détail",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "menuFor": "Plus d'actions pour {{name}}"
+  },
+  "check": {
+    "run": "Vérifier maintenant",
+    "runFor": "Vérifier {{name}} maintenant",
+    "ok": "En ligne · {{latency}}",
+    "failed": "Échec",
+    "rateLimited": "Patientez quelques secondes"
+  },
+  "toast": {
+    "created": "Sonde {{name}} créée",
+    "updated": "Sonde {{name}} enregistrée",
+    "deleted": "Sonde {{name}} supprimée",
+    "paused": "Sonde {{name}} mise en pause",
+    "resumed": "Sonde {{name}} réactivée"
+  },
+  "delete": {
+    "title": "Supprimer {{name}} ?",
+    "description": "La sonde s'arrête et ses résultats ainsi que son historique de statuts sont supprimés. Cette action est irréversible.",
+    "confirm": "Supprimer la sonde"
+  },
+  "form": {
+    "createTitle": "Ajouter une sonde",
+    "createDescription": "InfraDash exécute la vérification depuis le serveur, à l'intervalle choisi.",
+    "editTitle": "Modifier {{name}}",
+    "editDescription": "Les changements s'appliquent dès la prochaine vérification.",
+    "submitCreate": "Ajouter la sonde",
+    "sections": {
+      "check": "Que vérifier",
+      "http": "HTTP",
+      "httpHint": "Ce qui constitue une réponse saine.",
+      "timing": "Cadence",
+      "options": "Options"
+    },
+    "type": "Type",
+    "name": "Nom",
+    "namePlaceholder": "ex. Site web, Base de données, Routeur",
+    "targetUrl": "URL",
+    "targetHost": "Hôte ou adresse IP",
+    "targetHelp": {
+      "icmp": "Un nom d'hôte ou une adresse IPv4 / IPv6 qui répond au ping.",
+      "tcp": "Un nom d'hôte ou une adresse IPv4 / IPv6.",
+      "http": "URL complète, commençant par http:// ou https://."
+    },
+    "targetPlaceholder": {
+      "icmp": "10.0.0.1",
+      "tcp": "db.exemple.lan",
+      "http": "https://exemple.fr/health"
+    },
+    "port": "Port",
+    "method": "Méthode",
+    "expectedStatus": "Statut attendu",
+    "expectedStatusHelp": "Codes et plages séparés par des virgules, ex. 200-299,301.",
+    "expectedStatusAccepts_one": "Accepte {{codes}} ({{formatted}} code).",
+    "expectedStatusAccepts_many": "Accepte {{codes}} ({{formatted}} codes).",
+    "expectedStatusAccepts_other": "Accepte {{codes}} ({{formatted}} codes).",
+    "examples": "Exemples :",
+    "keyword": "Mot-clé",
+    "keywordHelp": "Facultatif : le corps de la réponse doit contenir ce texte.",
+    "keywordHead": "Les réponses HEAD n'ont pas de corps : passez en GET pour rechercher un mot-clé.",
+    "keywordPlaceholder": "ex. OK",
+    "verifyTls": "Vérifier le certificat TLS",
+    "verifyTlsHelp": "À désactiver uniquement pour des certificats autosignés de confiance.",
+    "interval": "Intervalle",
+    "intervalHelp": "Temps entre deux vérifications (au moins {{min}} s).",
+    "unitSeconds": "s",
+    "timeout": "Délai d'expiration",
+    "timeoutHelp": "Une vérification plus lente échoue.",
+    "threshold": "Échecs avant alerte",
+    "thresholdHelp": "Échecs consécutifs (de {{min}} à {{max}}). Évite les alertes sur un simple raté.",
+    "detection_one": "Une panne est signalée dès le premier échec, en {{duration}} au plus.",
+    "detection_many": "Une panne est signalée après {{count}} échecs consécutifs, un toutes les {{interval}} : environ {{duration}}.",
+    "detection_other": "Une panne est signalée après {{count}} échecs consécutifs, un toutes les {{interval}} : environ {{duration}}.",
+    "asset": "Équipement lié",
+    "assetHelp": "Facultatif : l'équipement passe hors service ou dégradé quand cette sonde échoue.",
+    "assetPlaceholder": "Aucun équipement",
+    "enabled": "Active",
+    "enabledHelp": "Une sonde en pause garde son historique mais n'effectue plus de vérification.",
+    "errors": {
+      "portRequired": "Les vérifications TCP nécessitent un port",
+      "targetUrl": "Saisissez une URL commençant par http:// ou https://",
+      "targetHost": "Saisissez un nom d'hôte ou une adresse IP (sans http://)",
+      "timeoutTooLong": "Le délai d'expiration ne peut pas dépasser l'intervalle",
+      "expectedStatusEmpty": "Saisissez au moins un code de statut",
+      "expectedStatusTooLong": "32 codes ou plages au maximum (128 caractères)",
+      "expectedStatusSyntax": "Utilisez des codes comme 200 ou des plages comme 200-299, séparés par des virgules",
+      "expectedStatusRange": "Les codes de statut vont de 100 à 599",
+      "expectedStatusReversed": "Une plage va du code le plus bas au code le plus haut"
+    }
+  },
+  "detail": {
+    "enabled": "Active",
+    "paused": "En pause",
+    "uptime": "Disponibilité",
+    "avgLatency": "Latence moyenne",
+    "uptimeShort": "Disponibilité 24 h",
+    "uptime7d": "7 jours :",
+    "lastCheck": "Dernière vérification",
+    "failures_one": "{{count}} échec consécutif (hors service à {{threshold}})",
+    "failures_many": "{{count}} échecs consécutifs (hors service à {{threshold}})",
+    "failures_other": "{{count}} échecs consécutifs (hors service à {{threshold}})",
+    "every": "Toutes les {{interval}}",
+    "performance": "Performances",
+    "lastError": "Dernière erreur",
+    "events": "Changements de statut",
+    "eventsHint": "Dernières transitions de cette sonde.",
+    "allEvents_one": "Voir {{count}} changement",
+    "allEvents_many": "Voir les {{count}}",
+    "allEvents_other": "Voir les {{count}}",
+    "noEvents": "Aucun changement de statut pour l'instant",
+    "noEventsHint": "Les changements apparaissent ici quand la sonde passe en ligne ou hors service.",
+    "configuration": "Configuration",
+    "thresholdValue_one": "{{count}} échec",
+    "thresholdValue_many": "{{count}} échecs consécutifs",
+    "thresholdValue_other": "{{count}} échecs consécutifs",
+    "created": "Créée le",
+    "updated": "Modifiée le",
+    "yes": "Oui",
+    "no": "Non",
+    "notFound": "Sonde introuvable",
+    "notFoundHint": "Elle a peut-être été supprimée.",
+    "backToList": "Retour aux sondes"
+  },
+  "availability": {
+    "title": "Disponibilité",
+    "legendUp": "Toutes les vérifications réussies",
+    "legendDown": "Échecs",
+    "legendEmpty": "Pas de données",
+    "now": "Maintenant",
+    "noData": "aucune vérification sur cette période",
+    "bucket_one": "{{total}} vérification, {{failed}} en échec ({{uptime}})",
+    "bucket_many": "{{total}} vérifications, {{failed}} en échec ({{uptime}})",
+    "bucket_other": "{{total}} vérifications, {{failed}} en échec ({{uptime}})",
+    "incidents_one": "{{count}} période avec des échecs",
+    "incidents_many": "{{count}} périodes avec des échecs",
+    "incidents_other": "{{count}} périodes avec des échecs",
+    "noIncident": "Aucun échec sur cette période",
+    "noChecks": "Aucune vérification sur cette période",
+    "summary_one": "Disponibilité, {{range}} : {{uptime}}, {{count}} période avec des échecs. Utilisez les flèches pour examiner chaque période.",
+    "summary_many": "Disponibilité, {{range}} : {{uptime}}, {{count}} périodes avec des échecs. Utilisez les flèches pour examiner chaque période.",
+    "summary_other": "Disponibilité, {{range}} : {{uptime}}, {{count}} périodes avec des échecs. Utilisez les flèches pour examiner chaque période."
+  },
+  "latency": {
+    "title": "Temps de réponse",
+    "description": "Vérifications réussies uniquement ; les échecs apparaissent comme des trous.",
+    "series": "Latence",
+    "avg": "Moy.",
+    "p95": "p95",
+    "max": "Max",
+    "p95Line": "p95 {{value}}",
+    "empty": "Aucune vérification réussie sur cette période",
+    "emptyHint": "Les temps de réponse apparaissent dès que la cible répond.",
+    "aria": "Temps de réponse de la sonde, {{range}}"
+  }
+}

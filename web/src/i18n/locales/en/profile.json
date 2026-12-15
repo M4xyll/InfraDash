@@ -1,0 +1,131 @@
+{
+  "profile": {
+    "title": "Profile",
+    "description": "Your account, password, two-factor authentication and sessions."
+  },
+  "account": {
+    "title": "Account",
+    "memberSince": "Member since {{date}}",
+    "displayName": "Display name",
+    "displayNameHint": "Shown in the interface and the audit log. Leave empty to use your username.",
+    "saved": "Profile updated",
+    "language": "Language",
+    "languageHint": "Applies immediately and follows you on every device.",
+    "languageError": "Couldn't save your language"
+  },
+  "password": {
+    "title": "Password",
+    "description": "Changing it signs you out of your other sessions.",
+    "change": "Change password",
+    "policy": "At least 12 characters, different from your username and email. A passphrase of a few unrelated words is easy to remember and hard to guess."
+  },
+  "twoFactor": {
+    "title": "Two-factor authentication",
+    "description": "A code from an authenticator app, on top of your password.",
+    "on": "On",
+    "off": "Off",
+    "required": "Required",
+    "enabledText": "Signing in asks for a 6-digit code from your authenticator app. If you lose your phone, use one of your recovery codes.",
+    "disabledText": "Your account is protected by your password only. Add an authenticator app so a leaked password is not enough to get in.",
+    "recoveryNote": "Lost your recovery codes? Turn two-factor authentication off and on again to get a new set.",
+    "setUp": "Set up",
+    "disable": "Turn off",
+    "setup": {
+      "title": "Set up two-factor authentication",
+      "description": "Link an authenticator app to your account, then confirm with a first code.",
+      "qrLabel": "QR code to add this account to an authenticator app",
+      "openApp": "Open in my authenticator app",
+      "scanTitle": "Scan the QR code",
+      "scanText": "Use an authenticator app such as 1Password, Bitwarden, Aegis, Microsoft or Google Authenticator.",
+      "manualTitle": "Or enter the key by hand",
+      "secretLabel": "Setup key",
+      "copySecret": "Copy the setup key",
+      "manualDetails": "Account: {{account}} · Issuer: {{issuer}} · Time-based, 6 digits, every 30 seconds",
+      "codeTitle": "Enter the 6-digit code shown by the app",
+      "codeHint": "The code changes every 30 seconds; any current code works.",
+      "codeIncomplete": "Enter all 6 digits.",
+      "verify": "Verify and turn on",
+      "restart": "Start again",
+      "enabledToast": "Two-factor authentication is on"
+    },
+    "codes": {
+      "title": "Save your recovery codes",
+      "description": "Two-factor authentication is on. These codes are shown only once.",
+      "warning": "If you lose your phone, each of these codes lets you sign in once instead of an app code. Keep them in a password manager or print them.",
+      "listLabel": "Recovery codes",
+      "copy": "Copy all",
+      "download": "Download .txt",
+      "confirm": "I have saved my recovery codes",
+      "confirmHint": "You won't be able to see them again.",
+      "done": "Done"
+    },
+    "disableDialog": {
+      "title": "Turn off two-factor authentication?",
+      "description": "Your account will be protected by your password only.",
+      "policyNote": "If your administrator requires two-factor authentication, you will have to set it up again before using InfraDash.",
+      "password": "Current password",
+      "code": "Authentication code",
+      "codeHint": "A code from your app, or one of your recovery codes.",
+      "submit": "Turn off",
+      "toast": "Two-factor authentication is off"
+    }
+  },
+  "mustSetup": {
+    "title": "Set up two-factor authentication to continue",
+    "description": "Your administrator requires it for every account. The rest of InfraDash stays locked until it is done; it takes about a minute.",
+    "step1": "Install an authenticator app",
+    "step2": "Scan the QR code and enter a code",
+    "step3": "Save your recovery codes",
+    "action": "Set it up now"
+  },
+  "errors": {
+    "invalidCode": "This code is not valid. Check your device's clock and try the current code.",
+    "wrongPassword": "Incorrect password.",
+    "setupExpired": "This setup expired. Start again to get a new QR code."
+  },
+  "sessions": {
+    "title": "Active sessions",
+    "description": "Browsers signed in to your account. Signing one out takes effect immediately.",
+    "current": "This device",
+    "activeNow": "Active now",
+    "lastSeen": "Active",
+    "signedIn": "Signed in {{date}}",
+    "device": {
+      "browserOnOs": "{{browser}} on {{os}}",
+      "only": "{{name}}",
+      "unknown": "Unknown device"
+    },
+    "empty": {
+      "title": "No browser sessions",
+      "description": "You are using an API token; browser sign-ins will appear here."
+    },
+    "revoke": {
+      "label": "Sign out {{device}}",
+      "title": "Sign out {{device}}?",
+      "description": "That browser will have to sign in again.",
+      "action": "Sign out",
+      "toast": "{{device}} signed out",
+      "error": "Couldn't sign out the session"
+    },
+    "revokeOthers": {
+      "button": "Sign out other sessions",
+      "buttonShort": "Sign out others",
+      "title": "Sign out your other sessions?",
+      "description_one": "{{count}} other browser will have to sign in again. This one stays signed in.",
+      "description_other": "{{count}} other browsers will have to sign in again. This one stays signed in.",
+      "action": "Sign out others",
+      "toast_one": "{{count}} session signed out",
+      "toast_other": "{{count}} sessions signed out"
+    }
+  },
+  "tokens": {
+    "title": "Personal API tokens",
+    "description": "Tokens that act on your behalf, for scripts, integrations and TV screens.",
+    "add": "New token",
+    "manageAll": "All users' tokens",
+    "locked": {
+      "title": "Available after two-factor setup",
+      "description": "Set up two-factor authentication to create and manage your tokens."
+    }
+  }
+}
