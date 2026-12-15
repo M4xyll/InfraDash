@@ -30,7 +30,7 @@ proxy, agents, Proxmox, backups and upgrades. Configuration reference:
 ## 2. Docker Compose
 
 ```sh
-git clone https://github.com/infradash/infradash.git && cd infradash/deploy
+git clone https://github.com/M4xyll/InfraDash.git && cd InfraDash/deploy
 cp .env.example .env && chmod 600 .env
 sed -i -e "s|^INFRADASH_SECRET_KEY=.*|INFRADASH_SECRET_KEY=$(openssl rand -base64 32)|" \
        -e "s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$(openssl rand -hex 32)|" .env
