@@ -323,4 +323,4 @@ Security problems: please follow [SECURITY.md](SECURITY.md) and do not open a pu
 
 ## License
 
-License: to be chosen by the project owner. Until a license file is added, no license is granted.
+License: Attribution-NonCommercial 4.0 International
