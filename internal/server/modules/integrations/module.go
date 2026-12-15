@@ -21,13 +21,13 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/infradash/infradash/internal/server/audit"
-	"github.com/infradash/infradash/internal/server/config"
-	"github.com/infradash/infradash/internal/server/core"
-	"github.com/infradash/infradash/internal/server/discovery"
-	"github.com/infradash/infradash/internal/server/integrationsapi"
-	"github.com/infradash/infradash/internal/server/secrets"
-	"github.com/infradash/infradash/internal/server/settings"
+	"github.com/M4xyll/InfraDash/internal/server/audit"
+	"github.com/M4xyll/InfraDash/internal/server/config"
+	"github.com/M4xyll/InfraDash/internal/server/core"
+	"github.com/M4xyll/InfraDash/internal/server/discovery"
+	"github.com/M4xyll/InfraDash/internal/server/integrationsapi"
+	"github.com/M4xyll/InfraDash/internal/server/secrets"
+	"github.com/M4xyll/InfraDash/internal/server/settings"
 )
 
 // maxConcurrentSyncs bounds the syncs running at the same time (each one may

@@ -7,8 +7,8 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/infradash/infradash/pkg/protocol"
-	"github.com/infradash/infradash/pkg/proxmox"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/proxmox"
 )
 
 // poolTypes are the storage_pools.type values accepted by the schema.

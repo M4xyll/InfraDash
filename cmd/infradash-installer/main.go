@@ -7,7 +7,7 @@ package main
 import (
 	"os"
 
-	"github.com/infradash/infradash/internal/installer/cli"
+	"github.com/M4xyll/InfraDash/internal/installer/cli"
 )
 
 // version is set at build time: -ldflags "-X main.version=1.2.3".

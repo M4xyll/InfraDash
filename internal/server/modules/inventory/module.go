@@ -20,9 +20,9 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/infradash/infradash/internal/server/audit"
-	"github.com/infradash/infradash/internal/server/core"
-	"github.com/infradash/infradash/internal/server/events"
+	"github.com/M4xyll/InfraDash/internal/server/audit"
+	"github.com/M4xyll/InfraDash/internal/server/core"
+	"github.com/M4xyll/InfraDash/internal/server/events"
 )
 
 // auditLogger is the subset of *audit.Logger used by this module.

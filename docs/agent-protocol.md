@@ -372,7 +372,7 @@ Every collector is isolated: a failure is logged (rate-limited) and yields
 ```ini
 [Unit]
 Description=InfraDash agent
-Documentation=https://github.com/infradash/infradash
+Documentation=https://github.com/M4xyll/InfraDash
 After=network-online.target
 Wants=network-online.target
 

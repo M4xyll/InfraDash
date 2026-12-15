@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"net/netip"
 
-	"github.com/infradash/infradash/internal/server/db"
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/db"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 // Slot grid and free listing limits (docs/api.md §4).

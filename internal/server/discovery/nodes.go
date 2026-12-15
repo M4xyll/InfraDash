@@ -7,7 +7,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/infradash/infradash/internal/server/db"
+	"github.com/M4xyll/InfraDash/internal/server/db"
 )
 
 // validNodeRef accepts "pve:<cluster_id>:node:<node>" references only.

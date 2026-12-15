@@ -7,7 +7,7 @@ package session
 import (
 	"context"
 
-	"github.com/infradash/infradash/internal/installer/steps"
+	"github.com/M4xyll/InfraDash/internal/installer/steps"
 )
 
 // Session is one invocation of the installer.

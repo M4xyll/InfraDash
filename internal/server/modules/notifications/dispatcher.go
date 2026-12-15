@@ -8,7 +8,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/events"
+	"github.com/M4xyll/InfraDash/internal/server/events"
 )
 
 // Dispatcher tuning (see the package documentation).

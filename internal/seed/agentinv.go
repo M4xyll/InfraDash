@@ -4,7 +4,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // AgentVersion is the version the fake agents announce.

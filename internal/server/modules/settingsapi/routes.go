@@ -3,8 +3,8 @@ package settingsapi
 import (
 	"github.com/go-chi/chi/v5"
 
-	"github.com/infradash/infradash/internal/server/httpx"
-	"github.com/infradash/infradash/internal/server/identity"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/identity"
 )
 
 // RegisterRoutes implements core.Module (r is rooted at /api/v1, authenticated).

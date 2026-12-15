@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 const webID = "8dfafdbc3a40aa5cbb8d5ad1c0b5d8b8b2e1c3b8d4f5a6e7f8091a2b3c4d5e6f"

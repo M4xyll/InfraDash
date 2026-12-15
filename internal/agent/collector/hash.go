@@ -8,7 +8,7 @@ import (
 	"sort"
 	"time"
 
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // InventoryHash fingerprints the structure and states of an inventory: what

@@ -3,9 +3,9 @@ package users
 import (
 	"strings"
 
-	"github.com/infradash/infradash/internal/server/auth"
-	"github.com/infradash/infradash/internal/server/httpx"
-	"github.com/infradash/infradash/internal/server/identity"
+	"github.com/M4xyll/InfraDash/internal/server/auth"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/identity"
 )
 
 // Field limits.

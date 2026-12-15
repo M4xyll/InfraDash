@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/infradash/infradash/internal/agent/fsutil"
+	"github.com/M4xyll/InfraDash/internal/agent/fsutil"
 )
 
 // Update is a partial change of the collector settings, applied by

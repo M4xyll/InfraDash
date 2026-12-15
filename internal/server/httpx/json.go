@@ -11,7 +11,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/infradash/infradash/internal/server/db"
+	"github.com/M4xyll/InfraDash/internal/server/db"
 )
 
 // MaxBodyBytes is the default request body limit.

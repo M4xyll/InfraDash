@@ -4,7 +4,7 @@ import (
 	"context"
 	"net/netip"
 
-	"github.com/infradash/infradash/internal/server/db"
+	"github.com/M4xyll/InfraDash/internal/server/db"
 )
 
 // reservedAddrs maps the addresses of a subnet that are never handed out to

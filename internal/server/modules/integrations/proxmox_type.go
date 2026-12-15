@@ -8,10 +8,10 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/infradash/infradash/internal/server/apitypes"
-	"github.com/infradash/infradash/internal/server/httpx"
-	"github.com/infradash/infradash/internal/server/integrationsapi"
-	"github.com/infradash/infradash/pkg/proxmox"
+	"github.com/M4xyll/InfraDash/internal/server/apitypes"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/integrationsapi"
+	"github.com/M4xyll/InfraDash/pkg/proxmox"
 )
 
 // proxmoxTypeName is the type of the built-in agentless Proxmox integration.

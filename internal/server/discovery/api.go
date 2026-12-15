@@ -18,10 +18,10 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/infradash/infradash/internal/server/core"
-	"github.com/infradash/infradash/internal/server/events"
-	"github.com/infradash/infradash/internal/server/livecache"
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/internal/server/core"
+	"github.com/M4xyll/InfraDash/internal/server/events"
+	"github.com/M4xyll/InfraDash/internal/server/livecache"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // Sources of discovered rows (assets.source, storage_pools.source...).

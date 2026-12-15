@@ -9,8 +9,8 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/infradash/infradash/internal/server/db"
-	"github.com/infradash/infradash/internal/server/events"
+	"github.com/M4xyll/InfraDash/internal/server/db"
+	"github.com/M4xyll/InfraDash/internal/server/events"
 )
 
 // Store turns provider observations into ddos_events / ddos_protected_ips

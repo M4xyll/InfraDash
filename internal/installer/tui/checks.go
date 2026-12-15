@@ -7,7 +7,7 @@ import (
 
 	"charm.land/lipgloss/v2"
 
-	"github.com/infradash/infradash/internal/installer/steps"
+	"github.com/M4xyll/InfraDash/internal/installer/steps"
 )
 
 // Stagger timing of the checklist.

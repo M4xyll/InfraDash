@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/infradash/infradash/internal/agent/config"
-	"github.com/infradash/infradash/internal/agent/enroll"
+	"github.com/M4xyll/InfraDash/internal/agent/config"
+	"github.com/M4xyll/InfraDash/internal/agent/enroll"
 )
 
 // configuredSettings is the output of "configure --json": the collector

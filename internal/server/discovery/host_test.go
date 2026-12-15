@@ -3,7 +3,7 @@ package discovery
 import (
 	"testing"
 
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 func hostInventory() *protocol.Inventory {

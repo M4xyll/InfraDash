@@ -838,7 +838,7 @@ render_unit() {
 	cat <<EOF
 [Unit]
 Description=InfraDash agent
-Documentation=https://github.com/infradash/infradash
+Documentation=https://github.com/M4xyll/InfraDash
 After=network-online.target
 Wants=network-online.target
 

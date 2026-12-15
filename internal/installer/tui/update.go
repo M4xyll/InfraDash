@@ -9,7 +9,7 @@ import (
 	"charm.land/bubbles/v2/spinner"
 	tea "charm.land/bubbletea/v2"
 
-	"github.com/infradash/infradash/internal/installer/steps"
+	"github.com/M4xyll/InfraDash/internal/installer/steps"
 )
 
 // redetectedMsg carries a fresh environment (before a retry or an edit).

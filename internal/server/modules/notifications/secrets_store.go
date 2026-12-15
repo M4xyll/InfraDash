@@ -4,7 +4,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/infradash/infradash/internal/server/secrets"
+	"github.com/M4xyll/InfraDash/internal/server/secrets"
 )
 
 // secretAAD binds a channel's encrypted secrets to its row, so a ciphertext

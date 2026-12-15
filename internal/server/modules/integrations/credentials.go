@@ -3,8 +3,8 @@ package integrations
 import (
 	"errors"
 
-	"github.com/infradash/infradash/internal/server/integrationsapi"
-	"github.com/infradash/infradash/internal/server/secrets"
+	"github.com/M4xyll/InfraDash/internal/server/integrationsapi"
+	"github.com/M4xyll/InfraDash/internal/server/secrets"
 )
 
 // errSecretsUnreadable means the stored secret blob cannot be decrypted: the

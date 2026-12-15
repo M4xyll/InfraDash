@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/infradash/infradash/internal/installer/steps"
+	"github.com/M4xyll/InfraDash/internal/installer/steps"
 )
 
 // firstReportDelay is how long the simulated agent takes to report after

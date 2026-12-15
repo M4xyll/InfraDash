@@ -5,8 +5,8 @@ import (
 
 	"github.com/coder/websocket"
 
-	"github.com/infradash/infradash/internal/server/events"
-	"github.com/infradash/infradash/internal/server/identity"
+	"github.com/M4xyll/InfraDash/internal/server/events"
+	"github.com/M4xyll/InfraDash/internal/server/identity"
 )
 
 // sendQueueSize is the per-client outbound buffer; a client that falls this

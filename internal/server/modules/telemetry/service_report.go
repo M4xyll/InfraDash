@@ -4,9 +4,9 @@ import (
 	"context"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/discovery"
-	"github.com/infradash/infradash/internal/server/events"
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/internal/server/discovery"
+	"github.com/M4xyll/InfraDash/internal/server/events"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // inventoryMaxAge is how old the last applied inventory may get before the

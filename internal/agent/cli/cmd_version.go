@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/infradash/infradash/internal/agent/version"
+	"github.com/M4xyll/InfraDash/internal/agent/version"
 )
 
 // cmdVersion implements "infradash-agent version [--json]".

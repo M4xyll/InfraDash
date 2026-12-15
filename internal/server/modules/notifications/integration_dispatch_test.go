@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/auth/authtest"
-	"github.com/infradash/infradash/internal/server/events"
-	"github.com/infradash/infradash/internal/server/modules/notifications"
+	"github.com/M4xyll/InfraDash/internal/server/auth/authtest"
+	"github.com/M4xyll/InfraDash/internal/server/events"
+	"github.com/M4xyll/InfraDash/internal/server/modules/notifications"
 )
 
 func TestTestEndpoint(t *testing.T) {

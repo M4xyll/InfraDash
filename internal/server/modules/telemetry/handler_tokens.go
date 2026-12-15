@@ -3,9 +3,9 @@ package telemetry
 import (
 	"net/http"
 
-	"github.com/infradash/infradash/internal/server/httpx"
-	"github.com/infradash/infradash/internal/server/publicurl"
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/publicurl"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // handleListEnrollmentTokens serves GET /agents/enrollment-tokens?include_inactive.

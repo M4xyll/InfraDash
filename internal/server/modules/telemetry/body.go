@@ -9,7 +9,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 // errPayloadTooLarge is answered when a body exceeds its limit; the agent

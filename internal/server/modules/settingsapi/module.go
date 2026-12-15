@@ -8,9 +8,9 @@ import (
 	"errors"
 	"log/slog"
 
-	"github.com/infradash/infradash/internal/server/audit"
-	"github.com/infradash/infradash/internal/server/core"
-	"github.com/infradash/infradash/internal/server/settings"
+	"github.com/M4xyll/InfraDash/internal/server/audit"
+	"github.com/M4xyll/InfraDash/internal/server/core"
+	"github.com/M4xyll/InfraDash/internal/server/settings"
 )
 
 // store is the subset of *settings.Store used by the handlers.

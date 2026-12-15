@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"runtime/debug"
 
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 // internalErrorBody mirrors the API error envelope (docs/api.md).

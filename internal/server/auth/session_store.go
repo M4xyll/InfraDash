@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/db"
-	"github.com/infradash/infradash/internal/server/secrets"
+	"github.com/M4xyll/InfraDash/internal/server/db"
+	"github.com/M4xyll/InfraDash/internal/server/secrets"
 )
 
 // Session tokens and CSRF tokens: 43 base62 characters (~256 bits).

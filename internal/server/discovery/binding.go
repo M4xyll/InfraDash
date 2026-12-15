@@ -3,7 +3,7 @@ package discovery
 import (
 	"strings"
 
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // binding is the Proxmox identity a reporter is trusted for: the cluster

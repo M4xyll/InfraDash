@@ -3,7 +3,7 @@
 # InfraDash server image.
 #
 #   docker build --build-arg VERSION=1.2.3 -t infradash:1.2.3 .
-#   docker buildx build --platform linux/amd64,linux/arm64 -t ghcr.io/infradash/infradash:1.2.3 .
+#   docker buildx build --platform linux/amd64,linux/arm64 -t ghcr.io/m4xyll/infradash:1.2.3 .
 #
 # Stages:
 #   web     builds the SPA (pnpm, frozen lockfile)
@@ -82,9 +82,9 @@ ARG REVISION=unknown
 ARG CREATED=unknown
 LABEL org.opencontainers.image.title="InfraDash" \
       org.opencontainers.image.description="Self-hosted infrastructure dashboard: servers, VMs, containers, IPAM, storage, backups, bandwidth, monitoring, topology and anti-DDoS" \
-      org.opencontainers.image.url="https://github.com/infradash/infradash" \
-      org.opencontainers.image.source="https://github.com/infradash/infradash" \
-      org.opencontainers.image.documentation="https://github.com/infradash/infradash/blob/main/docs/deployment.md" \
+      org.opencontainers.image.url="https://github.com/M4xyll/InfraDash" \
+      org.opencontainers.image.source="https://github.com/M4xyll/InfraDash" \
+      org.opencontainers.image.documentation="https://github.com/M4xyll/InfraDash/blob/main/docs/deployment.md" \
       org.opencontainers.image.vendor="InfraDash" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.revision="${REVISION}" \

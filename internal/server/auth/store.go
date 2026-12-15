@@ -5,7 +5,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/audit"
+	"github.com/M4xyll/InfraDash/internal/server/audit"
 )
 
 // errNotFound is returned by stores when no row matches.

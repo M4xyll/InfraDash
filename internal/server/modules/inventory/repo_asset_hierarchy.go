@@ -3,9 +3,9 @@ package inventory
 import (
 	"context"
 
-	"github.com/infradash/infradash/internal/server/apitypes"
-	"github.com/infradash/infradash/internal/server/db"
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/apitypes"
+	"github.com/M4xyll/InfraDash/internal/server/db"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 // maxDepthSQL bounds every recursive walk. The kind rules allow three levels

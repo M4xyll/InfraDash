@@ -8,9 +8,9 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/infradash/infradash/internal/server/auth"
-	"github.com/infradash/infradash/internal/server/db"
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/auth"
+	"github.com/M4xyll/InfraDash/internal/server/db"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 // repository holds the SQL of the users module (users, roles, api_tokens).

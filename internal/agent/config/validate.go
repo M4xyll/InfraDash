@@ -9,8 +9,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/infradash/infradash/internal/agent/endpoint"
-	"github.com/infradash/infradash/pkg/proxmox"
+	"github.com/M4xyll/InfraDash/internal/agent/endpoint"
+	"github.com/M4xyll/InfraDash/pkg/proxmox"
 )
 
 // ErrNotEnrolled is returned by ValidateEnrolled for a config without

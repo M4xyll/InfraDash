@@ -3,9 +3,9 @@ package plain
 import (
 	"strings"
 
-	"github.com/infradash/infradash/internal/installer/format"
-	"github.com/infradash/infradash/internal/installer/session"
-	"github.com/infradash/infradash/internal/installer/steps"
+	"github.com/M4xyll/InfraDash/internal/installer/format"
+	"github.com/M4xyll/InfraDash/internal/installer/session"
+	"github.com/M4xyll/InfraDash/internal/installer/steps"
 )
 
 // Header prints the banner and the host overview.

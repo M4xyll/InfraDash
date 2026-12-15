@@ -13,7 +13,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/infradash/infradash/internal/server/events"
+	"github.com/M4xyll/InfraDash/internal/server/events"
 )
 
 var update = flag.Bool("update", false, "rewrite golden files")

@@ -15,8 +15,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/infradash/infradash/internal/agent/config"
-	"github.com/infradash/infradash/internal/agent/endpoint"
+	"github.com/M4xyll/InfraDash/internal/agent/config"
+	"github.com/M4xyll/InfraDash/internal/agent/endpoint"
 )
 
 // Defaults and limits.

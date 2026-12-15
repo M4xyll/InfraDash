@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/infradash/infradash/internal/server/auth"
-	"github.com/infradash/infradash/internal/server/auth/authtest"
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/auth"
+	"github.com/M4xyll/InfraDash/internal/server/auth/authtest"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 func TestUsersCRUD(t *testing.T) {

@@ -7,9 +7,9 @@ import (
 	"io/fs"
 	"time"
 
-	"github.com/infradash/infradash/internal/agent/config"
-	"github.com/infradash/infradash/internal/agent/state"
-	"github.com/infradash/infradash/internal/agent/version"
+	"github.com/M4xyll/InfraDash/internal/agent/config"
+	"github.com/M4xyll/InfraDash/internal/agent/state"
+	"github.com/M4xyll/InfraDash/internal/agent/version"
 )
 
 // cmdStatus implements "infradash-agent status [--config PATH] [--json]". It

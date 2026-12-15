@@ -7,8 +7,8 @@ import (
 
 	"github.com/coder/websocket"
 
-	"github.com/infradash/infradash/internal/server/httpx"
-	"github.com/infradash/infradash/internal/server/identity"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/identity"
 )
 
 type ticketResponse struct {

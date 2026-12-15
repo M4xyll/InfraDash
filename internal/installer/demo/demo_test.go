@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/infradash/infradash/internal/installer/steps"
+	"github.com/M4xyll/InfraDash/internal/installer/steps"
 )
 
 func runDemo(t *testing.T, d *Demo, opts steps.Options) (*steps.Result, error) {

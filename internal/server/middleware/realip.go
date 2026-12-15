@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 // maxForwardedHops bounds the X-Forwarded-For walk; real proxy chains are

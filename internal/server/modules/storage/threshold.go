@@ -3,7 +3,7 @@ package storage
 import (
 	"sync"
 
-	"github.com/infradash/infradash/internal/server/events"
+	"github.com/M4xyll/InfraDash/internal/server/events"
 )
 
 // thresholdHysteresisPct is how far (in percentage points) usage must fall

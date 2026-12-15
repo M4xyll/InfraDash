@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/infradash/infradash/internal/server/secrets"
+	"github.com/M4xyll/InfraDash/internal/server/secrets"
 )
 
 func TestMergeSecrets(t *testing.T) {

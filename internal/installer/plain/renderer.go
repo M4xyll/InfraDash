@@ -6,8 +6,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/infradash/infradash/internal/installer/format"
-	"github.com/infradash/infradash/internal/installer/steps"
+	"github.com/M4xyll/InfraDash/internal/installer/format"
+	"github.com/M4xyll/InfraDash/internal/installer/steps"
 )
 
 // failureLogLines is how many log lines are echoed under a failure.

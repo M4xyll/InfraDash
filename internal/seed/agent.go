@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/infradash/infradash/internal/agent/transport"
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/internal/agent/transport"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // FakeAgent impersonates infradash-agent on one host of the plan, using the

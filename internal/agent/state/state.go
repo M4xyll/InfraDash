@@ -13,8 +13,8 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/infradash/infradash/internal/agent/fsutil"
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/internal/agent/fsutil"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // maxFileSize bounds the state file read.

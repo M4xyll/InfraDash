@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/settings"
+	"github.com/M4xyll/InfraDash/internal/server/settings"
 )
 
 const (

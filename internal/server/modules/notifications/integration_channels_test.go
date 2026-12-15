@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/infradash/infradash/internal/server/auth/authtest"
-	"github.com/infradash/infradash/internal/server/modules/notifications"
+	"github.com/M4xyll/InfraDash/internal/server/auth/authtest"
+	"github.com/M4xyll/InfraDash/internal/server/modules/notifications"
 )
 
 const (

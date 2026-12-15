@@ -8,7 +8,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/infradash/infradash/internal/server/db"
+	"github.com/M4xyll/InfraDash/internal/server/db"
 )
 
 // repository holds the SQL of the auth package (users, sessions, api_tokens).

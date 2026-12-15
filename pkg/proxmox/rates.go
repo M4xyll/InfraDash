@@ -5,7 +5,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // maxStaleHold bounds how long previous rates are repeated while Proxmox keeps

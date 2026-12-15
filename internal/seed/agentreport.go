@@ -4,7 +4,7 @@ import (
 	"math"
 	"time"
 
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // Boost lets live mode add incidents on top of the profiles: a factor on the

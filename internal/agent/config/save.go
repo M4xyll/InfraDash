@@ -8,7 +8,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/infradash/infradash/internal/agent/fsutil"
+	"github.com/M4xyll/InfraDash/internal/agent/fsutil"
 )
 
 // fileHeader is written at the top of every saved config.

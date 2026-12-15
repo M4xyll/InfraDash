@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/infradash/infradash/internal/server/integrationsapi"
+	"github.com/M4xyll/InfraDash/internal/server/integrationsapi"
 )
 
 // configErrors flattens validation results to field -> message.

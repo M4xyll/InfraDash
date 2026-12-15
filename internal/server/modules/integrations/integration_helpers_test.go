@@ -12,12 +12,12 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/infradash/infradash/internal/server/apitypes"
-	"github.com/infradash/infradash/internal/server/auth"
-	"github.com/infradash/infradash/internal/server/auth/authtest"
-	"github.com/infradash/infradash/internal/server/core"
-	"github.com/infradash/infradash/internal/server/integrationsapi"
-	"github.com/infradash/infradash/internal/server/modules/integrations"
+	"github.com/M4xyll/InfraDash/internal/server/apitypes"
+	"github.com/M4xyll/InfraDash/internal/server/auth"
+	"github.com/M4xyll/InfraDash/internal/server/auth/authtest"
+	"github.com/M4xyll/InfraDash/internal/server/core"
+	"github.com/M4xyll/InfraDash/internal/server/integrationsapi"
+	"github.com/M4xyll/InfraDash/internal/server/modules/integrations"
 )
 
 const (

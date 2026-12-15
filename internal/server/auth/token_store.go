@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/db"
+	"github.com/M4xyll/InfraDash/internal/server/db"
 )
 
 func (r *repository) lookupAPIToken(ctx context.Context, tokenHash []byte) (*tokenRecord, error) {

@@ -3,8 +3,8 @@ package inventory
 import (
 	"time"
 
-	"github.com/infradash/infradash/internal/server/apitypes"
-	"github.com/infradash/infradash/internal/server/events"
+	"github.com/M4xyll/InfraDash/internal/server/apitypes"
+	"github.com/M4xyll/InfraDash/internal/server/events"
 )
 
 // Asset kinds, statuses and sources (assets CHECK constraints).

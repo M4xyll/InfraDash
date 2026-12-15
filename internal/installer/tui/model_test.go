@@ -9,8 +9,8 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/infradash/infradash/internal/installer/demo"
-	"github.com/infradash/infradash/internal/installer/steps"
+	"github.com/M4xyll/InfraDash/internal/installer/demo"
+	"github.com/M4xyll/InfraDash/internal/installer/steps"
 )
 
 // submitForm presses enter until the form is submitted (enter moves to the

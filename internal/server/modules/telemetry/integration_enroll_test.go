@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/infradash/infradash/internal/server/auth/authtest"
-	"github.com/infradash/infradash/internal/server/events"
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/internal/server/auth/authtest"
+	"github.com/M4xyll/InfraDash/internal/server/events"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 func TestEnrollCreatesAssetAndAgent(t *testing.T) {

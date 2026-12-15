@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/infradash/infradash/internal/server/auth/authtest"
-	"github.com/infradash/infradash/internal/server/events"
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/auth/authtest"
+	"github.com/M4xyll/InfraDash/internal/server/events"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 func TestMonitorCRUD(t *testing.T) {

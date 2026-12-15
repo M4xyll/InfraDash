@@ -6,7 +6,7 @@ import (
 	"math"
 	"sync"
 
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // collectGuests builds protocol guests from resources, fetching configs and IPs

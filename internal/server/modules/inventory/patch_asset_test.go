@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 func decodePatch(t *testing.T, body string) *updateAssetRequest {

@@ -3,7 +3,7 @@ package inventory
 import (
 	"context"
 
-	"github.com/infradash/infradash/internal/server/db"
+	"github.com/M4xyll/InfraDash/internal/server/db"
 )
 
 // childAssets returns the direct children of id in their full API shape.

@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 func fieldErrors(t *testing.T, err error) map[string]string {

@@ -7,8 +7,8 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
 
-	"github.com/infradash/infradash/internal/installer/session"
-	"github.com/infradash/infradash/internal/installer/steps"
+	"github.com/M4xyll/InfraDash/internal/installer/session"
+	"github.com/M4xyll/InfraDash/internal/installer/steps"
 )
 
 type fieldKind int

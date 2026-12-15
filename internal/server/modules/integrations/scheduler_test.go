@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/apitypes"
+	"github.com/M4xyll/InfraDash/internal/server/apitypes"
 )
 
 func discardLog() *slog.Logger { return slog.New(slog.NewTextHandler(io.Discard, nil)) }

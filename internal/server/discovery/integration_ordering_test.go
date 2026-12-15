@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/db"
-	"github.com/infradash/infradash/internal/server/discovery"
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/internal/server/db"
+	"github.com/M4xyll/InfraDash/internal/server/discovery"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // TestLiveMigrationSourceReportsFirst is RF-07: the source node's inventory

@@ -10,8 +10,8 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"github.com/charmbracelet/colorprofile"
 
-	"github.com/infradash/infradash/internal/installer/session"
-	"github.com/infradash/infradash/internal/installer/steps"
+	"github.com/M4xyll/InfraDash/internal/installer/session"
+	"github.com/M4xyll/InfraDash/internal/installer/steps"
 )
 
 type screen int

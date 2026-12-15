@@ -3,7 +3,7 @@ package telemetry
 import (
 	"time"
 
-	"github.com/infradash/infradash/internal/server/apitypes"
+	"github.com/M4xyll/InfraDash/internal/server/apitypes"
 )
 
 // Agent is the API shape of an agent (docs/api.md §6).

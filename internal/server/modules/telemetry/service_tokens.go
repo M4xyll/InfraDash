@@ -5,13 +5,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/audit"
-	"github.com/infradash/infradash/internal/server/db"
-	"github.com/infradash/infradash/internal/server/httpx"
-	"github.com/infradash/infradash/internal/server/identity"
-	"github.com/infradash/infradash/internal/server/publicurl"
-	"github.com/infradash/infradash/internal/server/secrets"
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/internal/server/audit"
+	"github.com/M4xyll/InfraDash/internal/server/db"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/identity"
+	"github.com/M4xyll/InfraDash/internal/server/publicurl"
+	"github.com/M4xyll/InfraDash/internal/server/secrets"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // installCommands builds the one-liners of docs/api.md §6. serverURL must be

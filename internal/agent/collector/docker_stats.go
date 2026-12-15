@@ -4,7 +4,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // unlimitedMemory is above any real memory limit: cgroup v1 reports

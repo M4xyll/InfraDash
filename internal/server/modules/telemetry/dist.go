@@ -11,8 +11,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/infradash/infradash/internal/server/publicurl"
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/internal/server/publicurl"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // Distributed binaries. The download route only ever opens files whose name

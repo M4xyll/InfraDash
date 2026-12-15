@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/httpx"
-	"github.com/infradash/infradash/internal/server/secrets"
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/secrets"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 const (

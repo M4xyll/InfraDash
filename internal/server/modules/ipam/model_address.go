@@ -3,7 +3,7 @@ package ipam
 import (
 	"time"
 
-	"github.com/infradash/infradash/internal/server/apitypes"
+	"github.com/M4xyll/InfraDash/internal/server/apitypes"
 )
 
 // IP address statuses (ip_addresses.status).

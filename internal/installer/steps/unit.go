@@ -14,7 +14,7 @@ import "strings"
 // still bound by the files' permissions (the agent is an unprivileged user).
 const unitTemplate = `[Unit]
 Description=InfraDash agent
-Documentation=https://github.com/infradash/infradash
+Documentation=https://github.com/M4xyll/InfraDash
 After=network-online.target
 Wants=network-online.target
 

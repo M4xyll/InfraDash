@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/auth/authtest"
+	"github.com/M4xyll/InfraDash/internal/server/auth/authtest"
 )
 
 const testSigningSecret = "a-long-random-signing-secret-0123"

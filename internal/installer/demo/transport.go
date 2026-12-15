@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/infradash/infradash/internal/installer/steps"
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/internal/installer/steps"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 const (

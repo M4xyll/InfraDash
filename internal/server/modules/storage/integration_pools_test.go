@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/infradash/infradash/internal/server/auth/authtest"
-	"github.com/infradash/infradash/internal/server/modules/storage"
+	"github.com/M4xyll/InfraDash/internal/server/auth/authtest"
+	"github.com/M4xyll/InfraDash/internal/server/modules/storage"
 )
 
 var poolKeys = []string{"id", "asset", "location", "name", "type", "total_bytes", "used_bytes", "free_bytes",

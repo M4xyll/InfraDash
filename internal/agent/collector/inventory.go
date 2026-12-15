@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // maxWarningsLogged bounds how many Proxmox discovery warnings are quoted.

@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/auth/authtest"
+	"github.com/M4xyll/InfraDash/internal/server/auth/authtest"
 )
 
 type listResponse struct {

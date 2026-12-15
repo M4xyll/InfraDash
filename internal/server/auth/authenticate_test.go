@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/identity"
-	"github.com/infradash/infradash/internal/server/settings"
+	"github.com/M4xyll/InfraDash/internal/server/identity"
+	"github.com/M4xyll/InfraDash/internal/server/settings"
 )
 
 // capture runs Authenticate and returns the principal and session state seen

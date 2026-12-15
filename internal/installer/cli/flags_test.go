@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/infradash/infradash/internal/installer/steps"
+	"github.com/M4xyll/InfraDash/internal/installer/steps"
 )
 
 func env(kv map[string]string) func(string) string {

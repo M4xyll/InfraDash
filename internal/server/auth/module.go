@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/core"
-	"github.com/infradash/infradash/internal/server/ratelimit"
+	"github.com/M4xyll/InfraDash/internal/server/core"
+	"github.com/M4xyll/InfraDash/internal/server/ratelimit"
 )
 
 // limiterIdleEviction forgets rate-limit buckets unused for this long.

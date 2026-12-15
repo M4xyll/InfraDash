@@ -7,8 +7,8 @@ import (
 	"net/netip"
 	"strings"
 
-	"github.com/infradash/infradash/internal/server/config"
-	"github.com/infradash/infradash/internal/server/secrets"
+	"github.com/M4xyll/InfraDash/internal/server/config"
+	"github.com/M4xyll/InfraDash/internal/server/secrets"
 )
 
 // setupTokenLength is the length of generated setup tokens (~190 bits).

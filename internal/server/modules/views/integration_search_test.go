@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/infradash/infradash/internal/server/auth/authtest"
-	"github.com/infradash/infradash/internal/server/identity"
-	"github.com/infradash/infradash/internal/server/modules/views"
+	"github.com/M4xyll/InfraDash/internal/server/auth/authtest"
+	"github.com/M4xyll/InfraDash/internal/server/identity"
+	"github.com/M4xyll/InfraDash/internal/server/modules/views"
 )
 
 type searchFixture struct {

@@ -9,8 +9,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/infradash/infradash/internal/server/apitypes"
-	"github.com/infradash/infradash/internal/server/integrationsapi"
+	"github.com/M4xyll/InfraDash/internal/server/apitypes"
+	"github.com/M4xyll/InfraDash/internal/server/integrationsapi"
 )
 
 // Default field mappings of the generic HTTP provider.

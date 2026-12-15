@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"slices"
 
-	"github.com/infradash/infradash/internal/server/audit"
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/audit"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 func (m *Module) handleGet(w http.ResponseWriter, r *http.Request) error {

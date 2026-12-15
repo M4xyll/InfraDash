@@ -6,7 +6,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/infradash/infradash/internal/server/auth/authtest"
+	"github.com/M4xyll/InfraDash/internal/server/auth/authtest"
 )
 
 // concurrent runs fns in parallel through bearer clients and returns the

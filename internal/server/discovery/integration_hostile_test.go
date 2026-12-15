@@ -3,8 +3,8 @@ package discovery_test
 import (
 	"testing"
 
-	"github.com/infradash/infradash/internal/server/discovery"
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/internal/server/discovery"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // onlineAgent attaches an active, just-seen agent to an asset.

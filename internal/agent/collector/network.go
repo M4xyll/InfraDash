@@ -11,7 +11,7 @@ import (
 
 	psnet "github.com/shirou/gopsutil/v4/net"
 
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // netCollector reads interfaces and turns their cumulative counters into

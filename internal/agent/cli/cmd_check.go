@@ -7,12 +7,12 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/infradash/infradash/internal/agent/collector"
-	"github.com/infradash/infradash/internal/agent/config"
-	"github.com/infradash/infradash/internal/agent/endpoint"
-	"github.com/infradash/infradash/internal/agent/transport"
-	"github.com/infradash/infradash/internal/agent/version"
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/internal/agent/collector"
+	"github.com/M4xyll/InfraDash/internal/agent/config"
+	"github.com/M4xyll/InfraDash/internal/agent/endpoint"
+	"github.com/M4xyll/InfraDash/internal/agent/transport"
+	"github.com/M4xyll/InfraDash/internal/agent/version"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // Check timings.

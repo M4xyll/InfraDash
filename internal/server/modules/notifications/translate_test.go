@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/events"
+	"github.com/M4xyll/InfraDash/internal/server/events"
 )
 
 var testAt = time.Date(2026, 3, 1, 12, 34, 56, 0, time.UTC)

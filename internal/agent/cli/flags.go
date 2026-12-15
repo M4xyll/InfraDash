@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/infradash/infradash/internal/agent/config"
+	"github.com/M4xyll/InfraDash/internal/agent/config"
 )
 
 // newFlagSet returns a flag set that reports errors on stderr.

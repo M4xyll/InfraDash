@@ -3,7 +3,7 @@ package storage
 import (
 	"time"
 
-	"github.com/infradash/infradash/internal/server/apitypes"
+	"github.com/M4xyll/InfraDash/internal/server/apitypes"
 )
 
 // Backup statuses (backup_jobs.last_status CHECK).

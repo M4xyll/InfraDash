@@ -8,7 +8,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/infradash/infradash/internal/seed"
+	"github.com/M4xyll/InfraDash/internal/seed"
 )
 
 // options are the command-line flags. Secrets are better passed through

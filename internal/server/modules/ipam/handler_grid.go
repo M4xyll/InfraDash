@@ -3,7 +3,7 @@ package ipam
 import (
 	"net/http"
 
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 // maxSlotOffset is the size of the largest accepted IPv4 subnet (/8).

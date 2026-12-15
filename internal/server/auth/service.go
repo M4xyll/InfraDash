@@ -11,11 +11,11 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/infradash/infradash/internal/server/config"
-	"github.com/infradash/infradash/internal/server/core"
-	"github.com/infradash/infradash/internal/server/ratelimit"
-	"github.com/infradash/infradash/internal/server/secrets"
-	"github.com/infradash/infradash/internal/server/settings"
+	"github.com/M4xyll/InfraDash/internal/server/config"
+	"github.com/M4xyll/InfraDash/internal/server/core"
+	"github.com/M4xyll/InfraDash/internal/server/ratelimit"
+	"github.com/M4xyll/InfraDash/internal/server/secrets"
+	"github.com/M4xyll/InfraDash/internal/server/settings"
 )
 
 // Per-IP (or per-user for "sensitive") request budgets.

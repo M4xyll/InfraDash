@@ -7,8 +7,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/identity"
-	"github.com/infradash/infradash/internal/server/secrets"
+	"github.com/M4xyll/InfraDash/internal/server/identity"
+	"github.com/M4xyll/InfraDash/internal/server/secrets"
 )
 
 const (

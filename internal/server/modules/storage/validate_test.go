@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 // fieldErrors returns the per-field details of a validation error.

@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/infradash/infradash/internal/installer/demo"
-	"github.com/infradash/infradash/internal/installer/session"
-	"github.com/infradash/infradash/internal/installer/steps"
+	"github.com/M4xyll/InfraDash/internal/installer/demo"
+	"github.com/M4xyll/InfraDash/internal/installer/session"
+	"github.com/M4xyll/InfraDash/internal/installer/steps"
 )
 
 func feed(r *Renderer, events ...steps.Event) {

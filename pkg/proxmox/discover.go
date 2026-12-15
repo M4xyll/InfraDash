@@ -7,7 +7,7 @@ import (
 	"sort"
 	"time"
 
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // Discovery defaults and bounds.

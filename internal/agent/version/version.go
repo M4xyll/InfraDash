@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // Dev is the version reported by binaries built without -ldflags -X.

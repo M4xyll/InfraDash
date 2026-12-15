@@ -6,8 +6,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/infradash/infradash/internal/server/config"
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/config"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 func TestNormalizeOrigin(t *testing.T) {

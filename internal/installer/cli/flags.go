@@ -10,7 +10,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/infradash/infradash/internal/installer/steps"
+	"github.com/M4xyll/InfraDash/internal/installer/steps"
 )
 
 // Flags is the parsed command line.

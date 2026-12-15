@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // seedStorage checks the pools the inventories discovered, annotates them,

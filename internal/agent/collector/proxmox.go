@@ -8,8 +8,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/infradash/infradash/pkg/protocol"
-	"github.com/infradash/infradash/pkg/proxmox"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/proxmox"
 )
 
 // Proxmox limits. Discover bounds each per-guest call itself (2 s); the

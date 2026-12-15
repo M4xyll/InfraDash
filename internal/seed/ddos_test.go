@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/modules/ddos"
+	"github.com/M4xyll/InfraDash/internal/server/modules/ddos"
 )
 
 // The seeder signs like the server verifies (shared contract, docs/api.md).

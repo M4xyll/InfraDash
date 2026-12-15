@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/identity"
+	"github.com/M4xyll/InfraDash/internal/server/identity"
 )
 
 type fakeClock struct {

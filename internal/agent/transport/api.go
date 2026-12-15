@@ -5,7 +5,7 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // ServerVersion is the answer of GET /api/agent/v1/version.

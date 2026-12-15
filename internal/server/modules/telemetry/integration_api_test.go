@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/infradash/infradash/internal/server/auth/authtest"
+	"github.com/M4xyll/InfraDash/internal/server/auth/authtest"
 )
 
 var agentKeys = []string{"id", "asset", "status", "online", "version", "protocol_version", "os", "arch", "hostname",

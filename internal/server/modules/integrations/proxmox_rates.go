@@ -3,7 +3,7 @@ package integrations
 import (
 	"sync"
 
-	"github.com/infradash/infradash/pkg/proxmox"
+	"github.com/M4xyll/InfraDash/pkg/proxmox"
 )
 
 // rateTrackers keeps one proxmox.RateTracker per Proxmox integration: rates

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/events"
+	"github.com/M4xyll/InfraDash/internal/server/events"
 )
 
 // liveLookup returns the latest non-stale live sample of an asset.

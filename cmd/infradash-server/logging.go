@@ -4,8 +4,8 @@ import (
 	"io"
 	"log/slog"
 
-	"github.com/infradash/infradash/internal/server/config"
-	"github.com/infradash/infradash/internal/server/middleware"
+	"github.com/M4xyll/InfraDash/internal/server/config"
+	"github.com/M4xyll/InfraDash/internal/server/middleware"
 )
 
 // newLogger builds the process logger: JSON (production) or text (dev), at

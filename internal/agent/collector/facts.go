@@ -7,7 +7,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // EnrollFacts is what the agent tells the server when enrolling: enough to

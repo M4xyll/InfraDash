@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/infradash/infradash/internal/server/db"
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/db"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 // ipFilter holds the GET /ddos/ips query parameters.

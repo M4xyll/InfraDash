@@ -16,8 +16,8 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/infradash/infradash/internal/server/app"
-	"github.com/infradash/infradash/internal/server/config"
+	"github.com/M4xyll/InfraDash/internal/server/app"
+	"github.com/M4xyll/InfraDash/internal/server/config"
 )
 
 // version is set at build time: -ldflags "-X main.version=1.2.3".

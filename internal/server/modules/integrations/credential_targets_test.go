@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/infradash/infradash/internal/server/httpx"
-	"github.com/infradash/infradash/internal/server/integrationsapi"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/integrationsapi"
 )
 
 // retargetType mirrors the generic HTTP anti-DDoS type: a URL receiving an

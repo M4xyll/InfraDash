@@ -1,4 +1,4 @@
-module github.com/infradash/infradash
+module github.com/M4xyll/InfraDash
 
 go 1.27.4
 

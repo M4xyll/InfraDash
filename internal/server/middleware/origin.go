@@ -8,8 +8,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/infradash/infradash/internal/server/config"
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/config"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 // DevOrigins are the Vite dev-server origins trusted when INFRADASH_DEV=true.

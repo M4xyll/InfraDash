@@ -1,8 +1,8 @@
 package ipam
 
 import (
-	"github.com/infradash/infradash/internal/server/db"
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/db"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 func errSubnetNotFound() *httpx.Error  { return httpx.NotFound("Subnet") }

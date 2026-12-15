@@ -4,8 +4,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/infradash/infradash/internal/server/db"
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/db"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 // handleSummary serves GET /ddos/summary.

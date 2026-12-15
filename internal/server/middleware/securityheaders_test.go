@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/infradash/infradash/internal/server/config"
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/config"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 func serveSecurityHeaders(cfg *config.Config, r *http.Request) http.Header {

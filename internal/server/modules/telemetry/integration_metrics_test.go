@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/events"
-	"github.com/infradash/infradash/internal/server/settings"
+	"github.com/M4xyll/InfraDash/internal/server/events"
+	"github.com/M4xyll/InfraDash/internal/server/settings"
 )
 
 // seedSamples inserts one sample every 10 s over the 30 minutes before the

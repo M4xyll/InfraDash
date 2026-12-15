@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/config"
-	"github.com/infradash/infradash/internal/server/core"
-	"github.com/infradash/infradash/internal/server/settings"
+	"github.com/M4xyll/InfraDash/internal/server/config"
+	"github.com/M4xyll/InfraDash/internal/server/core"
+	"github.com/M4xyll/InfraDash/internal/server/settings"
 )
 
 func TestRunJobSurvivesPanicsAndErrors(t *testing.T) {

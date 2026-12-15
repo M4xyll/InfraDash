@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/apitypes"
-	"github.com/infradash/infradash/internal/server/events"
+	"github.com/M4xyll/InfraDash/internal/server/apitypes"
+	"github.com/M4xyll/InfraDash/internal/server/events"
 )
 
 func TestIPv4UsableSize(t *testing.T) {

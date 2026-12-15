@@ -293,7 +293,7 @@ Restoring to a new host: restore the dump, reuse the same `INFRADASH_SECRET_KEY`
 ```sh
 cd deploy
 docker compose exec -T postgres pg_dump -U infradash -d infradash -Fc > pre-upgrade.dump
-# pin the new version in .env: INFRADASH_IMAGE=ghcr.io/infradash/infradash:X.Y.Z
+# pin the new version in .env: INFRADASH_IMAGE=ghcr.io/m4xyll/infradash:X.Y.Z
 docker compose pull && docker compose up -d
 docker compose logs -f infradash          # "migration applied", "InfraDash server started"
 ```

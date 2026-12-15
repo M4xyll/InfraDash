@@ -14,7 +14,7 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/infradash/infradash/internal/agent/cli"
+	"github.com/M4xyll/InfraDash/internal/agent/cli"
 )
 
 // version is set at link time with -ldflags "-X main.version=…".

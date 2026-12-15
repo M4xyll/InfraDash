@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/integrationsapi"
+	"github.com/M4xyll/InfraDash/internal/server/integrationsapi"
 )
 
 func typeDef(t *testing.T, m *Module, typ string) integrationsapi.TypeDef {

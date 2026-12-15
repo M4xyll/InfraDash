@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/infradash/infradash/deploy"
+	"github.com/M4xyll/InfraDash/deploy"
 )
 
 // directives returns the non-comment, non-blank lines of a unit file.

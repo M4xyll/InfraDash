@@ -6,8 +6,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/infradash/infradash/pkg/protocol"
-	"github.com/infradash/infradash/pkg/proxmox"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/proxmox"
 )
 
 // Example_agent shows the agent flow: local node only, pinned certificate,

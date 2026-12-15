@@ -3,7 +3,7 @@ package ipam
 import (
 	"time"
 
-	"github.com/infradash/infradash/internal/server/apitypes"
+	"github.com/M4xyll/InfraDash/internal/server/apitypes"
 )
 
 // SubnetUsage is the occupation of a subnet (docs/api.md §4). Size and Free

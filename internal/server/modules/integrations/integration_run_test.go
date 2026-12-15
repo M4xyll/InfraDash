@@ -7,9 +7,9 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/infradash/infradash/internal/server/apitypes"
-	"github.com/infradash/infradash/internal/server/auth/authtest"
-	"github.com/infradash/infradash/internal/server/modules/integrations"
+	"github.com/M4xyll/InfraDash/internal/server/apitypes"
+	"github.com/M4xyll/InfraDash/internal/server/auth/authtest"
+	"github.com/M4xyll/InfraDash/internal/server/modules/integrations"
 )
 
 func TestTestEndpoint(t *testing.T) {

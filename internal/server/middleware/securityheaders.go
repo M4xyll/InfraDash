@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/infradash/infradash/internal/server/config"
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/config"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 // The Content-Security-Policy of the SPA, split around connect-src which is

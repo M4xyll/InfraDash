@@ -9,8 +9,8 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/infradash/infradash/internal/agent/config"
-	"github.com/infradash/infradash/internal/agent/endpoint"
+	"github.com/M4xyll/InfraDash/internal/agent/config"
+	"github.com/M4xyll/InfraDash/internal/agent/endpoint"
 )
 
 // Environment variables read by the CLI (installers always use them so

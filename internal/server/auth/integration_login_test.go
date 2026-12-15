@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/auth"
-	"github.com/infradash/infradash/internal/server/auth/authtest"
+	"github.com/M4xyll/InfraDash/internal/server/auth"
+	"github.com/M4xyll/InfraDash/internal/server/auth/authtest"
 )
 
 func TestLoginLogoutAndCSRF(t *testing.T) {

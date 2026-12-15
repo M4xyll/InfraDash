@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/events"
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/events"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 func TestStepFor(t *testing.T) {

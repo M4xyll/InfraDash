@@ -11,10 +11,10 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"
 
-	"github.com/infradash/infradash/internal/server/audit"
-	"github.com/infradash/infradash/internal/server/httpx"
-	"github.com/infradash/infradash/internal/server/integrationsapi"
-	"github.com/infradash/infradash/internal/server/ratelimit"
+	"github.com/M4xyll/InfraDash/internal/server/audit"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/integrationsapi"
+	"github.com/M4xyll/InfraDash/internal/server/ratelimit"
 )
 
 // maxWebhookBody bounds inbound webhook bodies.

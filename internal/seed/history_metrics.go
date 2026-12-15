@@ -5,7 +5,7 @@ import (
 	"math"
 	"time"
 
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // History windows: rollups cover the month the dashboards chart, raw

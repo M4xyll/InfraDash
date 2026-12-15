@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/infradash/infradash/internal/agent/endpoint"
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/internal/agent/endpoint"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 const testToken = "ida_0123456789abcdefghijABCDEFGHIJ0123456789"

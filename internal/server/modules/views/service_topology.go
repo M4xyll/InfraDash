@@ -5,7 +5,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 // Values accepted by the include query parameter of GET /topology/graph.

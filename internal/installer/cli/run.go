@@ -10,11 +10,11 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/infradash/infradash/internal/installer/demo"
-	"github.com/infradash/infradash/internal/installer/plain"
-	"github.com/infradash/infradash/internal/installer/session"
-	"github.com/infradash/infradash/internal/installer/steps"
-	"github.com/infradash/infradash/internal/installer/tui"
+	"github.com/M4xyll/InfraDash/internal/installer/demo"
+	"github.com/M4xyll/InfraDash/internal/installer/plain"
+	"github.com/M4xyll/InfraDash/internal/installer/session"
+	"github.com/M4xyll/InfraDash/internal/installer/steps"
+	"github.com/M4xyll/InfraDash/internal/installer/tui"
 )
 
 // Exit codes.

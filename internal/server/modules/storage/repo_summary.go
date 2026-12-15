@@ -3,7 +3,7 @@ package storage
 import (
 	"context"
 
-	"github.com/infradash/infradash/internal/server/db"
+	"github.com/M4xyll/InfraDash/internal/server/db"
 )
 
 // listPoolCapacities returns the capacity row of every pool.

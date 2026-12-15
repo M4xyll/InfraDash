@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 // quietPaths are probed every few seconds by orchestrators; logging them would

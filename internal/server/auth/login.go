@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/audit"
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/audit"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 // errInvalidCredentials is the only failure a login client ever sees.

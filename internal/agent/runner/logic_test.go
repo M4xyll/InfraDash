@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 func TestBackoffSequence(t *testing.T) {

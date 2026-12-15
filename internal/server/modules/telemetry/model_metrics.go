@@ -3,7 +3,7 @@ package telemetry
 import (
 	"time"
 
-	"github.com/infradash/infradash/internal/server/apitypes"
+	"github.com/M4xyll/InfraDash/internal/server/apitypes"
 )
 
 // MetricPoint is one bucket of an asset metric series (docs/api.md §6).

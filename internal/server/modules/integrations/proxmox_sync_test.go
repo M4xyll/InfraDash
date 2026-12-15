@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/discovery"
-	"github.com/infradash/infradash/pkg/protocol"
-	"github.com/infradash/infradash/pkg/proxmox"
+	"github.com/M4xyll/InfraDash/internal/server/discovery"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/proxmox"
 )
 
 // cannedSnapshot is a 3-node cluster: pve1 offline, pve2 and pve3 online.

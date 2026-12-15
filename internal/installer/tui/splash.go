@@ -8,7 +8,7 @@ import (
 
 	"charm.land/lipgloss/v2"
 
-	"github.com/infradash/infradash/internal/installer/format"
+	"github.com/M4xyll/InfraDash/internal/installer/format"
 )
 
 // Splash timeline: a light sweep reveals the wordmark, the tagline springs

@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 // querySort reads the "sort" parameter against an allow-list.

@@ -4,8 +4,8 @@ import (
 	"context"
 	"errors"
 
-	"github.com/infradash/infradash/internal/server/httpx"
-	"github.com/infradash/infradash/internal/server/identity"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/identity"
 )
 
 // meForSession builds the Me of a session that was just opened (login,

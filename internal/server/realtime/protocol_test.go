@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/events"
+	"github.com/M4xyll/InfraDash/internal/server/events"
 )
 
 func TestParseClientMessage(t *testing.T) {

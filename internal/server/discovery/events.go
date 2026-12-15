@@ -1,6 +1,6 @@
 package discovery
 
-import "github.com/infradash/infradash/internal/server/events"
+import "github.com/M4xyll/InfraDash/internal/server/events"
 
 // changeSet accumulates the asset changes made inside a transaction. Events
 // are only published after commit so subscribers never observe state that

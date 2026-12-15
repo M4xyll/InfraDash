@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // Live stats limits (agent-protocol.md §7): containers whose stats do not

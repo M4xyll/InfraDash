@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/infradash/infradash/internal/server/auth/authtest"
-	"github.com/infradash/infradash/internal/server/events"
+	"github.com/M4xyll/InfraDash/internal/server/auth/authtest"
+	"github.com/M4xyll/InfraDash/internal/server/events"
 )
 
 func TestAssetPlacementRules(t *testing.T) {

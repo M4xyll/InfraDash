@@ -12,8 +12,8 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/infradash/infradash/internal/agent/config"
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/internal/agent/config"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // Toggles carries the optional collectors allowed by the server

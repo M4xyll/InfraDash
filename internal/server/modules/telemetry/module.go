@@ -18,16 +18,16 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/infradash/infradash/deploy"
-	"github.com/infradash/infradash/internal/server/audit"
-	"github.com/infradash/infradash/internal/server/config"
-	"github.com/infradash/infradash/internal/server/core"
-	"github.com/infradash/infradash/internal/server/discovery"
-	"github.com/infradash/infradash/internal/server/events"
-	"github.com/infradash/infradash/internal/server/livecache"
-	"github.com/infradash/infradash/internal/server/ratelimit"
-	"github.com/infradash/infradash/internal/server/settings"
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/deploy"
+	"github.com/M4xyll/InfraDash/internal/server/audit"
+	"github.com/M4xyll/InfraDash/internal/server/config"
+	"github.com/M4xyll/InfraDash/internal/server/core"
+	"github.com/M4xyll/InfraDash/internal/server/discovery"
+	"github.com/M4xyll/InfraDash/internal/server/events"
+	"github.com/M4xyll/InfraDash/internal/server/livecache"
+	"github.com/M4xyll/InfraDash/internal/server/ratelimit"
+	"github.com/M4xyll/InfraDash/internal/server/settings"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // auditLogger is the subset of *audit.Logger used by this module.

@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/infradash/infradash/internal/agent/config"
-	"github.com/infradash/infradash/internal/agent/enroll"
-	"github.com/infradash/infradash/internal/agent/version"
+	"github.com/M4xyll/InfraDash/internal/agent/config"
+	"github.com/M4xyll/InfraDash/internal/agent/enroll"
+	"github.com/M4xyll/InfraDash/internal/agent/version"
 )
 
 // cmdEnroll implements "infradash-agent enroll".

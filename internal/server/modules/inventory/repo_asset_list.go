@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/infradash/infradash/internal/server/db"
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/db"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 // filterNone is the special value of parent_id / location_id meaning "IS NULL".

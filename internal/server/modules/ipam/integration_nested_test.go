@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/infradash/infradash/internal/server/httpx"
-	"github.com/infradash/infradash/internal/server/modules/ipam"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/modules/ipam"
 )
 
 // Regression: allocating from a parent subnet must never hand out the

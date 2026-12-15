@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/events"
-	"github.com/infradash/infradash/internal/server/modules/storage"
+	"github.com/M4xyll/InfraDash/internal/server/events"
+	"github.com/M4xyll/InfraDash/internal/server/modules/storage"
 )
 
 var targetKeys = []string{"id", "name", "type", "asset", "location", "provider", "endpoint", "capacity_source",

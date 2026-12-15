@@ -3,7 +3,7 @@ package inventory
 import (
 	"net/http"
 
-	"github.com/infradash/infradash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
 )
 
 // handleListAssets serves GET /assets.

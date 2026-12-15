@@ -3,8 +3,8 @@ package ddos
 import (
 	"github.com/go-chi/chi/v5"
 
-	"github.com/infradash/infradash/internal/server/httpx"
-	"github.com/infradash/infradash/internal/server/identity"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/identity"
 )
 
 // WebhookPathPrefix is the public path of inbound webhooks; the full URL of an

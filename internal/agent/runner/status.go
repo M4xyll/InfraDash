@@ -4,8 +4,8 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/infradash/infradash/internal/agent/state"
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/internal/agent/state"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // stateRewriteEvery bounds how often an unchanged state is rewritten (the

@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 func TestGuestNICs(t *testing.T) {

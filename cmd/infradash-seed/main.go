@@ -16,7 +16,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/infradash/infradash/internal/seed"
+	"github.com/M4xyll/InfraDash/internal/seed"
 )
 
 func main() {

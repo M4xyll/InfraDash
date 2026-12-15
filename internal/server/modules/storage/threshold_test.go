@@ -3,7 +3,7 @@ package storage
 import (
 	"testing"
 
-	"github.com/infradash/infradash/internal/server/events"
+	"github.com/M4xyll/InfraDash/internal/server/events"
 )
 
 func TestThresholdObserveEdgeTriggered(t *testing.T) {

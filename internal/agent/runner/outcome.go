@@ -5,8 +5,8 @@ import (
 	"errors"
 	"time"
 
-	"github.com/infradash/infradash/internal/agent/transport"
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/internal/agent/transport"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // handleOutcome updates the loop state after a report attempt and returns

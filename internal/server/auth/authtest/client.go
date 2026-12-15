@@ -7,7 +7,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/infradash/infradash/internal/server/auth"
+	"github.com/M4xyll/InfraDash/internal/server/auth"
 )
 
 // Client drives a handler like a browser (session cookie + CSRF header) or

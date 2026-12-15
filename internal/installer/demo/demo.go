@@ -11,7 +11,7 @@ import (
 	"runtime"
 	"time"
 
-	"github.com/infradash/infradash/internal/installer/steps"
+	"github.com/M4xyll/InfraDash/internal/installer/steps"
 )
 
 // Demo defaults shown in the UI.

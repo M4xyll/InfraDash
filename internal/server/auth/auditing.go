@@ -3,7 +3,7 @@ package auth
 import (
 	"context"
 
-	"github.com/infradash/infradash/internal/server/audit"
+	"github.com/M4xyll/InfraDash/internal/server/audit"
 )
 
 // Audit actions written by this package.

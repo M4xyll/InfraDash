@@ -13,9 +13,9 @@ import (
 	"math/rand/v2"
 	"time"
 
-	"github.com/infradash/infradash/internal/agent/collector"
-	"github.com/infradash/infradash/internal/agent/state"
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/internal/agent/collector"
+	"github.com/M4xyll/InfraDash/internal/agent/state"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // Timing defaults.

@@ -5,8 +5,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/infradash/infradash/internal/agent/endpoint"
-	"github.com/infradash/infradash/internal/agent/transport"
+	"github.com/M4xyll/InfraDash/internal/agent/endpoint"
+	"github.com/M4xyll/InfraDash/internal/agent/transport"
 )
 
 // ErrAlreadyEnrolled is returned when the config file already holds

@@ -5,8 +5,8 @@ import (
 	"errors"
 	"io"
 
-	"github.com/infradash/infradash/internal/installer/session"
-	"github.com/infradash/infradash/internal/installer/steps"
+	"github.com/M4xyll/InfraDash/internal/installer/session"
+	"github.com/M4xyll/InfraDash/internal/installer/steps"
 )
 
 // ErrAborted is returned when the user declines a confirmation.

@@ -4,7 +4,7 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/infradash/infradash/internal/server/identity"
+	"github.com/M4xyll/InfraDash/internal/server/identity"
 )
 
 func TestEscapeLike(t *testing.T) {

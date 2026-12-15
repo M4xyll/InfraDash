@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/infradash/infradash/internal/server/config"
+	"github.com/M4xyll/InfraDash/internal/server/config"
 )
 
 func TestSetupURL(t *testing.T) {

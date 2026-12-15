@@ -40,7 +40,7 @@ services:
     logging: *logging
 
   infradash:
-    image: ${INFRADASH_IMAGE:-ghcr.io/infradash/infradash:latest}
+    image: ${INFRADASH_IMAGE:-ghcr.io/m4xyll/infradash:latest}
     # Without a published image (or with --build), compose builds from source.
     build:
       context: ..

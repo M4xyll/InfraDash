@@ -3,7 +3,7 @@ package users
 import (
 	"time"
 
-	"github.com/infradash/infradash/internal/server/auth"
+	"github.com/M4xyll/InfraDash/internal/server/auth"
 )
 
 // User is the API user shape, shared with the auth package (GET /auth/me).

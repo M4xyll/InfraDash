@@ -7,9 +7,9 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/infradash/infradash/internal/server/config"
-	"github.com/infradash/infradash/internal/server/httpx"
-	"github.com/infradash/infradash/internal/server/settings"
+	"github.com/M4xyll/InfraDash/internal/server/config"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/settings"
 )
 
 // safeURL restricts URLs embedded in shell scripts and commands to characters

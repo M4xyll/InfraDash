@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 func TestSanitize(t *testing.T) {

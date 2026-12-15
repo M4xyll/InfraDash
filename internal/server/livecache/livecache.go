@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/infradash/infradash/internal/server/events"
+	"github.com/M4xyll/InfraDash/internal/server/events"
 )
 
 // TTL after which a sample is considered stale and no longer returned.

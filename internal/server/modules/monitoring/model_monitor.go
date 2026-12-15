@@ -3,7 +3,7 @@ package monitoring
 import (
 	"time"
 
-	"github.com/infradash/infradash/internal/server/apitypes"
+	"github.com/M4xyll/InfraDash/internal/server/apitypes"
 )
 
 // Monitor types, statuses and HTTP methods (monitors CHECK constraints).

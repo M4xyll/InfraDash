@@ -9,7 +9,7 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/infradash/infradash/internal/server/core"
+	"github.com/M4xyll/InfraDash/internal/server/core"
 )
 
 // readyTimeout bounds the readiness database ping.

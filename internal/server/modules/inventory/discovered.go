@@ -1,6 +1,6 @@
 package inventory
 
-import "github.com/infradash/infradash/internal/server/httpx"
+import "github.com/M4xyll/InfraDash/internal/server/httpx"
 
 // msgDiscoveryOwned is the validation message of read-only discovered fields.
 const msgDiscoveryOwned = "is managed by discovery"

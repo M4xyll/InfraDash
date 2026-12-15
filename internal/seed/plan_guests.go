@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // addGuest turns a catalog VM into a plan VM. Proxmox guests get their

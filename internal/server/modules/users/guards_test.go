@@ -3,7 +3,7 @@ package users
 import (
 	"testing"
 
-	"github.com/infradash/infradash/internal/server/identity"
+	"github.com/M4xyll/InfraDash/internal/server/identity"
 )
 
 func TestIsAdminPerms(t *testing.T) {

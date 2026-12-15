@@ -3,7 +3,7 @@ package ddos
 import (
 	"time"
 
-	"github.com/infradash/infradash/internal/server/apitypes"
+	"github.com/M4xyll/InfraDash/internal/server/apitypes"
 )
 
 // IntegrationRef is the {id, name, type} reference embedded in DDoSEvent.

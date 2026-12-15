@@ -12,7 +12,7 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // maxErrorBodyBytes caps how much of an error body is read for its message.

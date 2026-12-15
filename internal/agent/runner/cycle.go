@@ -5,9 +5,9 @@ import (
 	"errors"
 	"time"
 
-	"github.com/infradash/infradash/internal/agent/collector"
-	"github.com/infradash/infradash/internal/agent/transport"
-	"github.com/infradash/infradash/pkg/protocol"
+	"github.com/M4xyll/InfraDash/internal/agent/collector"
+	"github.com/M4xyll/InfraDash/internal/agent/transport"
+	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
 // cycle performs one report and returns the delay before the next one.
