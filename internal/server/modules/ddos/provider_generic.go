@@ -25,6 +25,8 @@ var genericDefaults = map[string]string{
 	"vector_field":  "vector",
 	"bps_field":     "peak_bps",
 	"pps_field":     "peak_pps",
+	"bps_unit":      "bps",
+	"pps_unit":      "bps",
 }
 
 func (m *Module) genericTypeDef() integrationsapi.TypeDef {
@@ -53,7 +55,15 @@ func (m *Module) genericTypeDef() integrationsapi.TypeDef {
 		str("ended_field", "End time field", "RFC 3339 or unix timestamp (s/ms)."),
 		str("vector_field", "Vector field", "Attack vector, e.g. \"UDP flood\"."),
 		str("bps_field", "Peak bps field", "Peak traffic in bits per second."),
+		{Key: "bps_unit", Label: "Peak bps unit", Type: integrationsapi.FieldSelect, Default: "bps",
+			Options: []integrationsapi.Option{{Value: "bps", Label: "bps"}, {Value: "kbps", Label: "kbps"},
+				{Value: "mbps", Label: "Mbps"}, {Value: "gbps", Label: "Gbps"}},
+			Help: "Unit the value of the peak bps field is expressed in; stored as bits per second."},
 		str("pps_field", "Peak pps field", "Peak packets per second."),
+		{Key: "pps_unit", Label: "Peak pps unit", Type: integrationsapi.FieldSelect, Default: "bps",
+			Options: []integrationsapi.Option{{Value: "bps", Label: "pps"}, {Value: "kbps", Label: "kpps"},
+				{Value: "mbps", Label: "Mpps"}, {Value: "gbps", Label: "Gpps"}},
+			Help: "Unit the value of the peak pps field is expressed in; stored as packets per second."},
 	}
 	return integrationsapi.TypeDef{
 		Type:            TypeGenericHTTP,
@@ -125,6 +135,7 @@ func genericConfigOf(inst *integrationsapi.Instance) genericConfig {
 		StatusField: cfg("status_field"), ActiveValue: cfg("active_value"),
 		StartedField: cfg("started_field"), EndedField: cfg("ended_field"),
 		VectorField: cfg("vector_field"), BpsField: cfg("bps_field"), PpsField: cfg("pps_field"),
+		BpsUnit: cfg("bps_unit"), PpsUnit: cfg("pps_unit"),
 	}
 }
 

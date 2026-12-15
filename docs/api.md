@@ -580,7 +580,9 @@ interface DDoSSummary {
   automatically), `ddos_ovh` (`endpoint` select ovh-eu|ovh-ca|ovh-us, `application_key`, `application_secret` secret,
   `consumer_key` secret, `ip_blocks` string_list), `ddos_generic_http` (`url`, `headers` textarea secret
   "Name: value" lines, `items_path`, field mappings `id_field`, `ip_field`, `status_field`, `active_value`,
-  `started_field`, `ended_field`, `vector_field`, `bps_field`, `pps_field`), `ddos_webhook` (`signing_secret` secret;
+  `started_field`, `ended_field`, `vector_field`, `bps_field`, `pps_field`, rate units `bps_unit`,
+  `pps_unit` (`bps`, `kbps`, `mbps` or `gbps`; the value of the mapped rate field is stored multiplied
+  to raw units — set `gbps` when the provider reports `gbps_attack`), `ddos_webhook` (`signing_secret` secret;
   `webhook_url` shown after creation).
 * `GET /api/v1/integrations` [integrations:read] → `{ items: Integration[] }`
 * `POST /api/v1/integrations` [integrations:write] `{ type; name; config; secrets?: Record<string,string>; enabled?; sync_interval_seconds? /* 15..86400, default 60 */ }` → `Integration` (validated against the type's fields)
@@ -594,7 +596,8 @@ interface DDoSSummary {
   characters and none of the transport headers (`Host`, `Content-Length`, `Transfer-Encoding`,
   `Connection`, `Upgrade`, `TE`, `Trailer`, `Keep-Alive`, `Proxy-Authorization`, `Proxy-Connection`,
   `Expect`) — messages cite line numbers, never values —, every `*_path`/`*_field` a valid dot path
-  (`data.attacks`, `items[0].ip`), and `id_field`/`ip_field` must identify an attack; `ddos_ovh`
+  (`data.attacks`, `items[0].ip`), `*_unit` one of `bps`, `kbps`, `mbps`, `gbps`, and `id_field`/`ip_field`
+  must identify an attack; `ddos_ovh`
   `ip_blocks` at most 64 valid IP addresses or CIDR blocks.
 * `GET|PATCH|DELETE /api/v1/integrations/{id}` (PATCH `config` **replaces** the whole object, so send it
   complete; `secrets` merge as for notifications). `webhook_url` (inbound types) is

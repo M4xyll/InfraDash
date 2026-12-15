@@ -92,8 +92,51 @@ func TestGenericTruthyStatus(t *testing.T) {
 	}
 }
 
-func TestGenericExtractErrors(t *testing.T) {
-	m := defaultMapping(t, "data.attacks")
+// HolyCloud reports attacked hosts as /32 prefixes and peaks in Gbps/Mbps.
+func TestGenericSingleHostPrefixAndUnits(t *testing.T) {
+	now := time.Date(2026, 6, 4, 12, 0, 0, 0, time.UTC)
+	m, err := compileMapping(genericConfig{
+		IPField: "ip", IDField: "uuid_attack", StartedField: "date_attack", EndedField: "finish_date_attack",
+		VectorField: "protocols", BpsField: "gbps_attack", BpsUnit: "gbps", PpsField: "pps_attack",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc := decodeDoc(t, `[
+		{"ip": "163.5.59.229/32", "uuid_attack": "a", "date_attack": "2026-06-04 11:55:49",
+		 "finish_date_attack": "2026-06-04 11:56:49", "protocols": ["tcp"],
+		 "gbps_attack": 28.476572, "pps_attack": 2351104},
+		{"ip": "163.5.59.0/24", "uuid_attack": "b", "date_attack": "2026-06-04 11:55:49"}
+	]`)
+	res, err := m.extract(doc, now)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(res.Events) != 1 || res.Skipped != 1 {
+		t.Fatalf("result = %+v", res)
+	}
+	a := res.Events[0]
+	if a.IP != "163.5.59.229" || a.Active || a.ExternalID != "a" {
+		t.Fatalf("first = %+v", a)
+	}
+	if a.Vector != "tcp" {
+		t.Fatalf("vector = %q", a.Vector)
+	}
+	if a.PeakBps == nil || *a.PeakBps != 28_476_572_000 {
+		t.Fatalf("PeakBps = %v", a.PeakBps)
+	}
+	if a.PeakPps == nil || *a.PeakPps != 2_351_104 {
+		t.Fatalf("PeakPps = %v", a.PeakPps)
+	}
+	if a.StartedAt.IsZero() || !a.EndedAt.After(a.StartedAt) {
+		t.Fatalf("timestamps = %v -> %v", a.StartedAt, a.EndedAt)
+	}
+	if _, err := compileMapping(genericConfig{IPField: "ip", IDField: "id", BpsUnit: "tibs"}); err == nil || !strings.Contains(err.Error(), "bps_unit") {
+		t.Errorf("bad unit: %v", err)
+	}
+}
+
+func TestGenericExtractErrors(t *testing.T) {	m := defaultMapping(t, "data.attacks")
 	if _, err := m.extract(decodeDoc(t, `{"data": {}}`), time.Now()); err == nil || !strings.Contains(err.Error(), "not found") {
 		t.Fatalf("missing path: %v", err)
 	}

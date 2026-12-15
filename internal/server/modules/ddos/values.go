@@ -95,21 +95,36 @@ func scalarString(v any) string {
 // scalarRate reads a non-negative rate from a JSON number or numeric string
 // (ok=false when present but not a valid rate).
 func scalarRate(v any) (*int64, bool) {
+	// Integer JSON numbers keep their exact value through Int64, which
+	// ParseFloat would lose near math.MaxInt64.
+	if n, isNum := v.(json.Number); isNum {
+		if i, err := n.Int64(); err == nil {
+			if i < 0 {
+				return nil, false
+			}
+			return &i, true
+		}
+	}
+	f, ok := rateFloat(v)
+	if !ok || f == nil {
+		return nil, ok
+	}
+	return rateValue(f)
+}
+
+// rateFloat reads a non-negative rate as a float (ok=false when present but
+// invalid); nil when absent.
+func rateFloat(v any) (*float64, bool) {
 	var f float64
 	switch x := v.(type) {
 	case nil:
 		return nil, true
 	case json.Number:
-		if n, err := x.Int64(); err == nil {
-			if n < 0 {
-				return nil, false
-			}
-			return &n, true
-		}
-		var err error
-		if f, err = x.Float64(); err != nil {
+		n, err := x.Float64()
+		if err != nil {
 			return nil, false
 		}
+		f = n
 	case float64:
 		f = x
 	case string:
@@ -124,12 +139,44 @@ func scalarRate(v any) (*int64, bool) {
 	default:
 		return nil, false
 	}
-	return rateValue(&f)
+	if f < 0 {
+		return nil, false
+	}
+	return &f, true
+}
+
+// rateScale maps a rate unit name to its multiplier towards raw units per
+// second. The empty name means plain units ("bps").
+func rateScale(unit string) (int64, bool) {
+	switch strings.ToLower(strings.TrimSpace(unit)) {
+	case "", "bps":
+		return 1, true
+	case "kbps":
+		return 1_000, true
+	case "mbps":
+		return 1_000_000, true
+	case "gbps":
+		return 1_000_000_000, true
+	}
+	return 0, false
+}
+
+// scaledRate reads a rate expressed in scale units and returns it in raw
+// units per second (ok=false when present but invalid).
+func scaledRate(v any, scale int64) (*int64, bool) {
+	if scale == 1 {
+		return scalarRate(v)
+	}
+	f, ok := rateFloat(v)
+	if !ok || f == nil {
+		return nil, ok
+	}
+	scaled := *f * float64(scale)
+	return rateValue(&scaled)
 }
 
 // truthy interprets a JSON value as a boolean flag.
-func truthy(v any) bool {
-	switch x := v.(type) {
+func truthy(v any) bool {	switch x := v.(type) {
 	case bool:
 		return x
 	case json.Number:

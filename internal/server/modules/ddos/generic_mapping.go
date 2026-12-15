@@ -30,6 +30,7 @@ type genericMapping struct {
 	id, ip, status, started, ended fieldPath
 	vector, bps, pps               fieldPath
 	activeValue                    string
+	bpsScale, ppsScale             int64 // unit multiplier towards raw rates
 }
 
 // genericConfig is the raw text configuration of the mapping (config keys
@@ -37,6 +38,7 @@ type genericMapping struct {
 type genericConfig struct {
 	ItemsPath, IDField, IPField, StatusField, ActiveValue     string
 	StartedField, EndedField, VectorField, BpsField, PpsField string
+	BpsUnit, PpsUnit                                          string
 }
 
 // compileMapping validates the configured paths.
@@ -70,8 +72,18 @@ func compileMapping(c genericConfig) (genericMapping, error) {
 	m.bps = field("bps_field", c.BpsField)
 	m.pps = field("pps_field", c.PpsField)
 	m.activeValue = strings.TrimSpace(c.ActiveValue)
+	if scale, ok := rateScale(c.BpsUnit); ok {
+		m.bpsScale = scale
+	} else {
+		errs = append(errs, "bps_unit")
+	}
+	if scale, ok := rateScale(c.PpsUnit); ok {
+		m.ppsScale = scale
+	} else {
+		errs = append(errs, "pps_unit")
+	}
 	if len(errs) > 0 {
-		return m, fmt.Errorf("invalid path in %s (use dot notation such as data.attacks or items[0].ip)", strings.Join(errs, ", "))
+		return m, fmt.Errorf("invalid %s (fields use dot notation such as data.attacks; units are bps, kbps, mbps or gbps)", strings.Join(errs, ", "))
 	}
 	if !m.ip.set {
 		return m, errors.New("ip_field is required")
@@ -162,10 +174,10 @@ func (m genericMapping) observation(item any, now time.Time) (Observation, bool)
 		o.Vector = vectorString(v)
 	}
 	if v, found := m.bps.get(item); found {
-		o.PeakBps, _ = scalarRate(v)
+		o.PeakBps, _ = scaledRate(v, m.bpsScale)
 	}
 	if v, found := m.pps.get(item); found {
-		o.PeakPps, _ = scalarRate(v)
+		o.PeakPps, _ = scaledRate(v, m.ppsScale)
 	}
 	if obj, isObj := item.(map[string]any); isObj {
 		o.Details = obj

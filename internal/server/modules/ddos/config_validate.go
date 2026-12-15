@@ -52,6 +52,13 @@ func validateGenericConfig(inst *integrationsapi.Instance) []integrationsapi.Con
 			pathsOK = false
 		}
 	}
+	for _, key := range []string{"bps_unit", "pps_unit"} {
+		if v := inst.String(key); v != "" {
+			if _, ok := rateScale(v); !ok {
+				add(key, "must be one of bps, kbps, mbps, gbps")
+			}
+		}
+	}
 	// The remaining rule spans fields (an attack needs an identity).
 	if pathsOK {
 		if _, err := compileMapping(genericConfigOf(inst)); err != nil {

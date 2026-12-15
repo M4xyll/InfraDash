@@ -130,11 +130,17 @@ func normalizeProtected(p ProtectedObservation) (ProtectedObservation, error) {
 // parseHostIP parses a single address (IPv4-mapped IPv6 is unmapped; zones
 // are rejected).
 func parseHostIP(s string) (netip.Addr, error) {
-	addr, err := netip.ParseAddr(strings.TrimSpace(s))
-	if err != nil || addr.Zone() != "" {
-		return netip.Addr{}, fmt.Errorf("invalid IP address")
+	s = strings.TrimSpace(s)
+	if addr, err := netip.ParseAddr(s); err == nil && addr.Zone() == "" {
+		return addr.Unmap(), nil
 	}
-	return addr.Unmap(), nil
+	// A single-host prefix (203.0.113.7/32, 2001:db8::1/128) denotes exactly
+	// one address; wider prefixes are rejected: they are not a host and some
+	// providers (HolyCloud) still report attacked hosts as /32.
+	if p, err := netip.ParsePrefix(s); err == nil && p.Bits() == p.Addr().BitLen() {
+		return p.Addr().Unmap(), nil
+	}
+	return netip.Addr{}, fmt.Errorf("invalid IP address")
 }
 
 // parseAddrOrPrefix accepts "203.0.113.7" or "203.0.113.0/24" and returns the

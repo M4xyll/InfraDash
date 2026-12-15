@@ -9,6 +9,20 @@ upgrade notes.
 InfraDash 3.x is a complete rewrite. Versions 1.x and 2.x were a Next.js/Express
 application; 3.0.0 replaces them with a single Go server, Go agents and a React SPA.
 
+## [Unreleased]
+
+### Fixed
+
+- Generic HTTP anti-DDoS providers reporting attacked hosts as single-host prefixes
+  (e.g. HolyCloud's `163.5.59.229/32`) no longer have every attack silently skipped:
+  `ip_field` accepts `/32` and `/128` prefixes; wider prefixes are still rejected.
+
+### Added
+
+- Generic HTTP anti-DDoS: rate units `bps_unit` and `pps_unit` (`bps`, `kbps`, `mbps`,
+  `gbps`) scale the mapped rate to raw units, so providers reporting peaks in Gbps or
+  Mbps (HolyCloud) display correctly.
+
 ## [3.0.0] - 2026-12-15
 
 The third major version: a ground-up rewrite of InfraDash in Go, with an agent-based
