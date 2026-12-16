@@ -11,10 +11,13 @@ type Tab = 'quick' | 'premium' | 'uninstall'
 /**
  * The three commands returned with the token, one tab each. The install
  * commands feed the token to the script on stdin, which the note explains.
+ * The premium installer is the default: it is the recommended one (progress,
+ * service management, auto-detection), the quick bash one-liner stays one
+ * switch away.
  */
 export function InstallCommandTabs({ install }: { install: InstallCommands }) {
   const { t } = useTranslation('agents')
-  const [tab, setTab] = useState<Tab>('quick')
+  const [tab, setTab] = useState<Tab>('premium')
   return (
     <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)}>
       <TabsList aria-label={t('wizard.install.tabsLabel')}>

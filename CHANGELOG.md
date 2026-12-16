@@ -11,6 +11,16 @@ application; 3.0.0 replaces them with a single Go server, Go agents and a React 
 
 ## [Unreleased]
 
+## [3.4.2] - 2026-12-16
+
+### Changed
+
+- The agent-install wizard opens on the **premium installer** by default
+  (progress, service management, auto-detection — the recommended install).
+  The quick bash one-liner stays one switch away, and the uninstall tab is
+  unchanged. The server already returns both commands, so this only changes
+  which tab the wizard shows first.
+
 ## [3.4.1] - 2026-12-16
 
 ### Fixed
@@ -402,7 +412,8 @@ First public release, under the GPL 3.0 license.
   Query for data fetching.
 - **Stack**: Next.js 14, TypeScript, Prisma, PostgreSQL 16, Express backend.
 
-[Unreleased]: https://github.com/M4xyll/InfraDash/compare/v3.4.1...HEAD
+[Unreleased]: https://github.com/M4xyll/InfraDash/compare/v3.4.2...HEAD
+[3.4.2]: https://github.com/M4xyll/InfraDash/compare/v3.4.1...v3.4.2
 [3.4.1]: https://github.com/M4xyll/InfraDash/compare/v3.4.0...v3.4.1
 [3.4.0]: https://github.com/M4xyll/InfraDash/compare/v3.3.1...v3.4.0
 [3.3.1]: https://github.com/M4xyll/InfraDash/compare/v3.3.0...v3.3.1
