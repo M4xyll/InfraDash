@@ -136,7 +136,8 @@ func TestGenericSingleHostPrefixAndUnits(t *testing.T) {
 	}
 }
 
-func TestGenericExtractErrors(t *testing.T) {	m := defaultMapping(t, "data.attacks")
+func TestGenericExtractErrors(t *testing.T) {
+	m := defaultMapping(t, "data.attacks")
 	if _, err := m.extract(decodeDoc(t, `{"data": {}}`), time.Now()); err == nil || !strings.Contains(err.Error(), "not found") {
 		t.Fatalf("missing path: %v", err)
 	}

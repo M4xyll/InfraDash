@@ -12,12 +12,9 @@ describe('parseVersion', () => {
     expect(parseVersion(raw)).toEqual(expected)
   })
 
-  it.each(['', 'latest', '3.x', 'v', '3..1', '3.0.1+build'])(
-    'rejects %s',
-    (raw) => {
-      expect(parseVersion(raw)).toBeNull()
-    },
-  )
+  it.each(['', 'latest', '3.x', 'v', '3..1', '3.0.1+build'])('rejects %s', (raw) => {
+    expect(parseVersion(raw)).toBeNull()
+  })
 })
 
 describe('isNewerVersion', () => {

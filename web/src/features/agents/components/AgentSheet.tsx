@@ -108,7 +108,9 @@ export function AgentSheetBody({ agent, onDone }: AgentSheetBodyProps) {
               value: (
                 <span className="inline-flex items-center gap-1.5">
                   <span className="font-mono">{agent.version}</span>
-                  {updateAvailable ? <Badge tone="accent">{t('table.updateAvailable')}</Badge> : null}
+                  {updateAvailable ? (
+                    <Badge tone="accent">{t('table.updateAvailable')}</Badge>
+                  ) : null}
                 </span>
               ),
             },

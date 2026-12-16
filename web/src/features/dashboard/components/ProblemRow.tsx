@@ -71,8 +71,7 @@ export function ProblemRow({ problem: p, linkable }: ProblemRowProps) {
                 dismiss.mutate(
                   { id: p.id },
                   {
-                    onSuccess: () =>
-                      notify.success(t('problems.dismissed', { name: p.name })),
+                    onSuccess: () => notify.success(t('problems.dismissed', { name: p.name })),
                   },
                 )
               }

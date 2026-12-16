@@ -175,7 +175,10 @@ export function useDeleteMaintenanceWindow(assetId: string) {
   })
 }
 
-/** `GET /status/events?asset_id=` (latest first) [monitoring:read]. */export function useAssetStatusEvents(assetId: string, { enabled }: Gate) {
+/** `GET /status/events?asset_id=` (latest first) [monitoring:read]. */ export function useAssetStatusEvents(
+  assetId: string,
+  { enabled }: Gate,
+) {
   return useQuery({
     queryKey: relatedKeys.statusEvents(assetId),
     queryFn: ({ signal }) =>

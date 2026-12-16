@@ -175,9 +175,9 @@ func TestEnrollmentTokensAPI(t *testing.T) {
 
 	invalid := []map[string]any{
 		{"asset_kind": "container"},
-		{"asset_kind": "vm", "parent_asset_id": vm},      // parent must be a server
-		{"parent_asset_id": server},                      // parent only for vm
-		{"asset_id": server, "parent_asset_id": server},  // binding + parent
+		{"asset_kind": "vm", "parent_asset_id": vm},             // parent must be a server
+		{"parent_asset_id": server},                             // parent only for vm
+		{"asset_id": server, "parent_asset_id": server},         // binding + parent
 		{"asset_id": "00000000-0000-4000-8000-000000000000"},    // unknown asset
 		{"location_id": "00000000-0000-4000-8000-000000000000"}, // unknown location
 		{"asset_id": "nope"},

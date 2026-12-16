@@ -164,10 +164,10 @@ type SmartTestRequest struct {
 
 // ReportResponse acknowledges a report and pushes the current config.
 type ReportResponse struct {
-	Config AgentConfig `json:"config"`
+	Config     AgentConfig `json:"config"`
 	ServerTime time.Time   `json:"server_time"`
 	// RequestInventory asks the agent to include a full inventory in its next report.
-	RequestInventory bool                `json:"request_inventory"`
+	RequestInventory bool `json:"request_inventory"`
 	// SmartTests asks the agent to start SMART self-tests. Each is delivered
 	// once; the result is read from the drive's self-test log afterwards.
 	SmartTests []SmartTestRequest `json:"smart_tests,omitempty"`

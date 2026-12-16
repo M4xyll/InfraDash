@@ -52,16 +52,16 @@ export function SmartSection({ assetId }: { assetId: string }) {
       header: t('smart.model'),
       hideBelow: 'md',
       cell: (d) => (
-        <span className="min-w-0 truncate text-sm text-fg-muted">
-          {d.model || EMPTY_VALUE}
-        </span>
+        <span className="min-w-0 truncate text-sm text-fg-muted">{d.model || EMPTY_VALUE}</span>
       ),
     },
     {
       id: 'serial',
       header: t('smart.serial'),
       hideBelow: 'lg',
-      cell: (d) => <span className="font-mono text-[0.8rem] text-fg-muted">{d.serial || EMPTY_VALUE}</span>,
+      cell: (d) => (
+        <span className="font-mono text-[0.8rem] text-fg-muted">{d.serial || EMPTY_VALUE}</span>
+      ),
     },
     {
       id: 'health',
@@ -82,7 +82,9 @@ export function SmartSection({ assetId }: { assetId: string }) {
         d.temperature_c === null || d.temperature_c === undefined ? (
           <span className="text-fg-faint">{EMPTY_VALUE}</span>
         ) : (
-          <span className="tabular-nums">{t('smart.temperatureValue', { value: d.temperature_c })}</span>
+          <span className="tabular-nums">
+            {t('smart.temperatureValue', { value: d.temperature_c })}
+          </span>
         ),
     },
     {
@@ -151,9 +153,7 @@ export function SmartSection({ assetId }: { assetId: string }) {
       id: 'result',
       header: t('smart.result'),
       hideBelow: 'md',
-      cell: (x) => (
-        <span className="text-sm text-fg-muted">{x.result_status || EMPTY_VALUE}</span>
-      ),
+      cell: (x) => <span className="text-sm text-fg-muted">{x.result_status || EMPTY_VALUE}</span>,
     },
     {
       id: 'requested',
@@ -185,9 +185,7 @@ export function SmartSection({ assetId }: { assetId: string }) {
         defaultClientSort="device"
         density="compact"
         skeletonRows={2}
-        empty={
-          <EmptyState size="compact" icon={<Disc3 />} title={t('smart.noDisks')} />
-        }
+        empty={<EmptyState size="compact" icon={<Disc3 />} title={t('smart.noDisks')} />}
       />
       {(smart.data?.tests.length ?? 0) > 0 && (
         <div className="mt-4">

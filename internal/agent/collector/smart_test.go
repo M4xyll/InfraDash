@@ -97,12 +97,12 @@ func TestSmartQueryNoOutput(t *testing.T) {
 
 func TestSmartTestTypeName(t *testing.T) {
 	cases := map[string]string{
-		"Short offline":  "short",
-		"short":          "short",
-		"Extended":       "long",
+		"Short offline":    "short",
+		"short":            "short",
+		"Extended":         "long",
 		"extended offline": "long",
-		"Offline":        "offline",
-		"Conveyance":     "conveyance",
+		"Offline":          "offline",
+		"Conveyance":       "conveyance",
 	}
 	for in, want := range cases {
 		if got := smartTestTypeName(in); got != want {

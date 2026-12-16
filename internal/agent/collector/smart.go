@@ -18,11 +18,11 @@ import (
 // attributes and the self-test log in one invocation); a disk with a long
 // self-test in progress may block a little longer.
 const (
-	smartQueryTimeout  = 10 * time.Second // one smartctl call
-	smartRefreshEvery  = 5 * time.Minute  // cached snapshot age before re-querying
-	smartStartTimeout  = 30 * time.Second // starting a self-test
-	smartMaxDisks      = 64
-	smartMaxSelfTests  = 8 // self-test log entries requested per disk
+	smartQueryTimeout = 10 * time.Second // one smartctl call
+	smartRefreshEvery = 5 * time.Minute  // cached snapshot age before re-querying
+	smartStartTimeout = 30 * time.Second // starting a self-test
+	smartMaxDisks     = 64
+	smartMaxSelfTests = 8 // self-test log entries requested per disk
 )
 
 // smart self-test types the agent knows how to start.
@@ -41,11 +41,11 @@ type smartCollector struct {
 	bin   string // smartctl binary
 	lsblk string // lsblk binary (tests swap both for fakes)
 
-	mu     sync.Mutex
-	disks  []protocol.SmartDisk
-	at     time.Time
-	stale  bool // a test was started: refresh at the next snapshot call
-	now    func() time.Time
+	mu    sync.Mutex
+	disks []protocol.SmartDisk
+	at    time.Time
+	stale bool // a test was started: refresh at the next snapshot call
+	now   func() time.Time
 }
 
 func newSmartCollector() *smartCollector {
@@ -153,10 +153,10 @@ type smartctlJSON struct {
 	SmartStatus *struct {
 		Passed bool `json:"passed"`
 	} `json:"smart_status"`
-	ModelName      string `json:"model_name"`
-	ModelFamily    string `json:"model_family"`
-	SerialNumber   string `json:"serial_number"`
-	Device         *struct {
+	ModelName    string `json:"model_name"`
+	ModelFamily  string `json:"model_family"`
+	SerialNumber string `json:"serial_number"`
+	Device       *struct {
 		Name string `json:"name"`
 	} `json:"device"`
 	Temperature *struct {
@@ -167,7 +167,7 @@ type smartctlJSON struct {
 	} `json:"power_on_time"`
 	SelfTestLog *struct {
 		Entries []struct {
-			Type        *struct {
+			Type *struct {
 				Name string `json:"name"`
 			} `json:"type"`
 			Status struct {

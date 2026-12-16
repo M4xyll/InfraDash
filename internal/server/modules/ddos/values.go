@@ -176,7 +176,8 @@ func scaledRate(v any, scale int64) (*int64, bool) {
 }
 
 // truthy interprets a JSON value as a boolean flag.
-func truthy(v any) bool {	switch x := v.(type) {
+func truthy(v any) bool {
+	switch x := v.(type) {
 	case bool:
 		return x
 	case json.Number:

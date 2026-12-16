@@ -25,7 +25,11 @@ function isActive(w: { weekdays: number[]; start_minute: number; duration_minute
   const utc = new Date(now.getTime() + now.getTimezoneOffset() * 60_000)
   const day = utc.getUTCDay()
   const minute = utc.getUTCHours() * 60 + utc.getUTCMinutes()
-  if (w.weekdays.includes(day) && minute >= w.start_minute && minute < w.start_minute + w.duration_minutes) {
+  if (
+    w.weekdays.includes(day) &&
+    minute >= w.start_minute &&
+    minute < w.start_minute + w.duration_minutes
+  ) {
     return true
   }
   // A window that wraps past midnight also covers the early hours of the
