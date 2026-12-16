@@ -1,7 +1,7 @@
 {
   "notifications": {
     "title": "Notifications",
-    "description": "Les canaux qui reçoivent les alertes : webhooks, Discord, Slack et Telegram. Chacun choisit les événements qui le concernent."
+    "description": "Les canaux qui reçoivent les alertes : webhooks, Discord, Slack, Telegram et email. Chacun choisit les événements qui le concernent."
   },
   "actions": {
     "add": "Ajouter un canal",
@@ -51,6 +51,11 @@
       "name": "Telegram",
       "description": "Écrit dans une conversation ou un groupe via votre bot Telegram.",
       "namePlaceholder": "Astreinte Telegram"
+    },
+    "email": {
+      "name": "Email",
+      "description": "Envoie un email via votre propre relais SMTP (STARTTLS ou TLS implicite).",
+      "namePlaceholder": "Liste de diffusion ops"
     }
   },
   "fields": {
@@ -84,6 +89,32 @@
       "bot_token": {
         "label": "Jeton du bot",
         "help": "Fourni par @BotFather. Ajoutez le bot au groupe avant de tester."
+      }
+    },
+    "email": {
+      "host": {
+        "label": "Serveur SMTP",
+        "help": "Nom d'hôte ou IP du relais, ex. smtp.example.com."
+      },
+      "port": {
+        "label": "Port",
+        "help": "Facultatif. 587 (STARTTLS) par défaut ; 465 utilise TLS implicite."
+      },
+      "username": {
+        "label": "Nom d'utilisateur",
+        "help": "Facultatif. Par défaut, la partie locale de l'adresse d'expédition."
+      },
+      "from": {
+        "label": "Adresse d'expédition",
+        "help": "Enveloppe et en-tête From: des messages."
+      },
+      "to": {
+        "label": "Destinataires",
+        "help": "Une ou plusieurs adresses, séparées par des virgules."
+      },
+      "password": {
+        "label": "Mot de passe",
+        "help": "Facultatif. Laissez vide pour un relais sans authentification. Stocké chiffré."
       }
     }
   },

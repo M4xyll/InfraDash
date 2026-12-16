@@ -257,5 +257,15 @@
     "empty": "Aucune vérification réussie sur cette période",
     "emptyHint": "Les temps de réponse apparaissent dès que la cible répond.",
     "aria": "Temps de réponse de la sonde, {{range}}"
+  },
+  "heatmap": {
+    "title": "Disponibilité, {{days}} derniers jours",
+    "dayTooltip": "{{date}} : {{uptime}} ({{checks}})",
+    "dayNoData": "{{date}} : aucune donnée",
+    "noData": "Aucun résultat sur cette période.",
+    "legendFull": "100 %",
+    "legendPartial": "Partiel",
+    "legendDown": "Indisponible toute la journée",
+    "legendEmpty": "Aucune donnée"
   }
 }

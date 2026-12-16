@@ -173,6 +173,7 @@ interface AuditEntry {
   Tokens cannot create tokens: interactive session only (`403`).
 * `DELETE /api/v1/tokens/{id}` [owner, or users:write] → `204` (revocation)
 * `GET /api/v1/audit?actor_type&actor_id&action&target_type&target_id&success&from&to&limit&offset` [audit:read] → `List<AuditEntry>` (newest first)
+  * `asset.update` entries carry `metadata.changes`: `{field: {from, to}}` for every modified field (long values truncated at 512 bytes; `parent_id`/`location_id` stay UUIDs) and `metadata.fields`: the sorted field names.
 
 ### Settings
 ```ts
@@ -493,7 +494,7 @@ interface StatusSummary {
   agents: { total: number; online: number; offline: number };
   problems: (Asset & { duration_seconds: number })[];   // assets down/degraded, longest first
 }
-type NotificationType = 'webhook' | 'discord' | 'slack' | 'telegram';
+type NotificationType = 'webhook' | 'discord' | 'slack' | 'telegram' | 'email';
 type NotificationEvent = 'asset.down' | 'asset.up' | 'asset.degraded' | 'monitor.down' | 'monitor.up'
   | 'agent.offline' | 'agent.online' | 'ddos.started' | 'ddos.ended' | 'storage.threshold' | 'backup.failed';
 interface NotificationChannel {
@@ -526,11 +527,15 @@ interface NotificationChannel {
 * `GET /api/v1/notifications/channels` [monitoring:read] → `{ items: NotificationChannel[] }`
 * `POST /api/v1/notifications/channels` [monitoring:write] `{ name; type; config?; secrets?: Record<string,string>; events: NotificationEvent[]; enabled? }`
   Per type — `webhook`: secrets `{ url; signing_secret? /* 16..512 chars */ }`; `discord`: secrets `{ webhook_url }`;
-  `slack`: secrets `{ webhook_url }`; `telegram`: config `{ chat_id }`, secrets `{ bot_token }`.
+  `slack`: secrets `{ webhook_url }`; `telegram`: config `{ chat_id }`, secrets `{ bot_token }`;
+  `email`: config `{ host; port? /* default 587 */; username?; from; to /* comma-separated */ }`, secrets `{ password? }`.
   Unknown config/secret keys and invalid formats (Discord/Slack host and path, bot token, `chat_id`,
-  link-local or metadata webhook URLs) → 422 with details such as `config.chat_id` or `secrets.url`
+  link-local or metadata webhook URLs and SMTP hosts) → 422 with details such as `config.chat_id` or `secrets.url`
   (secret values are never echoed). `events` is required on create and may be empty (the channel never fires).
   A Telegram `chat_id` sent as a number is stored and returned as a string.
+  **Email delivery**: SMTP with STARTTLS (mandatory when offered, refused in clear text otherwise; default
+  port 587) or implicit TLS on 465; AUTH PLAIN only when a password is set (username defaults to the local
+  part of `from`); plain-text body, UTF-8, subject RFC 2047-encoded; 15 s timeout, same retry policy as HTTP.
   **Webhook delivery**: `POST` JSON `{ event: string; data: object; at: ts; instance: { name: string; url: string? } }`
   with headers `X-InfraDash-Event: <event>` and, when `signing_secret` is set,
   `X-InfraDash-Signature: sha256=<hex hmac_sha256(signing_secret, body)>`. Besides the `NotificationEvent`s,

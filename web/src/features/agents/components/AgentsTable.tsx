@@ -12,6 +12,8 @@ import { Badge } from '@/components/ui/Badge'
 import { EMPTY_VALUE, formatDuration } from '@/lib/format'
 
 import { agentConnection } from '../lib/agentState'
+import { isNewerVersion } from '@/features/updates/lib/version'
+import { useServerVersion } from '@/features/updates/api'
 
 import { AgentRowActions } from './AgentRowActions'
 import { CapabilityBadges } from './CapabilityBadges'
@@ -43,6 +45,9 @@ export function AgentsTable({
   onDelete,
 }: AgentsTableProps) {
   const { t } = useTranslation('agents')
+  // The server version is what a fresh agent install would run: an agent
+  // reporting an older one can be self-updated.
+  const { data: serverVersion } = useServerVersion()
   const columns = useMemo<DataTableColumn<Agent>[]>(
     () => [
       {
@@ -86,9 +91,14 @@ export function AgentsTable({
         sortValue: (a) => a.version,
         cell: (a) =>
           a.version ? (
-            <Badge mono variant="outline">
-              {a.version}
-            </Badge>
+            <span className="inline-flex items-center gap-1.5">
+              <Badge mono variant="outline">
+                {a.version}
+              </Badge>
+              {serverVersion?.version && isNewerVersion(a.version, serverVersion.version) ? (
+                <Badge tone="accent">{t('table.updateAvailable')}</Badge>
+              ) : null}
+            </span>
           ) : (
             <span className="text-fg-faint">{EMPTY_VALUE}</span>
           ),
@@ -153,7 +163,7 @@ export function AgentsTable({
         ),
       },
     ],
-    [t, canWrite, onEdit, onRevoke, onDelete],
+    [t, canWrite, onEdit, onRevoke, onDelete, serverVersion],
   )
 
   return (

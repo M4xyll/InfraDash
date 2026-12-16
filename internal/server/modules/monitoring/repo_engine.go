@@ -19,14 +19,25 @@ type assetSignalRow struct {
 // signalsSelect gathers every asset's signals in one set-based query: the
 // active agent (online per db.AgentOnlineSQL; "pending" while the server
 // has been up for less than the agent's offline threshold, see
-// assetSignals.AgentPending) and the up/down counts of enabled monitors.
+// assetSignals.AgentPending), the up/down counts of enabled monitors, and
+// whether an enabled maintenance window covers now (UTC).
 var signalsSelect = `
 SELECT a.id, a.kind, a.name, a.status, a.status_reason, a.maintenance, a.discovered_state,
        ag.id IS NOT NULL,
        COALESCE(` + db.AgentOnlineSQL("ag") + `, false),
        COALESCE(ag.id IS NOT NULL AND NOT ` + db.AgentOnlineSQL("ag") + `
                 AND $1::timestamptz > now() - make_interval(secs => ag.report_interval_seconds * 3 + 5), false),
-       COALESCE(m.enabled, 0), COALESCE(m.up, 0), COALESCE(m.down, 0)
+       COALESCE(m.enabled, 0), COALESCE(m.up, 0), COALESCE(m.down, 0),
+       COALESCE(EXISTS (
+           SELECT 1 FROM maintenance_windows w
+           WHERE w.asset_id = a.id AND w.enabled
+             AND (   (extract(dow from now())::int = ANY (w.weekdays)
+                      AND minute_of_day(now()) >= w.start_minute
+                      AND minute_of_day(now()) < w.start_minute + w.duration_minutes)
+                  OR (w.start_minute + w.duration_minutes > 1440          -- wraps past midnight
+                      AND extract(dow from now() - interval '1 day')::int = ANY (w.weekdays)
+                      AND minute_of_day(now()) + 1440 < w.start_minute + w.duration_minutes))
+       ), false)
 FROM assets a
 LEFT JOIN agents ag ON ag.asset_id = a.id AND ag.status = 'active'
 LEFT JOIN (
@@ -50,7 +61,8 @@ func loadAssetSignals(ctx context.Context, q db.Querier, startedAt time.Time) ([
 		var x assetSignalRow
 		s := &x.Signals
 		err := r.Scan(&x.ID, &x.Kind, &x.Name, &x.Status, &x.Reason, &s.Maintenance, &s.DiscoveredState,
-			&s.HasAgent, &s.AgentOnline, &s.AgentPending, &s.MonitorsEnabled, &s.MonitorsUp, &s.MonitorsDown)
+			&s.HasAgent, &s.AgentOnline, &s.AgentPending, &s.MonitorsEnabled, &s.MonitorsUp, &s.MonitorsDown,
+			&s.InWindow)
 		return x, err
 	})
 }

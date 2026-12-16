@@ -49,6 +49,43 @@ export interface MonitorResults {
   avg_latency_ms: number | null
 }
 
+/** One calendar day (UTC) of GET /monitors/{id}/uptime. */
+export interface MonitorUptimeDay {
+  date: string
+  checks: number
+  down: number
+  uptime_pct: number | null
+}
+
+export interface MonitorUptime {
+  days: MonitorUptimeDay[]
+  uptime_pct: number | null
+}
+
+/** A recurring weekly period during which an asset is expected down. */
+export interface MaintenanceWindow {
+  id: Uuid
+  asset: AssetRef
+  name: string
+  /** 0 = Sunday .. 6 = Saturday (UTC). */
+  weekdays: number[]
+  /** Minutes from midnight UTC. */
+  start_minute: number
+  duration_minutes: number
+  enabled: boolean
+  created_at: Timestamp
+  updated_at: Timestamp
+}
+
+export interface MaintenanceWindowRequest {
+  asset_id?: Uuid
+  name?: string
+  weekdays?: number[]
+  start_minute?: number
+  duration_minutes?: number
+  enabled?: boolean
+}
+
 export interface StatusEvent {
   id: number
   asset: AssetRef | null
@@ -69,7 +106,7 @@ export interface StatusSummary {
   problems: StatusProblem[]
 }
 
-export type NotificationType = 'webhook' | 'discord' | 'slack' | 'telegram'
+export type NotificationType = 'webhook' | 'discord' | 'slack' | 'telegram' | 'email'
 
 export type NotificationEvent =
   | 'asset.down'

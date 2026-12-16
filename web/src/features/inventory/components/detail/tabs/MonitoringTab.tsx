@@ -6,6 +6,7 @@ import { usePermission } from '@/lib/hooks/usePermission'
 import { PERMISSIONS } from '@/lib/permissions'
 
 import { useAssetMonitors, useAssetStatusEvents } from '../../../relatedApi'
+import { MaintenanceWindows } from '../monitoring/MaintenanceWindows'
 import { MonitorsTable } from '../monitoring/MonitorsTable'
 import { QuickMonitorForm } from '../monitoring/QuickMonitorForm'
 import { StatusEventsList } from '../monitoring/StatusEventsList'
@@ -41,6 +42,9 @@ export function MonitoringTab({
           onRetry={() => void events.refetch()}
         />
       </div>
+      <section className="min-w-0 2xl:col-span-3">
+        <MaintenanceWindows assetId={asset.id} />
+      </section>
     </div>
   )
 }

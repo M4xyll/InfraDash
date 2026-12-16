@@ -66,6 +66,10 @@ type Options struct {
 	InitialConfig *protocol.AgentConfig
 	PrimeDelay    time.Duration // default 1 s
 	StartupWait   time.Duration // default 20 s
+	// Updater optionally checks for a newer agent build after successful
+	// reports (agent self-update). It keeps its own schedule; when it returns
+	// update.ErrRestart the loop stops and Run returns that error.
+	Updater Updater
 }
 
 // Runner is the report loop. Run must be called once.
@@ -89,6 +93,14 @@ type Runner struct {
 	invRunning bool
 	invResults chan inventoryResult // capacity 1: one collection in flight at most
 	pending    *inventoryResult     // collected, waiting to be sent
+
+	updater    Updater // nil disables self-update
+	restartErr error   // set when the updater applied a new build
+}
+
+// Updater checks for and applies agent self-updates (update.Agent).
+type Updater interface {
+	MaybeUpdate(ctx context.Context) error
 }
 
 // New validates options and builds a Runner.
@@ -101,6 +113,7 @@ func New(o Options) (*Runner, error) {
 		log: o.Logger, clock: o.Clock, version: o.Version,
 		primeDelay: o.PrimeDelay, startupWait: o.StartupWait,
 		invResults: make(chan inventoryResult, 1),
+		updater:    o.Updater,
 	}
 	if r.log == nil {
 		r.log = slog.New(slog.DiscardHandler)
@@ -151,6 +164,12 @@ func (r *Runner) Run(ctx context.Context) error {
 			return r.shutdown()
 		}
 		delay = r.cycle(ctx)
+		if r.restartErr != nil {
+			// A new build was swapped in: exit so the service manager
+			// restarts the agent into it. The state is flushed first.
+			_ = r.shutdown()
+			return r.restartErr
+		}
 	}
 }
 

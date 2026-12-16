@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"net/url"
 
 	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
@@ -60,5 +61,20 @@ func (c *Client) Report(ctx context.Context, rep *protocol.Report) (*protocol.Re
 	}, &out); err != nil {
 		return nil, err
 	}
+	return &out, nil
+}
+
+// UpdateCheck asks the server which agent build it distributes for goos/arch
+// (GET /api/agent/v1/update, bearer agent token).
+func (c *Client) UpdateCheck(ctx context.Context, goos, arch string) (*protocol.UpdateInfo, error) {
+	var out protocol.UpdateInfo
+	if err := c.do(ctx, request{
+		method: http.MethodGet,
+		path:   protocol.PathUpdate + "?os=" + url.QueryEscape(goos) + "&arch=" + url.QueryEscape(arch),
+		auth:   true,
+	}, &out); err != nil {
+		return nil, err
+	}
+	out.Version = sanitize(out.Version, 64)
 	return &out, nil
 }

@@ -474,6 +474,40 @@
     "noReason": "No details",
     "to": "to"
   },
+  "maintenance": {
+    "title": "Maintenance windows",
+    "description": "Recurring periods during which this asset is expected to be down; no alert is raised.",
+    "everyDay": "Every day",
+    "days": {
+      "0": "Sun",
+      "1": "Mon",
+      "2": "Tue",
+      "3": "Wed",
+      "4": "Thu",
+      "5": "Fri",
+      "6": "Sat"
+    },
+    "active": "Active now",
+    "duration": "{{count}} min",
+    "enableAria": "Toggle maintenance window {{name}}",
+    "deleteAria": "Delete maintenance window {{name}}",
+    "created": "Maintenance window {{name}} created",
+    "deleted": "Maintenance window {{name}} deleted",
+    "enabledOn": "Maintenance window {{name}} enabled",
+    "enabledOff": "Maintenance window {{name}} disabled",
+    "addTitle": "Add a window",
+    "add": "Add",
+    "name": "Name",
+    "namePlaceholder": "Patch Tuesday",
+    "start": "Start (UTC)",
+    "durationLabel": "Duration (min)",
+    "empty": "No maintenance window yet.",
+    "errors": {
+      "name": "Enter a name",
+      "days": "Pick at least one day",
+      "generic": "Could not save the maintenance window"
+    }
+  },
   "locations": {
     "title": "Locations",
     "description": "Datacenters, offices and homelabs where your hardware lives.",

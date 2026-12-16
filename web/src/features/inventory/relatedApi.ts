@@ -11,6 +11,8 @@ import type {
   CreateMonitorRequest,
   IPAddress,
   List,
+  MaintenanceWindow,
+  MaintenanceWindowRequest,
   MetricSeries,
   Monitor,
   StatusEvent,
@@ -31,6 +33,8 @@ export const relatedKeys = {
   addresses: (assetId: string) => [...queryRoots.ipam, 'by-asset', assetId] as const,
   subnetPicker: (q: string) => [...queryRoots.ipam, 'subnet-picker', { q }] as const,
   monitors: (assetId: string) => [...queryRoots.monitors, 'by-asset', assetId] as const,
+  maintenanceWindows: (assetId: string) =>
+    [...queryRoots.monitors, 'maintenance-windows', assetId] as const,
   statusEvents: (assetId: string) => [...queryRoots.status, 'events-by-asset', assetId] as const,
   pools: (assetId: string) => [...queryRoots.storage, 'pools-by-asset', assetId] as const,
   allocations: (assetId: string) =>
@@ -112,8 +116,62 @@ export function useCreateMonitor() {
   })
 }
 
-/** `GET /status/events?asset_id=` (latest first) [monitoring:read]. */
-export function useAssetStatusEvents(assetId: string, { enabled }: Gate) {
+/** `GET /maintenance-windows?asset_id=` [monitoring:read]. */
+export function useAssetMaintenanceWindows(assetId: string, { enabled }: Gate) {
+  return useQuery({
+    queryKey: relatedKeys.maintenanceWindows(assetId),
+    queryFn: ({ signal }) =>
+      api.get<List<MaintenanceWindow>>('/maintenance-windows', {
+        params: { asset_id: assetId },
+        signal,
+      }),
+    enabled,
+  })
+}
+
+/** `POST /maintenance-windows` [monitoring:write]. Errors go to the form. */
+export function useCreateMaintenanceWindow(assetId: string) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (body: MaintenanceWindowRequest) =>
+      api.post<MaintenanceWindow>('/maintenance-windows', body),
+    meta: { errorToast: false },
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: relatedKeys.maintenanceWindows(assetId) })
+      void queryClient.invalidateQueries({ queryKey: queryRoots.status })
+      void queryClient.invalidateQueries({ queryKey: queryRoots.assets })
+    },
+  })
+}
+
+/** `PATCH /maintenance-windows/{id}` [monitoring:write] (enable, edit). */
+export function useUpdateMaintenanceWindow(assetId: string) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id, body }: { id: string; body: MaintenanceWindowRequest }) =>
+      api.patch<MaintenanceWindow>(`/maintenance-windows/${id}`, body),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: relatedKeys.maintenanceWindows(assetId) })
+      void queryClient.invalidateQueries({ queryKey: queryRoots.status })
+      void queryClient.invalidateQueries({ queryKey: queryRoots.assets })
+    },
+  })
+}
+
+/** `DELETE /maintenance-windows/{id}` [monitoring:write]. */
+export function useDeleteMaintenanceWindow(assetId: string) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (id: string) => api.delete<void>(`/maintenance-windows/${id}`),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: relatedKeys.maintenanceWindows(assetId) })
+      void queryClient.invalidateQueries({ queryKey: queryRoots.status })
+      void queryClient.invalidateQueries({ queryKey: queryRoots.assets })
+    },
+  })
+}
+
+/** `GET /status/events?asset_id=` (latest first) [monitoring:read]. */export function useAssetStatusEvents(assetId: string, { enabled }: Gate) {
   return useQuery({
     queryKey: relatedKeys.statusEvents(assetId),
     queryFn: ({ signal }) =>

@@ -6,10 +6,11 @@ const (
 	TypeDiscord  = "discord"
 	TypeSlack    = "slack"
 	TypeTelegram = "telegram"
+	TypeEmail    = "email"
 )
 
 // channelTypes lists the accepted channel types (validation order).
-var channelTypes = []string{TypeWebhook, TypeDiscord, TypeSlack, TypeTelegram}
+var channelTypes = []string{TypeWebhook, TypeDiscord, TypeSlack, TypeTelegram, TypeEmail}
 
 // Notification events a channel can subscribe to (docs/api.md §7
 // NotificationEvent).
@@ -50,6 +51,12 @@ const (
 	keyWebhookURL    = "webhook_url"
 	keyBotToken      = "bot_token"
 	keyChatID        = "chat_id"
+	keySMTPHost      = "host"
+	keySMTPPort      = "port"
+	keySMTPUsername  = "username"
+	keyEmailFrom     = "from"
+	keyEmailTo       = "to"
+	keySMTPPassword  = "password"
 )
 
 // keySpec declares one accepted config or secret key.
@@ -72,6 +79,16 @@ var typeSpecs = map[string]typeSpec{
 	TypeTelegram: {
 		config:  []keySpec{{keyChatID, true}},
 		secrets: []keySpec{{keyBotToken, true}},
+	},
+	TypeEmail: {
+		config: []keySpec{
+			{keySMTPHost, true},
+			{keySMTPPort, false},
+			{keySMTPUsername, false},
+			{keyEmailFrom, true},
+			{keyEmailTo, true},
+		},
+		secrets: []keySpec{{keySMTPPassword, false}},
 	},
 }
 

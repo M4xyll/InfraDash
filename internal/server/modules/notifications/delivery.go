@@ -77,6 +77,9 @@ func sleepCtx(ctx context.Context, d time.Duration) error {
 // Retry-After up to maxWait (a longer requested delay is not retried). The
 // returned error, if any, is a *deliveryError.
 func (s *sender) send(ctx context.Context, ch *runtimeChannel, msg *Message, inst instanceInfo, attempts int) error {
+	if ch.Type == TypeEmail {
+		return s.deliverEmail(ctx, ch, msg, inst, attempts)
+	}
 	out, err := buildRequest(ch, msg, inst, s.telegramAPI)
 	if err != nil {
 		return &deliveryError{msg: err.Error()}

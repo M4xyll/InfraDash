@@ -11,6 +11,7 @@ import { fieldErrorMessage } from '@/components/forms/fieldError'
 import { Form } from '@/components/forms/Form'
 import { FormError } from '@/components/forms/FormError'
 import { useZodForm } from '@/components/forms/useZodForm'
+import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Field } from '@/components/ui/Field'
 import { SheetClose, SheetContent } from '@/components/ui/Sheet'
@@ -22,6 +23,8 @@ import { z } from '@/lib/zod'
 import { useUpdateAgent } from '../api'
 import { agentConnection } from '../lib/agentState'
 import { REPORT_INTERVAL, reportsPerDay } from '../lib/interval'
+import { useServerVersion } from '@/features/updates/api'
+import { isNewerVersion } from '@/features/updates/lib/version'
 
 import { CapabilityBadges } from './CapabilityBadges'
 import { IntervalSlider } from './IntervalSlider'
@@ -60,6 +63,10 @@ export function AgentSheetBody({ agent, onDone }: AgentSheetBodyProps) {
   const proxmox = useController({ control: form.control, name: 'collect_proxmox' })
   const name = agent.hostname || agent.asset.name
   const revoked = agent.status === 'revoked'
+  const { data: serverVersion } = useServerVersion()
+  const updateAvailable = Boolean(
+    serverVersion?.version && !revoked && isNewerVersion(agent.version, serverVersion.version),
+  )
 
   const submit = async (values: AgentSettings) => {
     await update.mutateAsync({ id: agent.id, body: values })
@@ -96,7 +103,15 @@ export function AgentSheetBody({ agent, onDone }: AgentSheetBodyProps) {
         </div>
         <KeyValueGrid
           items={[
-            { label: t('table.version'), value: agent.version, mono: true },
+            {
+              label: t('table.version'),
+              value: (
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="font-mono">{agent.version}</span>
+                  {updateAvailable ? <Badge tone="accent">{t('table.updateAvailable')}</Badge> : null}
+                </span>
+              ),
+            },
             {
               label: t('table.platform'),
               value: agent.os ? `${agent.os}/${agent.arch}` : '',

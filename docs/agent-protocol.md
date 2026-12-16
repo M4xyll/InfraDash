@@ -13,6 +13,7 @@ behaviour. Everything here is normative for the `telemetry` server module, the a
 | GET | `/api/agent/v1/download/{os}/{arch}/{binary}` | public | binary file (`binary` ∈ `infradash-agent`, `infradash-installer`; `os`=`linux`; `arch` ∈ `amd64`, `arm64`) |
 | GET | `/api/agent/v1/download/checksums.txt` | public | `sha256sum` format lines `<hex>  <os>-<arch>-<binary>` |
 | GET | `/api/agent/v1/version` | public | `{"version":"x.y.z","protocol_version":1}` |
+| GET | `/api/agent/v1/update?os=&arch=` | `Authorization: Bearer ida_…` | `UpdateInfo` → `200`, `404` when no binary is deployed for the platform. `UpdateInfo = {"version","protocol_version","download_url","sha256","size"}`; the agent compares `version` with its own build, downloads `download_url` and verifies `sha256` before replacing its binary in place (self-update). `os`/`arch` default to `linux`/`amd64`. |
 | GET | `/install.sh` | public | the simple installer, with `__INFRADASH_SERVER_URL__` replaced by the server public URL (`500` when no shell-safe URL is known: set `INFRADASH_PUBLIC_URL`) |
 
 * Requests may be gzip-compressed (`Content-Encoding: gzip`); the server enforces

@@ -47,6 +47,9 @@ func (c *Config) Validate() error {
 		add("collectors.proxmox", err)
 	}
 	add("proxmox", c.validateProxmox())
+	if c.Update.CheckIntervalSeconds != 0 && (c.Update.CheckIntervalSeconds < 300 || c.Update.CheckIntervalSeconds > 604800) {
+		add("update.check_interval_seconds", errors.New("must be between 300 and 604800"))
+	}
 	if _, err := parseLogLevel(c.LogLevel); err != nil {
 		add("log_level", err)
 	}

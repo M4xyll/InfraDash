@@ -19,6 +19,7 @@ const (
 	PathEnroll    = "/api/agent/v1/enroll"
 	PathReport    = "/api/agent/v1/report"
 	PathVersion   = "/api/agent/v1/version"
+	PathUpdate    = "/api/agent/v1/update"                 // + ?os=&arch= (GET, bearer agent token)
 	PathDownload  = "/api/agent/v1/download"               // + /{os}/{arch}/{binary}
 	PathChecksums = "/api/agent/v1/download/checksums.txt" // sha256sum format
 	PathInstall   = "/install.sh"
@@ -39,6 +40,7 @@ const (
 // Limits enforced by the server.
 const (
 	MaxReportBytes       = 4 << 20 // decompressed body size
+	MaxUpdateBytes       = 256 << 20
 	MaxInterfaces        = 256
 	MaxFilesystems       = 256
 	MaxGuests            = 2000
@@ -90,6 +92,17 @@ const (
 	CapProxmox = "proxmox"
 	CapZFS     = "zfs"
 )
+
+// UpdateInfo is the answer of GET /api/agent/v1/update: the agent build the
+// server distributes for one platform. DownloadURL points at the public
+// download route; SHA256 is the digest of that exact file (checksums.txt).
+type UpdateInfo struct {
+	Version         string `json:"version"`
+	ProtocolVersion int    `json:"protocol_version"`
+	DownloadURL     string `json:"download_url"`
+	SHA256          string `json:"sha256"`
+	Size            int64  `json:"size"`
+}
 
 // AgentConfig is server-controlled runtime configuration, returned on enroll and
 // on every report so changes made in the UI apply without touching the host.

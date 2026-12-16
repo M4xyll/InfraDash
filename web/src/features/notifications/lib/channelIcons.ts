@@ -1,4 +1,4 @@
-import { Hash, MessagesSquare, Send, Webhook, type LucideIcon } from 'lucide-react'
+import { Hash, Mail, MessagesSquare, Send, Webhook, type LucideIcon } from 'lucide-react'
 
 import type { NotificationType } from '@/api/types'
 
@@ -8,4 +8,5 @@ export const CHANNEL_ICONS: Record<NotificationType, LucideIcon> = {
   discord: MessagesSquare,
   slack: Hash,
   telegram: Send,
+  email: Mail,
 }

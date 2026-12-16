@@ -2,15 +2,21 @@ package cli
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log/slog"
+	"os"
+	"runtime"
 	"sync"
+	"syscall"
+	"time"
 
 	"github.com/M4xyll/InfraDash/internal/agent/collector"
 	"github.com/M4xyll/InfraDash/internal/agent/config"
 	"github.com/M4xyll/InfraDash/internal/agent/runner"
 	"github.com/M4xyll/InfraDash/internal/agent/state"
 	"github.com/M4xyll/InfraDash/internal/agent/transport"
+	"github.com/M4xyll/InfraDash/internal/agent/update"
 	"github.com/M4xyll/InfraDash/internal/agent/version"
 	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
@@ -59,18 +65,53 @@ func cmdRun(ctx context.Context, args []string, env Env) int {
 	r, err := runner.New(runner.Options{
 		Collector: col, Transport: tr, Reload: newReloader(*path, cfg, info, log), Logger: log,
 		Version: info.Version, AgentID: cfg.AgentID, ServerURL: cfg.ServerURL,
-		StatePath: cfg.StateFile, InitialConfig: initial,
+		StatePath: cfg.StateFile, InitialConfig: initial, Updater: newUpdater(cfg, tr, info, log),
 	})
 	if err != nil {
 		log.Error("cannot start", "err", err)
-		return ExitFailure
+		return ExitUsage
 	}
 	log.Info("configuration loaded", "path", *path, "config", cfg)
 	if err := r.Run(ctx); err != nil {
+		if errors.Is(err, update.ErrRestart) {
+			log.Info("a new agent build is in place; restarting into it")
+			return restartIntoSelf(env)
+		}
 		log.Error("agent stopped with an error", "err", err)
 		return ExitFailure
 	}
 	return ExitOK
+}
+
+// newUpdater builds the self-update manager when the configuration enables it.
+func newUpdater(cfg *config.Config, tr *transport.Client, info version.Info, log *slog.Logger) update.Updater {
+	if !cfg.Update.Enabled {
+		return nil
+	}
+	interval := time.Duration(cfg.Update.CheckIntervalSeconds) * time.Second
+	if cfg.Update.CheckIntervalSeconds == 0 {
+		interval = update.DefaultCheckInterval
+	}
+	return update.New(update.Options{Client: tr, Current: info.Version, CheckInterval: interval, Logger: log})
+}
+
+// restartIntoSelf replaces the current process with the (just replaced)
+// binary; when the platform cannot exec, exit with EX_TEMPFAIL (75) so
+// systemd's Restart=always brings the new build up.
+func restartIntoSelf(env Env) int {
+	if runtime.GOOS == "windows" {
+		return 75
+	}
+	self, err := os.Executable()
+	if err != nil {
+		return 75
+	}
+	err = syscall.Exec(self, os.Args, os.Environ())
+	if err != nil {
+		fmt.Fprintf(env.Stderr, "infradash-agent: restart after update failed: %v\n", err)
+		return 75
+	}
+	return ExitOK // unreachable
 }
 
 // newTransport builds the server client from the config.

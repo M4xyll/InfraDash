@@ -481,6 +481,40 @@
     "noReason": "Pas de détail",
     "to": "vers"
   },
+  "maintenance": {
+    "title": "Fenêtres de maintenance",
+    "description": "Périodes récurrentes pendant lesquelles cet équipement est censé être en panne ; aucune alerte n'est levée.",
+    "everyDay": "Tous les jours",
+    "days": {
+      "0": "Dim",
+      "1": "Lun",
+      "2": "Mar",
+      "3": "Mer",
+      "4": "Jeu",
+      "5": "Ven",
+      "6": "Sam"
+    },
+    "active": "Active",
+    "duration": "{{count}} min",
+    "enableAria": "Activer/désactiver la fenêtre {{name}}",
+    "deleteAria": "Supprimer la fenêtre {{name}}",
+    "created": "Fenêtre de maintenance {{name}} créée",
+    "deleted": "Fenêtre de maintenance {{name}} supprimée",
+    "enabledOn": "Fenêtre de maintenance {{name}} activée",
+    "enabledOff": "Fenêtre de maintenance {{name}} désactivée",
+    "addTitle": "Ajouter une fenêtre",
+    "add": "Ajouter",
+    "name": "Nom",
+    "namePlaceholder": "Mardi patch",
+    "start": "Début (UTC)",
+    "durationLabel": "Durée (min)",
+    "empty": "Aucune fenêtre de maintenance.",
+    "errors": {
+      "name": "Saisissez un nom",
+      "days": "Choisissez au moins un jour",
+      "generic": "Impossible d'enregistrer la fenêtre de maintenance"
+    }
+  },
   "locations": {
     "title": "Sites",
     "description": "Datacenters, bureaux et homelabs où se trouve votre matériel.",

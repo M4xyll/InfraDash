@@ -15,6 +15,7 @@ import type {
   MonitorListParams,
   MonitorResult,
   MonitorResults,
+  MonitorUptime,
   TimeRange,
   UpdateMonitorRequest,
 } from '@/api/types'
@@ -30,6 +31,7 @@ export const monitorKeys = {
   detail: (id: string) => [...queryRoots.monitors, 'detail', id] as const,
   results: (id: string, range: TimeRange) =>
     [...queryRoots.monitors, 'results', id, range] as const,
+  uptime: (id: string) => [...queryRoots.monitors, 'uptime', id] as const,
 }
 
 /** Roots touched by a monitor mutation (monitor counts feed the overview). */
@@ -70,6 +72,17 @@ export function useMonitorResults(id: string | undefined, range: TimeRange) {
     enabled: Boolean(id),
     // No placeholder across ranges: old points bucketed with a new range would mislead.
     refetchInterval: 60_000,
+  })
+}
+
+/** `GET /monitors/{id}/uptime?days`: per-day availability for the heatmap. */
+export function useMonitorUptime(id: string | undefined, days = 90) {
+  return useQuery({
+    queryKey: monitorKeys.uptime(id ?? ''),
+    queryFn: ({ signal }) =>
+      api.get<MonitorUptime>(`/monitors/${id ?? ''}/uptime`, { params: { days }, signal }),
+    enabled: Boolean(id),
+    staleTime: 5 * 60_000,
   })
 }
 

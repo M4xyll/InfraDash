@@ -3,6 +3,7 @@ package inventory
 import (
 	"encoding/json"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/M4xyll/InfraDash/internal/server/httpx"
@@ -159,4 +160,67 @@ func TestCheckDiscoveryOwned(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestAssetPatchDiff(t *testing.T) {
+	cur := assetFields{
+		Kind: kindVM, Name: "vm-1", Tags: []string{"prod"},
+		CPUCores: ptr(int64(4)), Currency: "EUR", Attributes: map[string]string{"a": "1"},
+	}
+
+	t.Run("changed fields carry before and after", func(t *testing.T) {
+		v := httpx.NewValidator()
+		p := applyAssetPatch(v, cur, decodePatch(t,
+			`{"name":"vm-2","cpu_cores":8,"monthly_cost_cents":1500,"tags":["web"]}`))
+		if !v.Valid() {
+			t.Fatal(v.Err())
+		}
+		d := p.diff()
+		if len(d) != 4 {
+			t.Fatalf("diff = %v", d)
+		}
+		chg := d["name"].(map[string]any)
+		if chg["from"] != "vm-1" || chg["to"] != "vm-2" {
+			t.Fatalf("name diff = %v", chg)
+		}
+		cores := d["cpu_cores"].(map[string]any)
+		if cores["from"] != int64(4) || cores["to"] != int64(8) {
+			t.Fatalf("cpu_cores diff = %v", cores)
+		}
+		if got := d["monthly_cost_cents"].(map[string]any); got["from"] != nil || got["to"] != int64(1500) {
+			t.Fatalf("monthly_cost_cents diff = %v", got)
+		}
+		tags := d["tags"].(map[string]any)
+		if tags["from"] != `["prod"]` || tags["to"] != `["web"]` {
+			t.Fatalf("tags diff = %v", tags)
+		}
+	})
+
+	t.Run("unchanged fields are absent", func(t *testing.T) {
+		v := httpx.NewValidator()
+		p := applyAssetPatch(v, cur, decodePatch(t, `{"name":"vm-2"}`))
+		d := p.diff()
+		if _, ok := d["currency"]; ok {
+			t.Fatalf("currency in diff: %v", d)
+		}
+	})
+
+	t.Run("long values are truncated", func(t *testing.T) {
+		long := strings.Repeat("a", maxDiffValue+100)
+		v := httpx.NewValidator()
+		p := applyAssetPatch(v, cur, decodePatch(t, `{"description":"`+long+`"}`))
+		got := p.diff()["description"].(map[string]any)["to"].(string)
+		if !strings.HasPrefix(got, strings.Repeat("a", maxDiffValue)) || !strings.Contains(got, "…(+100 bytes)") {
+			t.Fatalf("truncated = %q", got[len(got)-30:])
+		}
+	})
+
+	t.Run("attribute maps are JSON encoded", func(t *testing.T) {
+		v := httpx.NewValidator()
+		p := applyAssetPatch(v, cur, decodePatch(t, `{"attributes":{"a":"2","b":"3"}}`))
+		got := p.diff()["attributes"].(map[string]any)
+		if got["from"] != `{"a":"1"}` || got["to"] != `{"a":"2","b":"3"}` {
+			t.Fatalf("attributes diff = %v", got)
+		}
+	})
 }

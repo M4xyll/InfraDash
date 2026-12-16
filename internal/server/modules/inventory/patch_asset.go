@@ -1,9 +1,12 @@
 package inventory
 
 import (
+	"encoding/json"
+	"fmt"
 	"maps"
 	"slices"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/google/uuid"
 
@@ -49,6 +52,7 @@ func fieldsFromCreate(v *httpx.Validator, in *createAssetRequest) assetFields {
 
 // assetPatch is the result of overlaying a PATCH body on the stored fields.
 type assetPatch struct {
+	Old     assetFields // the stored fields, before the overlay
 	Next    assetFields
 	Changed map[string]bool // fields whose value differs from the stored one
 }
@@ -61,10 +65,114 @@ func (p *assetPatch) changedList() []string {
 	return slices.Sorted(maps.Keys(p.Changed))
 }
 
+// maxDiffValue bounds one before/after value in the audit diff, so a huge
+// description or attribute map cannot bloat an audit_logs row.
+const maxDiffValue = 512
+
+// diff renders the modified fields as field → {"from": before, "to": after}
+// (audit metadata). Values are truncated, never elided: every changed field
+// appears. References (parent, location) stay UUIDs: the audit viewer resolves
+// names through the inventory itself.
+func (p *assetPatch) diff() map[string]any {
+	out := make(map[string]any, len(p.Changed))
+	for _, field := range p.changedList() {
+		out[field] = map[string]any{
+			"from": truncateDiffValue(fieldValue(&p.Old, field)),
+			"to":   truncateDiffValue(fieldValue(&p.Next, field)),
+		}
+	}
+	return out
+}
+
+// fieldValue reads one auditable field of f by its API name.
+func fieldValue(f *assetFields, field string) any {
+	switch field {
+	case "name":
+		return f.Name
+	case "hostname":
+		return f.Hostname
+	case "description":
+		return f.Description
+	case "subtype":
+		return f.Subtype
+	case "parent_id":
+		return derefDiff(f.ParentID)
+	case "location_id":
+		return derefDiff(f.LocationID)
+	case "tags":
+		return f.Tags
+	case "provider":
+		return f.Provider
+	case "os":
+		return f.OS
+	case "cpu_model":
+		return f.CPUModel
+	case "cpu_cores":
+		return derefDiff(f.CPUCores)
+	case "memory_bytes":
+		return derefDiff(f.MemoryBytes)
+	case "disk_bytes":
+		return derefDiff(f.DiskBytes)
+	case "bandwidth_capacity_mbps":
+		return derefDiff(f.BandwidthCapacityMbps)
+	case "hypervisor":
+		return f.Hypervisor
+	case "image":
+		return f.Image
+	case "maintenance":
+		return f.Maintenance
+	case "monthly_cost_cents":
+		return derefDiff(f.MonthlyCostCents)
+	case "currency":
+		return f.Currency
+	case "management_url":
+		return f.ManagementURL
+	case "attributes":
+		return f.Attributes
+	default:
+		return nil
+	}
+}
+
+func derefDiff[T any](p *T) any {
+	if p == nil {
+		return nil
+	}
+	return *p
+}
+
+// truncateDiffValue caps strings and JSON-encodes maps/slices with a size cap.
+func truncateDiffValue(v any) any {
+	switch t := v.(type) {
+	case nil, bool, int, int64, float64:
+		return v
+	case string:
+		return truncateString(t, maxDiffValue)
+	default:
+		data, err := json.Marshal(v)
+		if err != nil {
+			return fmt.Sprintf("<%T>", v)
+		}
+		return truncateString(string(data), maxDiffValue)
+	}
+}
+
+func truncateString(s string, max int) string {
+	if len(s) <= max {
+		return s
+	}
+	// Cut on a rune boundary so the marker never splits a character.
+	cut := max
+	for cut > 0 && !utf8.RuneStart(s[cut]) {
+		cut--
+	}
+	return fmt.Sprintf("%s…(+%d bytes)", s[:cut], len(s)-cut)
+}
+
 // applyAssetPatch overlays in on cur. Absent fields keep their value; kind
 // can only be repeated unchanged.
 func applyAssetPatch(v *httpx.Validator, cur assetFields, in *updateAssetRequest) assetPatch {
-	p := assetPatch{Next: cur, Changed: map[string]bool{}}
+	p := assetPatch{Old: cur, Next: cur, Changed: map[string]bool{}}
 	n := &p.Next
 	mark := func(field string, differs bool) {
 		if differs {

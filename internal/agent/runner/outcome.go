@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/M4xyll/InfraDash/internal/agent/transport"
+	"github.com/M4xyll/InfraDash/internal/agent/update"
 	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
 
@@ -14,7 +15,7 @@ import (
 func (r *Runner) handleOutcome(ctx context.Context, start time.Time, inv *inventoryResult, resp *protocol.ReportResponse, err error) time.Duration {
 	now := r.clock.Now()
 	if err == nil {
-		return r.onSuccess(start, now, inv, resp)
+		return r.onSuccess(ctx, start, now, inv, resp)
 	}
 	if ctx.Err() != nil {
 		return 0 // shutting down: the loop exits on its next check
@@ -64,7 +65,7 @@ func (r *Runner) handleOutcome(ctx context.Context, start time.Time, inv *invent
 }
 
 // onSuccess applies a successful answer.
-func (r *Runner) onSuccess(start, now time.Time, inv *inventoryResult, resp *protocol.ReportResponse) time.Duration {
+func (r *Runner) onSuccess(ctx context.Context, start, now time.Time, inv *inventoryResult, resp *protocol.ReportResponse) time.Duration {
 	if r.backoff.Failures() > 0 {
 		r.log.Info("report delivered again", "after_failures", r.backoff.Failures())
 	}
@@ -92,6 +93,15 @@ func (r *Runner) onSuccess(start, now time.Time, inv *inventoryResult, resp *pro
 		}
 	}
 	r.status.report(now, nil, inv != nil, cfg)
+	if r.updater != nil && r.restartErr == nil {
+		if err := r.updater.MaybeUpdate(ctx); err != nil {
+			if errors.Is(err, update.ErrRestart) {
+				r.restartErr = err
+				return 0 // the Run loop exits on its next check
+			}
+			r.log.Warn("self-update failed; keeping the running build", "err", err)
+		}
+	}
 	return r.nextDelay(start)
 }
 

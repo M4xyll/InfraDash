@@ -11,7 +11,49 @@ application; 3.0.0 replaces them with a single Go server, Go agents and a React 
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-16
+
 ### Added
+
+- Uptime heatmap: the monitor page shows a 90-day availability grid (one cell
+  per UTC day, colour = uptime, tooltip = checks / downtime), backed by the new
+  `GET /api/v1/monitors/{id}/uptime?days` endpoint (dense gap-free series plus
+  the overall uptime of the window, clamped to the results retention).
+
+- Prometheus endpoint: `GET /api/v1/metrics` [metrics:read] exposes build info,
+  asset/monitor/agent status gauges and per-monitor up/latency/consecutive
+  failures, for scraping by an external Prometheus (the built-in metrics page
+  is unchanged).
+
+- Email (SMTP) notification channel: notifications can now be delivered by
+  email alongside Discord, Slack, Telegram, generic webhooks and PagerDuty.
+  Implicit TLS on port 465, STARTTLS required elsewhere, optional AUTH PLAIN,
+  RFC 2047 encoded headers, per-delivery retry of transient (4xx) SMTP errors.
+  Migration `00010_email_channel` extends the `type` check to `email`.
+
+- Scheduled maintenance windows: recurring weekly periods during which an asset
+  is *expected* down. The engine reports the asset as `maintenance` (no alert,
+  no notification) instead of `down` while a window is active, including windows
+  that wrap past midnight. Managed on the asset's Monitoring tab (name, days,
+  UTC start time, duration, enable/disable) through the new
+  `/api/v1/maintenance-windows` endpoints [monitoring:read/write]; up to 100
+  windows per asset. Migration `00011_maintenance_windows`.
+
+- Agent self-update: `GET /api/agent/v1/update` (agent bearer token) returns
+  the agent build the server distributes for a platform (version, download URL,
+  SHA-256, size). The agent compares it with its running version and, when
+  `update.enabled` is set in its configuration, checks every
+  `check_interval_seconds` (default 6 h) after a successful report, downloads
+  the binary, verifies its checksum and atomically replaces its executable;
+  the service manager then restarts it into the new build (systemd
+  `Restart=always` already does). A new `infradash-agent update [--check]`
+  command runs the same flow by hand. The agents page shows an "update
+  available" badge on agents running an older build than the server.
+
+- Asset audit diff: `asset.update` audit entries now carry `metadata.changes`,
+  a per-field `{from, to}` record of every modified field (long values
+  truncated at 512 bytes, maps JSON-encoded, references kept as UUIDs) in
+  addition to the existing `metadata.fields` name list.
 
 - Dismiss an expected outage: each row of the dashboard problems panel has a
   "put in maintenance" action (assets:write) for a down whose outage is

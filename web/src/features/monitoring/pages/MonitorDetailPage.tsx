@@ -19,7 +19,7 @@ import { usePermission } from '@/lib/hooks/usePermission'
 import { PERMISSIONS } from '@/lib/permissions'
 import { parseTimeRange } from '@/lib/timeRange'
 
-import { useMonitor, useMonitorResults } from '../api'
+import { useMonitor, useMonitorResults, useMonitorUptime } from '../api'
 import { CheckNowButton } from '../components/CheckNowButton'
 import { DeleteMonitorDialog } from '../components/DeleteMonitorDialog'
 import { AvailabilityCard } from '../components/detail/AvailabilityCard'
@@ -27,6 +27,7 @@ import { LatencyCard } from '../components/detail/LatencyCard'
 import { MonitorConfigCard } from '../components/detail/MonitorConfigCard'
 import { MonitorEventsCard } from '../components/detail/MonitorEventsCard'
 import { MonitorStats } from '../components/detail/MonitorStats'
+import { UptimeHeatmap } from '../components/detail/UptimeHeatmap'
 import { MonitorFormSheet } from '../components/form/MonitorFormSheet'
 import { MonitorActionsMenu } from '../components/MonitorActionsMenu'
 import { MonitorEnabledSwitch } from '../components/MonitorEnabledSwitch'
@@ -57,6 +58,7 @@ export function MonitorDetailPage() {
   const canWrite = usePermission(PERMISSIONS.monitoringWrite)
   const monitor = useMonitor(id)
   const results = useMonitorResults(id, range)
+  const uptime = useMonitorUptime(id)
   const [editOpen, setEditOpen] = useState(false)
   const [deleteOpen, setDeleteOpen] = useState(false)
   useTopbarCrumb(monitor.data?.name)
@@ -167,6 +169,12 @@ export function MonitorDetailPage() {
             loading={results.isFetching}
             error={results.error}
             onRetry={() => void results.refetch()}
+          />
+          <UptimeHeatmap
+            uptime={uptime.data}
+            loading={uptime.isFetching}
+            error={uptime.error}
+            onRetry={() => void uptime.refetch()}
           />
           <LatencyCard
             results={results.data}

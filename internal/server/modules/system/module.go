@@ -10,10 +10,16 @@ import (
 	"github.com/go-chi/chi/v5"
 
 	"github.com/M4xyll/InfraDash/internal/server/core"
+	"github.com/M4xyll/InfraDash/internal/server/db"
+	"github.com/M4xyll/InfraDash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/identity"
 )
 
 // readyTimeout bounds the readiness database ping.
 const readyTimeout = 2 * time.Second
+
+// metricsQueryTimeout bounds the database queries behind /metrics.
+const metricsQueryTimeout = 5 * time.Second
 
 // pinger is satisfied by *pgxpool.Pool.
 type pinger interface {
@@ -23,6 +29,7 @@ type pinger interface {
 // Module is the system module.
 type Module struct {
 	db      pinger
+	q       db.Querier
 	version string
 }
 
@@ -37,15 +44,22 @@ func New(d *core.Deps) (*Module, error) {
 	if d.DB == nil || d.Config == nil {
 		return nil, errors.New("system: database pool and config are required")
 	}
-	return &Module{db: d.DB, version: d.Config.Version}, nil
+	return &Module{db: d.DB, q: d.DB, version: d.Config.Version}, nil
 }
 
 // Name implements core.Module.
 func (m *Module) Name() string { return "system" }
 
-// RegisterRoutes implements core.Module: the system module has no
-// authenticated routes.
-func (m *Module) RegisterRoutes(chi.Router) {}
+// RegisterRoutes implements core.Module.
+//
+//	GET /metrics    metrics:read
+func (m *Module) RegisterRoutes(r chi.Router) {
+	r.Group(func(r chi.Router) {
+		r.Use(identity.RequireAuth)
+
+		r.With(identity.Require(identity.PermMetricsRead)).Get("/metrics", httpx.H(m.handleMetrics))
+	})
+}
 
 // RegisterRootRoutes implements core.RootRoutes. HEAD is accepted too: some
 // load balancers probe with it.

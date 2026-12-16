@@ -8,6 +8,8 @@ import (
 // assetSignals are the inputs of the status of one asset (architecture.md §5).
 type assetSignals struct {
 	Maintenance bool
+	// InWindow: an enabled maintenance window covers now (UTC).
+	InWindow bool
 	// HasAgent: an active (non-revoked) agent is attached.
 	HasAgent    bool
 	AgentOnline bool
@@ -43,12 +45,15 @@ var discoveryReasons = map[string]string{
 // from its signals. ok=false means the evaluation is deferred (pending
 // agent) and the stored status must be kept.
 //
-// Rules: maintenance wins; no signal → unknown; all up → up; all down →
-// down; mixed → degraded. The discovery signal only counts for assets with
-// neither an agent nor an enabled monitor.
+// Rules: maintenance wins (manual mode or scheduled window); no signal →
+// unknown; all up → up; all down → down; mixed → degraded. The discovery
+// signal only counts for assets with neither an agent nor an enabled monitor.
 func computeAssetStatus(s assetSignals) (status, reason string, ok bool) {
 	if s.Maintenance {
 		return assetMaintenance, "maintenance mode", true
+	}
+	if s.InWindow {
+		return assetMaintenance, "maintenance window", true
 	}
 	if s.HasAgent && s.AgentPending {
 		return "", "", false

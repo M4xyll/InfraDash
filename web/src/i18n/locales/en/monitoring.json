@@ -247,5 +247,15 @@
     "empty": "No successful check in this period",
     "emptyHint": "Response times appear once the target answers.",
     "aria": "Response time of the monitor, {{range}}"
+  },
+  "heatmap": {
+    "title": "Uptime, last {{days}} days",
+    "dayTooltip": "{{date}}: {{uptime}} ({{checks}})",
+    "dayNoData": "{{date}}: no data",
+    "noData": "No results in this window yet.",
+    "legendFull": "100%",
+    "legendPartial": "Partial",
+    "legendDown": "Down all day",
+    "legendEmpty": "No data"
   }
 }

@@ -35,7 +35,8 @@
     "lastIp": "Dernière IP",
     "never": "Jamais",
     "actions": "Actions",
-    "actionsFor": "Actions pour {{name}}"
+    "actionsFor": "Actions pour {{name}}",
+    "updateAvailable": "Mise à jour disponible"
   },
   "empty": {
     "title": "Aucun agent installé",

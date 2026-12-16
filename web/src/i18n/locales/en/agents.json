@@ -34,7 +34,8 @@
     "lastIp": "Last IP",
     "never": "Never",
     "actions": "Actions",
-    "actionsFor": "Actions for {{name}}"
+    "actionsFor": "Actions for {{name}}",
+    "updateAvailable": "Update available"
   },
   "empty": {
     "title": "No agent installed yet",

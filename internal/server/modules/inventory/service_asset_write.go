@@ -119,7 +119,7 @@ func (m *Module) updateAsset(ctx context.Context, id string, in *updateAssetRequ
 		return AssetDetail{}, err
 	}
 	if len(patch.Changed) > 0 {
-		meta := map[string]any{"fields": patch.changedList()}
+		meta := map[string]any{"fields": patch.changedList(), "changes": patch.diff()}
 		if patch.Changed["parent_id"] {
 			meta["parent_id"] = patch.Next.ParentID
 		}

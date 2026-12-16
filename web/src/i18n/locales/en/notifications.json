@@ -1,7 +1,7 @@
 {
   "notifications": {
     "title": "Notifications",
-    "description": "Channels that receive alerts: webhooks, Discord, Slack and Telegram. Each one picks the events it cares about."
+    "description": "Channels that receive alerts: webhooks, Discord, Slack, Telegram and email. Each one picks the events it cares about."
   },
   "actions": {
     "add": "Add channel",
@@ -50,6 +50,11 @@
       "name": "Telegram",
       "description": "Message a chat or group through your Telegram bot.",
       "namePlaceholder": "On-call Telegram"
+    },
+    "email": {
+      "name": "Email",
+      "description": "Send an email through your own SMTP relay (STARTTLS or implicit TLS).",
+      "namePlaceholder": "Ops mailing list"
     }
   },
   "fields": {
@@ -83,6 +88,32 @@
       "bot_token": {
         "label": "Bot token",
         "help": "Given by @BotFather. Add the bot to the group before testing."
+      }
+    },
+    "email": {
+      "host": {
+        "label": "SMTP server",
+        "help": "Hostname or IP of the relay, e.g. smtp.example.com."
+      },
+      "port": {
+        "label": "Port",
+        "help": "Optional. 587 (STARTTLS) by default; 465 uses implicit TLS."
+      },
+      "username": {
+        "label": "Username",
+        "help": "Optional. Defaults to the local part of the sender address."
+      },
+      "from": {
+        "label": "Sender address",
+        "help": "Envelope and From: header of the messages."
+      },
+      "to": {
+        "label": "Recipients",
+        "help": "One or more addresses, separated by commas."
+      },
+      "password": {
+        "label": "Password",
+        "help": "Optional. Leave empty for a relay without authentication. Stored encrypted."
       }
     }
   },

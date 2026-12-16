@@ -65,6 +65,7 @@ Usage:
   infradash-agent configure [--config PATH] [flags] change the Docker/Proxmox settings (root; used by installers)
   infradash-agent check   [--config PATH]           validate the config, collect once, test connectivity
   infradash-agent status  [--config PATH] [--json]  show the enrollment and the last report
+  infradash-agent update  [--config PATH] [--check] check for and apply a self-update
   infradash-agent version [--json]                  print version information
 
 Run "infradash-agent <command> --help" for the flags of a command.
@@ -90,6 +91,8 @@ func Main(ctx context.Context, args []string, env Env) int {
 		return cmdCheck(ctx, rest, env)
 	case "status":
 		return cmdStatus(rest, env)
+	case "update":
+		return cmdUpdate(ctx, rest, env)
 	case "version", "--version", "-v":
 		return cmdVersion(rest, env)
 	case "help", "--help", "-h":

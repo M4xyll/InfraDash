@@ -125,7 +125,7 @@ func TestChannelValidation(t *testing.T) {
 		field string
 	}{
 		{"missing name", map[string]any{"type": "webhook", "events": []string{}, "secrets": map[string]string{"url": "https://a.example"}}, "name"},
-		{"bad type", map[string]any{"name": "x", "type": "email", "events": []string{}}, "type"},
+		{"bad type", map[string]any{"name": "x", "type": "pagerduty", "events": []string{}}, "type"},
 		{"missing events", map[string]any{"name": "x", "type": "webhook", "secrets": map[string]string{"url": "https://a.example"}}, "events"},
 		{"unknown event", map[string]any{"name": "x", "type": "webhook", "events": []string{"asset.exploded"}, "secrets": map[string]string{"url": "https://a.example"}}, "events"},
 		{"missing url", map[string]any{"name": "x", "type": "webhook", "events": []string{}}, "secrets.url"},
@@ -136,6 +136,10 @@ func TestChannelValidation(t *testing.T) {
 		{"slack http", map[string]any{"name": "x", "type": "slack", "events": []string{}, "secrets": map[string]string{"webhook_url": "http://hooks.slack.com/services/T0001ABCDEFGH/B0002EFGHIJKL/MNOPQRSTUVWXYZABCDEFGHIJKL"}}, "secrets.webhook_url"},
 		{"telegram chat", map[string]any{"name": "x", "type": "telegram", "events": []string{}, "config": map[string]any{"chat_id": "nope"}, "secrets": map[string]string{"bot_token": botToken}}, "config.chat_id"},
 		{"telegram token", map[string]any{"name": "x", "type": "telegram", "events": []string{}, "config": map[string]any{"chat_id": "@ops_alerts"}, "secrets": map[string]string{"bot_token": "nope"}}, "secrets.bot_token"},
+		{"email missing host", map[string]any{"name": "x", "type": "email", "events": []string{}, "config": map[string]any{"from": "infradash@example.com", "to": "ops@example.com"}}, "config.host"},
+		{"email bad from", map[string]any{"name": "x", "type": "email", "events": []string{}, "config": map[string]any{"host": "smtp.example.com", "from": "not an address", "to": "ops@example.com"}}, "config.from"},
+		{"email metadata host", map[string]any{"name": "x", "type": "email", "events": []string{}, "config": map[string]any{"host": "169.254.169.254", "from": "infradash@example.com", "to": "ops@example.com"}}, "config.host"},
+		{"email bad port", map[string]any{"name": "x", "type": "email", "events": []string{}, "config": map[string]any{"host": "smtp.example.com", "port": "99999", "from": "infradash@example.com", "to": "ops@example.com"}}, "config.port"},
 		{"config on webhook", map[string]any{"name": "x", "type": "webhook", "events": []string{}, "config": map[string]any{"x": 1}, "secrets": map[string]string{"url": "https://a.example"}}, "config.x"},
 	}
 	for _, c := range cases {
@@ -159,6 +163,7 @@ func TestChannelValidation(t *testing.T) {
 		{"name": "d", "type": "discord", "events": []string{"asset.down"}, "secrets": map[string]string{"webhook_url": discordURL}},
 		{"name": "s", "type": "slack", "events": []string{"asset.down"}, "secrets": map[string]string{"webhook_url": "https://hooks.slack.com/services/T0001ABCDEFGH/B0002EFGHIJKL/MNOPQRSTUVWXYZABCDEFGHIJKL"}},
 		{"name": "t", "type": "telegram", "events": []string{"asset.down"}, "enabled": false, "config": map[string]any{"chat_id": "@ops_alerts"}, "secrets": map[string]string{"bot_token": botToken}},
+		{"name": "e", "type": "email", "events": []string{"asset.down"}, "config": map[string]any{"host": "smtp.example.com", "port": 465, "from": "infradash@example.com", "to": "ops@example.com, oncall@example.com", "username": "infradash"}, "secrets": map[string]string{"password": "hunter2"}},
 	} {
 		h.admin.Do(http.MethodPost, channelsPath, body).Expect(t, 201)
 	}

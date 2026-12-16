@@ -61,4 +61,5 @@ func (m *Module) RegisterRootRoutes(r chi.Router) {
 	r.With(m.enrollLimiter.Middleware(ratelimit.ByClientIP)).
 		Post(protocol.PathEnroll, httpx.H(m.handleEnroll))
 	r.Post(protocol.PathReport, httpx.H(m.handleReport))
+	r.Get(protocol.PathUpdate, httpx.H(m.handleUpdateCheck))
 }

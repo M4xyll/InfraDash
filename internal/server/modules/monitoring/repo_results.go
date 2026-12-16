@@ -91,3 +91,26 @@ func purgeResultsBatch(ctx context.Context, q db.Querier, cutoff time.Time, limi
 			SELECT monitor_id, ts FROM monitor_results WHERE ts < $1 LIMIT $2)`, cutoff, limit)
 	return tag.RowsAffected(), err
 }
+
+// uptimeDayRow is one calendar day (UTC) of a monitor's results.
+type uptimeDayRow struct {
+	Day     string
+	Count   int64
+	DownCnt int64
+}
+
+// queryDailyUptime aggregates the results of a monitor per UTC calendar day
+// in [from, to]. Days without results are absent from the slice.
+func queryDailyUptime(ctx context.Context, q db.Querier, id string, from, to time.Time) ([]uptimeDayRow, error) {
+	rows, err := q.Query(ctx, `
+		SELECT to_char(ts AT TIME ZONE 'UTC', 'YYYY-MM-DD'), count(*),
+		       count(*) FILTER (WHERE NOT ok)
+		FROM monitor_results
+		WHERE monitor_id = $1 AND ts >= $2 AND ts <= $3
+		GROUP BY 1 ORDER BY 1`,
+		id, from, to)
+	if err != nil {
+		return nil, err
+	}
+	return pgx.CollectRows(rows, pgx.RowToStructByPos[uptimeDayRow])
+}

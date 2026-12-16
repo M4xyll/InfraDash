@@ -150,3 +150,36 @@ func checkSlackURL(raw string) string {
 	}
 	return ""
 }
+
+// checkSMTPHost validates an SMTP server host: a hostname or IP literal,
+// without spaces or control characters, never a link-local or cloud metadata
+// address (a metadata port 25 would be an SSRF just like a webhook).
+func checkSMTPHost(host string) string {
+	if host == "" {
+		return "is required"
+	}
+	if len(host) > 255 {
+		return "must be at most 255 characters"
+	}
+	for _, r := range host {
+		if r <= 0x20 || r == 0x7f {
+			return "must not contain spaces or control characters"
+		}
+	}
+	host = strings.TrimSuffix(strings.ToLower(host), ".")
+	if ip, err := netip.ParseAddr(host); err == nil {
+		if isBlockedIP(ip) {
+			return "must not target a link-local or cloud metadata address"
+		}
+		return ""
+	}
+	if isBlockedHost(host) {
+		return "must not target a link-local or cloud metadata address"
+	}
+	// Not an IP literal: require a dot-separated domain (or localhost) so a
+	// bare "smtp" does not silently resolve through search domains.
+	if !strings.Contains(host, ".") && host != "localhost" {
+		return "must be a hostname (mail.example.com), an IP address or localhost"
+	}
+	return ""
+}

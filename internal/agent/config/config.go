@@ -31,9 +31,24 @@ type Config struct {
 	TLS        TLSConfig        `yaml:"tls"`
 	Collectors CollectorsConfig `yaml:"collectors"`
 	Proxmox    ProxmoxConfig    `yaml:"proxmox"`
+	Update     UpdateConfig     `yaml:"update"`
 	LogLevel   string           `yaml:"log_level"`
 	StateFile  string           `yaml:"state_file"`
 }
+
+// UpdateConfig controls the agent self-update (binary swapped in place, the
+// service manager restarts into the new build).
+type UpdateConfig struct {
+	// Enabled turns on the periodic self-update (off by default: an update
+	// replaces the binary without operator consent).
+	Enabled bool `yaml:"enabled"`
+	// CheckIntervalSeconds is the time between update checks; 0 uses the
+	// default (6 h). 300..604800 when set.
+	CheckIntervalSeconds int `yaml:"check_interval_seconds"`
+}
+
+// DefaultCheckIntervalSeconds is applied when CheckIntervalSeconds is 0.
+const DefaultCheckIntervalSeconds = 6 * 60 * 60
 
 // TLSConfig controls how the agent authenticates the server.
 type TLSConfig struct {

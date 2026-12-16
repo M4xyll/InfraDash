@@ -7,6 +7,7 @@ export const CHANNEL_TYPES: readonly NotificationType[] = [
   'discord',
   'slack',
   'telegram',
+  'email',
 ]
 
 /** A channel field before localisation (labels come from the notifications namespace). */
@@ -59,6 +60,48 @@ export const CHANNEL_FIELDS: Record<NotificationType, readonly ChannelFieldDef[]
       required: true,
       secret: true,
       placeholder: '123456789:AA…',
+    },
+  ],
+  email: [
+    {
+      key: 'host',
+      type: 'string',
+      required: true,
+      secret: false,
+      placeholder: 'smtp.example.com',
+    },
+    {
+      key: 'port',
+      type: 'string',
+      required: false,
+      secret: false,
+      placeholder: '587',
+    },
+    {
+      key: 'username',
+      type: 'string',
+      required: false,
+      secret: false,
+    },
+    {
+      key: 'from',
+      type: 'string',
+      required: true,
+      secret: false,
+      placeholder: 'infradash@example.com',
+    },
+    {
+      key: 'to',
+      type: 'string',
+      required: true,
+      secret: false,
+      placeholder: 'ops@example.com, oncall@example.com',
+    },
+    {
+      key: 'password',
+      type: 'password',
+      required: false,
+      secret: true,
     },
   ],
 }

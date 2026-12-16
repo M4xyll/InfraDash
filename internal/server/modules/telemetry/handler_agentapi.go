@@ -2,6 +2,7 @@ package telemetry
 
 import (
 	"context"
+	"errors"
 	"math"
 	"net/http"
 	"strconv"
@@ -9,6 +10,7 @@ import (
 	"time"
 
 	"github.com/M4xyll/InfraDash/internal/server/httpx"
+	"github.com/M4xyll/InfraDash/internal/server/publicurl"
 	"github.com/M4xyll/InfraDash/internal/server/secrets"
 	"github.com/M4xyll/InfraDash/pkg/protocol"
 )
@@ -33,6 +35,55 @@ type versionResponse struct {
 func (m *Module) handleVersion(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Date", m.now().UTC().Format(http.TimeFormat))
 	httpx.OK(w, versionResponse{Version: m.cfg.Version, ProtocolVersion: protocol.Version})
+}
+
+// handleUpdateCheck serves GET /api/agent/v1/update?os=&arch= (bearer agent
+// token): the agent build the server distributes for the requested platform,
+// or 404 when no dist binary (or no checksum) is deployed.
+func (m *Module) handleUpdateCheck(w http.ResponseWriter, r *http.Request) error {
+	secret, ok := bearerToken(r)
+	if !ok || !validTokenFormat(secret, protocol.AgentTokenPrefix) {
+		return errAgentUnauthorized
+	}
+	if _, found, err := m.repo.agentByTokenHash(r.Context(), secrets.HashToken(secret)); err != nil {
+		return err
+	} else if !found {
+		return errAgentUnauthorized
+	}
+
+	goos := r.URL.Query().Get("os")
+	if goos == "" {
+		goos = "linux"
+	}
+	arch := r.URL.Query().Get("arch")
+	if arch == "" {
+		arch = "amd64"
+	}
+	if _, ok := artifactFor(goos, arch, "infradash-agent"); !ok {
+		return httpx.NotFound("Update")
+	}
+	var info InstallBinary
+	for _, b := range m.distBinaries() {
+		if b.OS == goos && b.Arch == arch && b.Binary == "infradash-agent" {
+			info = b
+			break
+		}
+	}
+	if info.SHA256 == "" || info.Size == 0 {
+		return httpx.NotFound("Update")
+	}
+	base, _ := publicurl.Resolve(r, m.cfg, m.settings)
+	if base == "" {
+		return httpx.Internal(errors.New("the public URL is not a safe absolute URL; set instance.public_url or INFRADASH_PUBLIC_URL"))
+	}
+	httpx.OK(w, protocol.UpdateInfo{
+		Version:         m.cfg.Version,
+		ProtocolVersion: protocol.Version,
+		DownloadURL:     base + protocol.PathDownload + "/" + goos + "/" + arch + "/infradash-agent",
+		SHA256:          info.SHA256,
+		Size:            info.Size,
+	})
+	return nil
 }
 
 // handleEnroll serves POST /api/agent/v1/enroll (rate limited per IP by the
