@@ -166,6 +166,8 @@ func (f *fakeCollector) Inventory(_ context.Context, t collector.Toggles) *colle
 	}
 }
 
+func (f *fakeCollector) RunSmartTests(context.Context, []protocol.SmartTestRequest) {}
+
 // harness runs a Runner in the background.
 type harness struct {
 	r      *Runner

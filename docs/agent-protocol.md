@@ -88,8 +88,18 @@ a single card. A VM whose cards are unknown is linked by hostname only.
 * `inventory` is included: at startup, every `inventory_interval_seconds` (default
   300 s), when the hash of the collected inventory changed since last sent (checked
   every 60 s), or when the previous response had `request_inventory=true`.
+* `disks` (SMART health of the physical disks, agent with the `smart` capability only)
+  is included with every report from a cached snapshot refreshed at most every 5 min.
+  It is deliberately **not** part of the inventory hash: temperatures change every
+  tick and would force inventory resends.
 * The server responds with the current `AgentConfig` (editable in the UI). The agent
-  applies a changed interval immediately.
+  applies a changed interval immediately. The response may carry `smart_tests[]`
+  (`{id, device, type}` with type `short`|`long`): self-tests the UI requested. The
+  agent starts them (`smartctl -t <type> <device>`, one goroutine per device,
+  backgrounded — starting must not delay the report loop) and ignores the ids.
+  Each request is delivered **once** (mark-on-delivery): a response lost in transit
+  loses its tests; the drive logs the result in its self-test log, which later
+  reports carry back to the server.
 * Network failures: exponential backoff (1 s → 60 s, jitter), metrics are **not**
   buffered beyond the latest sample (dashboards are real-time; history gaps are
   acceptable), but the next successful report forces inventory if the previous
@@ -120,6 +130,12 @@ a single card. A VM whose cards are unknown is linked by hostname only.
    (guest `memory_total`/`cpu_percent` → `mem_total`/`cpu_pct`), update
    `assets.discovered_state` if changed. Guests whose own in-guest agent is online only get
    their state updated (no sample), so the two sources do not alternate.
+7. **SMART**: store `disks[]` in `asset_disks` (upsert per device), then resolve pending
+   self-test requests against the newest self-test log entry of each reported disk: an
+   entry with the requested type and device, stamped within 2 h of the disk's current
+   power-on hours, marks the request `done` ("…without error") or `failed` (anything
+   else). Requests unanswered after 24 h become `expired`. The response then carries
+   the requests not yet delivered (see above).
 
 ## 4. Live cache and bandwidth
 
@@ -357,6 +373,15 @@ Server-pushed `AgentConfig` overrides intervals and disables collectors (`collec
   timeout each), storages, guest live metrics (`cpu`, `mem`, `netin`/`netout` counter
   deltas → bps).
 * **zfs** (when `zpool` binary exists): `zpool list -Hp -o name,size,alloc`.
+* **smart** (when `smartctl` exists): disks from `lsblk -dn -o PATH,TYPE --json`
+  (TYPE=disk, max 64), each queried with `smartctl --json -H -A -l selftest <dev>`
+  (a non-zero exit is tolerated as long as JSON is printed: smartctl sets bits for
+  failing health/attributes). Health, model, serial, temperature, power-on hours and
+  the newest self-test log entry are reported; the snapshot is cached and refreshed at
+  most every 5 min (immediately after a test is started). Self-tests are started with
+  `smartctl -t short|long <dev>` (asynchronous on the drive itself). smartctl usually
+  needs root for the attributes — the agent service runs as root; without root the
+  health stays `unknown` and the report continues.
 
 Every collector is isolated: a failure is logged (rate-limited) and yields
 `*_complete=false` without breaking the report.

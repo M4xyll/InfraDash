@@ -24,10 +24,14 @@ import (
 //	GET    /metrics/live                        metrics:read
 //	GET    /bandwidth/summary                   metrics:read
 //	GET    /bandwidth/history                   metrics:read
+//	GET    /assets/{id}/smart                   assets:read
+//	POST   /assets/{id}/smart-tests             assets:write
 func (m *Module) RegisterRoutes(r chi.Router) {
 	read := identity.Require(identity.PermAgentsRead)
 	write := identity.Require(identity.PermAgentsWrite)
 	metrics := identity.Require(identity.PermMetricsRead)
+	assetRead := identity.Require(identity.PermAssetsRead)
+	assetWrite := identity.Require(identity.PermAssetsWrite)
 
 	r.Group(func(r chi.Router) {
 		r.Use(identity.RequireAuth)
@@ -46,6 +50,9 @@ func (m *Module) RegisterRoutes(r chi.Router) {
 		r.With(metrics).Get("/metrics/live", httpx.H(m.handleLive))
 		r.With(metrics).Get("/bandwidth/summary", httpx.H(m.handleBandwidthSummary))
 		r.With(metrics).Get("/bandwidth/history", httpx.H(m.handleBandwidthHistory))
+
+		r.With(assetRead).Get("/assets/{id}/smart", httpx.H(m.handleAssetSmart))
+		r.With(assetWrite).Post("/assets/{id}/smart-tests", httpx.H(m.handleRequestSmartTest))
 	})
 }
 

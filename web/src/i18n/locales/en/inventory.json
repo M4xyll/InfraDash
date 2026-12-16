@@ -547,5 +547,43 @@
       "updated": "{{name}} saved",
       "deleted": "{{name}} deleted"
     }
+  },
+  "smart": {
+    "title": "SMART disks",
+    "description": "Physical disk health reported by the agent (smartctl).",
+    "noDisks": "No SMART-capable disk detected (smartctl missing or no permission)",
+    "device": "Device",
+    "model": "Model",
+    "serial": "Serial",
+    "health": "Health",
+    "healthValues": {
+      "passed": "Passed",
+      "failed": "Failed",
+      "unknown": "Unknown"
+    },
+    "temperature": "Temp.",
+    "temperatureValue": "{{value}} °C",
+    "powerOnHours": "Power-on hours",
+    "runShort": "Short test",
+    "runLong": "Long test",
+    "type": "Test",
+    "typeValues": {
+      "short": "Short",
+      "long": "Long"
+    },
+    "status": "Status",
+    "statusValues": {
+      "requested": "Pending",
+      "done": "Done",
+      "failed": "Failed",
+      "expired": "Expired"
+    },
+    "result": "Result",
+    "requested": "Requested",
+    "resultAt": "Result",
+    "history": "Test history",
+    "confirmTitle": "Run a SMART test on {{device}}?",
+    "confirmDescription": "The {{type}} self-test runs on the disk itself: the agent starts it on its next report and the result appears here once the drive logs it. A long test can take several hours.",
+    "confirmRun": "Run test"
   }
 }

@@ -27,6 +27,7 @@ const (
 	NameDocker      = "docker"
 	NameProxmox     = "proxmox"
 	NameZFS         = "zfs"
+	NameSmart       = "smart"
 )
 
 // Status describes one collector's outcome (for "check" and logs).

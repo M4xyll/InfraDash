@@ -206,6 +206,44 @@ export interface CreateAssetRequest extends AssetWriteFields {
 /** `PATCH /assets/{id}` (`kind` is immutable). */
 export type UpdateAssetRequest = AssetWriteFields
 
+/** SMART health of one physical disk (agent with the `smart` capability). */
+export interface AssetSmartDisk {
+  device: string
+  model: string
+  serial: string
+  health: 'passed' | 'failed' | 'unknown'
+  temperature_c: number | null
+  power_on_hours: number | null
+  last_test_type?: string
+  last_test_status?: string
+  last_test_hours?: number | null
+  updated_at: Timestamp
+}
+
+/** One requested (or resolved) SMART self-test of an asset. */
+export interface AssetSmartTest {
+  id: Uuid
+  device: string
+  type: 'short' | 'long'
+  status: 'requested' | 'done' | 'failed' | 'expired'
+  requested_at: Timestamp
+  result_at?: Timestamp | null
+  result_status?: string
+  result_hours?: number | null
+}
+
+/** `GET /assets/{id}/smart`. */
+export interface AssetSmartSnapshot {
+  disks: AssetSmartDisk[]
+  tests: AssetSmartTest[]
+}
+
+/** `POST /assets/{id}/smart-tests`. */
+export interface SmartTestRequest {
+  device: string
+  type: 'short' | 'long'
+}
+
 /** `GET /assets/tree` query. */
 export interface AssetTreeParams {
   location_id?: Uuid

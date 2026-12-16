@@ -126,7 +126,25 @@ func (m *Module) ingest(ctx context.Context, ag *reportAgent, rep *protocol.Repo
 		}
 	}
 
-	return &protocol.ReportResponse{
+	// SMART: store the snapshot, then resolve pending self-test requests
+	// against the (possibly newer) self-test logs it carries.
+	if len(rep.Disks) > 0 {
+		if err := m.repo.upsertSmartDisks(ctx, ag.AssetID, rep.Disks, now); err != nil {
+			m.warn(ctx, "smart:"+ag.ID, "telemetry: SMART disks not applied", "agent_id", ag.ID, "err", err)
+		} else if err := m.repo.resolveSmartTests(ctx, ag.AssetID, rep.Disks, now); err != nil {
+			m.warn(ctx, "smart:"+ag.ID, "telemetry: SMART tests not resolved", "agent_id", ag.ID, "err", err)
+		}
+	}
+	if err := m.repo.expireStaleSmartTests(ctx, ag.AssetID, now); err != nil {
+		m.warn(ctx, "smart:"+ag.ID, "telemetry: SMART tests not expired", "agent_id", ag.ID, "err", err)
+	}
+
+	pending, err := m.repo.pendingSmartTests(ctx, ag.AssetID)
+	if err != nil {
+		m.warn(ctx, "smart:"+ag.ID, "telemetry: SMART tests not fetched", "agent_id", ag.ID, "err", err)
+	}
+
+	resp := &protocol.ReportResponse{
 		Config: protocol.AgentConfig{
 			ReportIntervalSeconds:    ag.ReportInterval,
 			InventoryIntervalSeconds: protocol.DefaultInventorySecs,
@@ -134,11 +152,22 @@ func (m *Module) ingest(ctx context.Context, ag *reportAgent, rep *protocol.Repo
 			CollectProxmox:           ag.CollectProxmox,
 		},
 		ServerTime: now,
+		SmartTests: pending,
 		// A report that carried an inventory is never answered with a request
 		// for another one, even when applying it failed: that would turn a
 		// persistent reconciliation error into a full inventory every report.
 		RequestInventory: rep.Inventory == nil && needsInventory(ag.LastInventoryAt, now),
-	}, nil
+	}
+	if len(pending) > 0 {
+		ids := make([]string, len(pending))
+		for i, t := range pending {
+			ids[i] = t.ID
+		}
+		if err := m.repo.markSmartTestsDelivered(ctx, ag.AssetID, ids, now); err != nil {
+			m.warn(ctx, "smart:"+ag.ID, "telemetry: SMART tests not marked delivered", "agent_id", ag.ID, "err", err)
+		}
+	}
+	return resp, nil
 }
 
 // applyInventory reconciles an inventory and records it on the agent. The

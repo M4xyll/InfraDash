@@ -33,7 +33,7 @@ export function connectionParams(
 }
 
 /** Capabilities with a dedicated badge, in display order. */
-export const KNOWN_CAPABILITIES = ['docker', 'proxmox', 'pbs', 'zfs'] as const
+export const KNOWN_CAPABILITIES = ['docker', 'proxmox', 'pbs', 'smart', 'zfs'] as const
 
 /** Known capabilities first (fixed order), then any other the agent reports. */
 export function sortCapabilities(capabilities: readonly string[]): string[] {

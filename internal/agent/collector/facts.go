@@ -46,6 +46,9 @@ func (c *Collector) EnrollFacts(ctx context.Context) (EnrollFacts, error) {
 	if c.pbsDetected {
 		out.Capabilities = append(out.Capabilities, protocol.CapPBS)
 	}
+	if c.smart != nil {
+		out.Capabilities = append(out.Capabilities, protocol.CapSmart)
+	}
 	if c.zfs != nil {
 		out.Capabilities = append(out.Capabilities, protocol.CapZFS)
 	}

@@ -317,6 +317,14 @@ interface TreeNode { id: uuid; kind: AssetKind; subtype: string; name: string; s
   (`location_id=none` → only `unassigned`; an unknown location id → empty lists, not `404`).
   Trees may be deeper than server → vm → container (nested virtualisation is allowed).
 * `GET /api/v1/assets/tags` [assets:read] → `{ items: { tag: string; count: number }[] }`
+* `GET /api/v1/assets/{id}/smart` [assets:read] → `{ disks: SmartDisk[]; tests: SmartTest[] }` (empty lists when the
+  asset has no agent with the `smart` capability; unknown asset → `404`).
+  `SmartDisk = { device; model; serial; health: 'passed'|'failed'|'unknown'; temperature_c?: number|null; power_on_hours?: number|null; last_test_type?; last_test_status?; last_test_hours?: number|null; updated_at }`.
+  `SmartTest = { id; device; type: 'short'|'long'; status: 'requested'|'done'|'failed'|'expired'; requested_at; result_at?; result_status?; result_hours?: number|null }` (last 50 entries, newest first).
+* `POST /api/v1/assets/{id}/smart-tests` [assets:write] body `{ device: string; type: 'short'|'long' }` → `201 SmartTest`
+  (status `requested`). The agent starts the self-test on its next report; the result is read from the drive's
+  self-test log in later reports. `422` when `device` is empty, `type` is invalid, or a test is already pending
+  on that device (audit `asset.smart_test.request`).
 
 ## 4. IPAM
 

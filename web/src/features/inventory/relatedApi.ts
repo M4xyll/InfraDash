@@ -4,6 +4,8 @@ import { api } from '@/api/client'
 import { queryRoots } from '@/api/queryKeys'
 import type {
   AllocateAddressRequest,
+  AssetSmartSnapshot,
+  AssetSmartTest,
   BackupJob,
   BandwidthHistory,
   CreateEnrollmentTokenRequest,
@@ -15,6 +17,7 @@ import type {
   MaintenanceWindowRequest,
   MetricSeries,
   Monitor,
+  SmartTestRequest,
   StatusEvent,
   StorageAllocation,
   StoragePool,
@@ -44,6 +47,7 @@ export const relatedKeys = {
     [...queryRoots.metrics, 'asset', assetId, range] as const,
   bandwidth: (assetId: string, range: TimeRange) =>
     [...queryRoots.bandwidth, 'history', { asset_id: assetId, range }] as const,
+  smart: (assetId: string) => [...queryRoots.assets, 'smart', assetId] as const,
 }
 
 interface Gate {
@@ -219,6 +223,31 @@ export function useAssetBackupJobs(assetId: string, { enabled }: Gate) {
         signal,
       }),
     enabled,
+  })
+}
+
+/** `GET /assets/{id}/smart` [assets:read]: SMART disks + test history. */
+export function useAssetSmart(assetId: string, { enabled }: Gate) {
+  return useQuery({
+    queryKey: relatedKeys.smart(assetId),
+    queryFn: ({ signal }) => api.get<AssetSmartSnapshot>(`/assets/${assetId}/smart`, { signal }),
+    enabled,
+  })
+}
+
+/**
+ * `POST /assets/{id}/smart-tests` [assets:write]: queue a self-test the
+ * agent starts on its next report. Errors are shown inside the form/dialog.
+ */
+export function useRequestSmartTest(assetId: string) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (body: SmartTestRequest) =>
+      api.post<AssetSmartTest>(`/assets/${assetId}/smart-tests`, body),
+    meta: { errorToast: false },
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: relatedKeys.smart(assetId) })
+    },
   })
 }
 

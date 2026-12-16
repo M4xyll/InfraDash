@@ -13,6 +13,7 @@
     "docker": "Docker",
     "proxmox": "Proxmox VE",
     "pbs": "Proxmox Backup Server",
+    "smart": "SMART",
     "zfs": "ZFS"
   },
   "filters": {

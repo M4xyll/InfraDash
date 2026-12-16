@@ -32,6 +32,7 @@ type Collector interface {
 	Prime(ctx context.Context, t collector.Toggles)
 	Live(ctx context.Context, t collector.Toggles) *collector.LiveSample
 	Inventory(ctx context.Context, t collector.Toggles) *collector.InventorySample
+	RunSmartTests(ctx context.Context, tests []protocol.SmartTestRequest)
 }
 
 // Transport sends reports (transport.Client).

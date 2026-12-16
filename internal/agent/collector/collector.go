@@ -58,6 +58,8 @@ type Collector struct {
 	zfs *zfsCollector // nil: zpool or /dev/zfs not available
 
 	pbsDetected bool // the host is a Proxmox Backup Server (passive fact)
+
+	smart *smartCollector // nil: smartctl not available
 }
 
 // New builds a collector from the agent configuration. No I/O is performed
@@ -81,6 +83,9 @@ func New(o Options) (*Collector, error) {
 	}
 	cfg := o.Config
 	c.pbsDetected = DetectPBS()
+	if DetectSmart() {
+		c.smart = newSmartCollector()
+	}
 	if cfg.Collectors.Docker {
 		c.docker = newDockerCollector(cfg.Collectors.DockerSocket, now)
 	} else {
@@ -132,6 +137,15 @@ func (c *Collector) Prime(ctx context.Context, t Toggles) {
 	_, _ = c.cpu.percent(ctx)
 	c.net.prime(ctx)
 	_ = c.Live(ctx, t) // docker/proxmox baselines; errors are logged there
+}
+
+// RunSmartTests starts the self-tests the server requested on the disks
+// smartctl can reach. It is a no-op when SMART is unavailable.
+func (c *Collector) RunSmartTests(ctx context.Context, tests []protocol.SmartTestRequest) {
+	if c.smart == nil || len(tests) == 0 {
+		return
+	}
+	c.smart.StartTests(ctx, tests, c.log)
 }
 
 // run executes one collector step in isolation and records its outcome.

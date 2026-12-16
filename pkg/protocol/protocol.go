@@ -92,6 +92,7 @@ const (
 	CapProxmox = "proxmox"
 	CapPBS     = "pbs" // the host is a Proxmox Backup Server
 	CapZFS     = "zfs"
+	CapSmart   = "smart" // smartctl is available: disk health is reported
 )
 
 // UpdateInfo is the answer of GET /api/agent/v1/update: the agent build the
@@ -128,14 +129,48 @@ type Report struct {
 	Guests          []GuestReport `json:"guests,omitempty"` // live metrics of VMs/LXC/containers
 	Inventory       *Inventory    `json:"inventory,omitempty"`
 	Capabilities    []string      `json:"capabilities,omitempty"`
+	// Disks is the SMART health snapshot of the host's physical disks
+	// (refreshed every few minutes, not part of the inventory hash).
+	Disks []SmartDisk `json:"disks,omitempty"`
+}
+
+// SmartDisk is the SMART health snapshot of one physical disk, collected by
+// the agent with smartctl.
+type SmartDisk struct {
+	Device       string         `json:"device"` // /dev/sda, /dev/nvme0n1
+	Model        string         `json:"model,omitempty"`
+	Serial       string         `json:"serial,omitempty"`
+	Health       string         `json:"health"` // passed|failed|unknown
+	TemperatureC *int           `json:"temperature_c,omitempty"`
+	PowerOnHours *int64         `json:"power_on_hours,omitempty"`
+	LastSelfTest *SmartSelfTest `json:"last_self_test,omitempty"` // newest self-test log entry
+}
+
+// SmartSelfTest is one entry of a drive's self-test log.
+type SmartSelfTest struct {
+	Type         string `json:"type"`   // short|extended|offline|conveyance…
+	Status       string `json:"status"` // raw smartctl status text
+	PowerOnHours *int64 `json:"power_on_hours,omitempty"`
+}
+
+// SmartTestRequest asks the agent to start a SMART self-test on one of its
+// disks (carried in ReportResponse). The drive runs the test on its own; the
+// result shows up in its self-test log, reported in later reports.
+type SmartTestRequest struct {
+	ID     string `json:"id"`
+	Device string `json:"device"`
+	Type   string `json:"type"` // short|long
 }
 
 // ReportResponse acknowledges a report and pushes the current config.
 type ReportResponse struct {
-	Config     AgentConfig `json:"config"`
+	Config AgentConfig `json:"config"`
 	ServerTime time.Time   `json:"server_time"`
 	// RequestInventory asks the agent to include a full inventory in its next report.
-	RequestInventory bool `json:"request_inventory"`
+	RequestInventory bool                `json:"request_inventory"`
+	// SmartTests asks the agent to start SMART self-tests. Each is delivered
+	// once; the result is read from the drive's self-test log afterwards.
+	SmartTests []SmartTestRequest `json:"smart_tests,omitempty"`
 }
 
 // HostMetrics are the live metrics of the host running the agent.

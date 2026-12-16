@@ -15,6 +15,7 @@ import { Skeleton } from '@/components/ui/Skeleton'
 import { EMPTY_VALUE } from '@/lib/format'
 
 import { useAssetAllocations, useAssetPools } from '../../../relatedApi'
+import { SmartSection } from './SmartSection'
 
 /** Storage pools hosted by the asset and the allocations (disks) it consumes. */
 export function StorageTab({ assetId }: { assetId: string }) {
@@ -129,6 +130,7 @@ export function StorageTab({ assetId }: { assetId: string }) {
           }
         />
       </section>
+      <SmartSection assetId={assetId} />
     </div>
   )
 }

@@ -15,6 +15,7 @@ type LiveSample struct {
 	At           time.Time
 	Metrics      protocol.HostMetrics
 	Guests       []protocol.GuestReport // Proxmox guests then containers
+	Disks        []protocol.SmartDisk   // SMART health snapshot (cached, refreshed every few minutes)
 	Capabilities []string
 	Statuses     []Status
 }
@@ -26,9 +27,13 @@ func (c *Collector) Live(ctx context.Context, t Toggles) *LiveSample {
 	s := &LiveSample{At: c.now().UTC(), Guests: []protocol.GuestReport{}}
 	st := &statusSet{}
 	var dockerReports, pveReports []protocol.GuestReport
+	var disks []protocol.SmartDisk
 	var wg sync.WaitGroup
 	wg.Go(func() { dockerReports = c.liveDocker(ctx, t, st) })
 	wg.Go(func() { pveReports = c.liveProxmox(ctx, t, st) })
+	if c.smart != nil {
+		wg.Go(func() { disks = c.smart.snapshot(ctx, st) })
+	}
 	c.liveHost(ctx, &s.Metrics, st)
 	wg.Wait()
 
@@ -37,6 +42,7 @@ func (c *Collector) Live(ctx context.Context, t Toggles) *LiveSample {
 	if limit := protocol.MaxGuests + protocol.MaxContainers; len(s.Guests) > limit {
 		s.Guests = s.Guests[:limit]
 	}
+	s.Disks = disks
 	s.Statuses = st.sorted()
 	s.Capabilities = capabilities(s.Statuses)
 	if c.zfs != nil {
@@ -44,6 +50,9 @@ func (c *Collector) Live(ctx context.Context, t Toggles) *LiveSample {
 	}
 	if c.pbsDetected {
 		s.Capabilities = append(s.Capabilities, protocol.CapPBS)
+	}
+	if c.smart != nil {
+		s.Capabilities = append(s.Capabilities, protocol.CapSmart)
 	}
 	slices.Sort(s.Capabilities)
 	return s

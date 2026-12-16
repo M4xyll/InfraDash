@@ -50,6 +50,7 @@ func (r *Runner) buildReport(live *collector.LiveSample, inv *inventoryResult) *
 		Metrics:         live.Metrics,
 		Guests:          live.Guests,
 		Capabilities:    live.Capabilities,
+		Disks:           live.Disks,
 	}
 	if inv != nil {
 		rep.Inventory = inv.sample.Inventory

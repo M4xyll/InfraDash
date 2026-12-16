@@ -11,6 +11,33 @@ application; 3.0.0 replaces them with a single Go server, Go agents and a React 
 
 ## [Unreleased]
 
+## [3.5.0] - 2026-12-16
+
+### Added
+
+- **SMART disk health and self-tests** (agent capability `smart`): an agent
+  where `smartctl` is available now reports the health of its physical disks
+  (model, serial, passed/failed, temperature, power-on hours, newest
+  self-test log entry) with every report. The snapshot is cached on the
+  agent (refreshed at most every 5 minutes) and is deliberately not part of
+  the inventory hash, so changing temperatures do not trigger inventory
+  resends.
+  - The asset detail page ("Storage" tab) gains a "SMART disks" section:
+    one row per device with a health badge, temperature and power-on hours,
+    plus the history of the requested self-tests. "Short test" and "Long
+    test" buttons (with confirmation) queue a `smartctl -t` self-test: the
+    agent starts it on its next report and the result shows up once the
+    drive logs it; requests never answered expire after 24 h.
+  - API: `GET /api/v1/assets/{id}/smart` [assets:read] and
+    `POST /api/v1/assets/{id}/smart-tests` [assets:write]
+    (audit `asset.smart_test.request`).
+  - Protocol: `Report.disks` (live-only, not inventoried) and
+    `ReportResponse.smart_tests` (delivered once, mark-on-delivery — a
+    response lost in transit loses its tests). See `agent-protocol.md` §3.
+  - New `smart` capability badge (next to Docker, Proxmox VE, PBS, ZFS) on
+    the agents page and in the wizard.
+  - Migration: new `asset_disks` and `asset_smart_tests` tables.
+
 ## [3.4.4] - 2026-12-16
 
 ### Added
@@ -446,7 +473,8 @@ First public release, under the GPL 3.0 license.
   Query for data fetching.
 - **Stack**: Next.js 14, TypeScript, Prisma, PostgreSQL 16, Express backend.
 
-[Unreleased]: https://github.com/M4xyll/InfraDash/compare/v3.4.4...HEAD
+[Unreleased]: https://github.com/M4xyll/InfraDash/compare/v3.5.0...HEAD
+[3.5.0]: https://github.com/M4xyll/InfraDash/compare/v3.4.4...v3.5.0
 [3.4.4]: https://github.com/M4xyll/InfraDash/compare/v3.4.3...v3.4.4
 [3.4.3]: https://github.com/M4xyll/InfraDash/compare/v3.4.2...v3.4.3
 [3.4.2]: https://github.com/M4xyll/InfraDash/compare/v3.4.1...v3.4.2

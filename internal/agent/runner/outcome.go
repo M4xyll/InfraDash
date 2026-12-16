@@ -91,6 +91,9 @@ func (r *Runner) onSuccess(ctx context.Context, start, now time.Time, inv *inven
 		if resp.RequestInventory {
 			r.sched.force(reasonRequested)
 		}
+		if len(resp.SmartTests) > 0 {
+			r.startSmartTests(resp.SmartTests)
+		}
 	}
 	r.status.report(now, nil, inv != nil, cfg)
 	if r.updater != nil && r.restartErr == nil {
@@ -103,6 +106,17 @@ func (r *Runner) onSuccess(ctx context.Context, start, now time.Time, inv *inven
 		}
 	}
 	return r.nextDelay(start)
+}
+
+// startSmartTests launches the requested SMART self-tests in the background:
+// starting one can take tens of seconds per disk and must not delay the next
+// report cycle.
+func (r *Runner) startSmartTests(tests []protocol.SmartTestRequest) {
+	go func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
+		defer cancel()
+		r.collector.RunSmartTests(ctx, tests)
+	}()
 }
 
 // applyConfig adopts the server-pushed AgentConfig immediately.

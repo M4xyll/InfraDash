@@ -556,5 +556,43 @@
       "updated": "{{name}} enregistré",
       "deleted": "{{name}} supprimé"
     }
+  },
+  "smart": {
+    "title": "Disques SMART",
+    "description": "Santé des disques physiques rapportée par l'agent (smartctl).",
+    "noDisks": "Aucun disque SMART détecté (smartctl absent ou sans permission)",
+    "device": "Disque",
+    "model": "Modèle",
+    "serial": "N° de série",
+    "health": "Santé",
+    "healthValues": {
+      "passed": "OK",
+      "failed": "Défaillant",
+      "unknown": "Inconnue"
+    },
+    "temperature": "Temp.",
+    "temperatureValue": "{{value}} °C",
+    "powerOnHours": "Heures de fonctionnement",
+    "runShort": "Test court",
+    "runLong": "Test long",
+    "type": "Test",
+    "typeValues": {
+      "short": "Court",
+      "long": "Long"
+    },
+    "status": "Statut",
+    "statusValues": {
+      "requested": "En attente",
+      "done": "Terminé",
+      "failed": "Échoué",
+      "expired": "Expiré"
+    },
+    "result": "Résultat",
+    "requested": "Demandé",
+    "resultAt": "Résultat",
+    "history": "Historique des tests",
+    "confirmTitle": "Lancer un test SMART sur {{device}} ?",
+    "confirmDescription": "L'auto-test {{type}} s'exécute sur le disque lui-même : l'agent le démarre à son prochain rapport et le résultat apparaîtra ici une fois journalisé par le disque. Un test long peut durer plusieurs heures.",
+    "confirmRun": "Lancer le test"
   }
 }
