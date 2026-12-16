@@ -103,11 +103,32 @@ func poolRows(rep *reportingAsset, bind binding, list []protocol.StoragePool) []
 	return out
 }
 
+// poolRowRefs returns the references of a batch of pool rows.
+func poolRowRefs(rows []poolRow) []string {
+	refs := make([]string, len(rows))
+	for i, p := range rows {
+		refs[i] = p.Ref
+	}
+	return refs
+}
+
 // reconcilePools upserts the reported pools and deletes the pools of this
 // asset with one of the owned sources that disappeared (shared pools have no
 // owner and are therefore never deleted here). Manual pools are never touched.
 func reconcilePools(ctx context.Context, tx pgx.Tx, rep *reportingAsset, bind binding, list []protocol.StoragePool, owned []string) error {
 	rows := poolRows(rep, bind, list)
+	if dead, err := tombstonedRefs(ctx, tx, poolRowRefs(rows)); err != nil {
+		return err
+	} else if len(dead) > 0 {
+		// Pools the user deleted from the storage UI stay deleted.
+		kept := make([]poolRow, 0, len(rows))
+		for _, p := range rows {
+			if !dead[p.Ref] {
+				kept = append(kept, p)
+			}
+		}
+		rows = kept
+	}
 	refs := make([]string, len(rows))
 	for i, p := range rows {
 		refs[i] = p.Ref

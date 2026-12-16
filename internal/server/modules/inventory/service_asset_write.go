@@ -170,6 +170,14 @@ func (m *Module) deleteAsset(ctx context.Context, id string) error {
 		if parent, err = appendParentKey(ctx, tx, nil, st.Fields.ParentID); err != nil {
 			return err
 		}
+		// A discovered container or guest deleted here must not be brought
+		// back by the next inventory report; its external_ref is recorded
+		// first (the delete cascades before deleteAssetRow returns).
+		if st.ExternalRef != nil && *st.ExternalRef != "" && (st.Fields.Kind == "container" || st.Fields.Kind == "vm") {
+			if err = recordDiscoveryTombstone(ctx, tx, *st.ExternalRef, st.Fields.Kind, st.Fields.Name); err != nil {
+				return err
+			}
+		}
 		return deleteAssetRow(ctx, tx, id)
 	})
 	if err != nil {

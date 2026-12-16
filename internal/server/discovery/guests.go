@@ -109,6 +109,18 @@ func (r *Reconciler) reconcileGuests(ctx context.Context, tx pgx.Tx, rep *report
 	for i, g := range guests {
 		refs[i] = g.ExternalRef
 	}
+	if dead, err := tombstonedRefs(ctx, tx, refs); err != nil {
+		return err
+	} else if len(dead) > 0 {
+		// Guests the user deleted from the inventory UI stay deleted.
+		kept := make([]protocol.Guest, 0, len(guests))
+		for _, g := range guests {
+			if !dead[g.ExternalRef] {
+				kept = append(kept, g)
+			}
+		}
+		guests = kept
+	}
 	current, err := loadChildren(ctx, tx, refs)
 	if err != nil {
 		return err

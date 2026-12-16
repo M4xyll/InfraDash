@@ -115,7 +115,20 @@ func (m *Module) updatePool(ctx context.Context, id string, in *updatePoolReques
 // deleted too (stale storages of a decommissioned cluster); a pool still
 // reported comes back with the next discovery.
 func (m *Module) deletePool(ctx context.Context, id string) error {
-	name, source, err := deletePool(ctx, m.pool, id)
+	var name, source string
+	err := db.WithTx(ctx, m.pool, func(tx pgx.Tx) error {
+		var ref *string
+		var err error
+		if name, source, ref, err = deletePool(ctx, tx, id); err != nil {
+			return err
+		}
+		// A discovered pool deleted here must not be brought back by the
+		// next inventory report.
+		if ref != nil && *ref != "" && source != sourceManual {
+			return recordPoolTombstone(ctx, tx, *ref, name)
+		}
+		return nil
+	})
 	if err != nil {
 		return err
 	}

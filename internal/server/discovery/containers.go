@@ -88,9 +88,17 @@ func (r *Reconciler) reconcileContainers(ctx context.Context, tx pgx.Tx, rep *re
 	if err != nil {
 		return err
 	}
+	dead, err := tombstonedRefs(ctx, tx, refs)
+	if err != nil {
+		return err
+	}
 	desired := make([]childAsset, 0, len(list))
 	present := make([]string, 0, len(list))
 	for _, w := range want {
+		if dead[w.Ref] {
+			// Deleted by the user from the inventory UI: stay deleted.
+			continue
+		}
 		if cur, ok := current[w.Ref]; ok && (cur.Kind != "container" || !eqPtr(cur.ParentID, w.ParentID)) {
 			r.log.Warn("discovery: container reference held by an incompatible asset, skipped",
 				"asset_id", rep.ID, "external_ref", w.Ref, "holder_id", cur.ID)

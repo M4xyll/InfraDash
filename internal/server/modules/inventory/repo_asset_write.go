@@ -107,6 +107,18 @@ func deleteAssetRow(ctx context.Context, q db.Querier, id string) error {
 	return nil
 }
 
+// recordDiscoveryTombstone records that a discovered asset was deleted from
+// the inventory UI, so discovery never re-creates it from a later report
+// (containers and guests are keyed by their stable external_ref).
+func recordDiscoveryTombstone(ctx context.Context, q db.Querier, ref, kind, name string) error {
+	_, err := q.Exec(ctx, `
+		INSERT INTO deleted_discovered_assets (external_ref, kind, name)
+		VALUES ($1, $2, $3)
+		ON CONFLICT (external_ref) DO UPDATE
+		  SET kind = EXCLUDED.kind, name = EXCLUDED.name, deleted_at = now()`, ref, kind, name)
+	return err
+}
+
 // mapAssetError turns constraint violations that escaped validation (races
 // with a concurrent delete, schema checks) into client errors.
 func mapAssetError(err error) error {

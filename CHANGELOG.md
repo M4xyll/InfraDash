@@ -11,6 +11,19 @@ application; 3.0.0 replaces them with a single Go server, Go agents and a React 
 
 ## [Unreleased]
 
+### Added
+
+- **Deleted discovered assets stay deleted.** Deleting a container or a VM/LXC
+  guest from the inventory UI (or a discovered storage pool from the storage
+  UI) records a tombstone (`deleted_discovered_assets`, migration 00015): the
+  next inventory reports no longer re-create it — previously, the agent (or
+  the Proxmox integration) brought the deleted entity back within one
+  inventory interval. Siblings keep being reconciled, container references
+  stay namespaced per host (a tombstone on one host never hides the same
+  Docker id on another), and server assets are never tombstoned: deleting a
+  server still lets its agent re-enroll or the integration re-create the
+  node. See `docs/agent-protocol.md` §6.
+
 ## [3.5.0] - 2026-12-16
 
 ### Added

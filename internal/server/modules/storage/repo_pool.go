@@ -175,12 +175,24 @@ func updatePoolUserFields(ctx context.Context, q db.Querier, id string, location
 	return err
 }
 
-// deletePool deletes a pool (allocations cascade) and returns its name.
-func deletePool(ctx context.Context, q db.Querier, id string) (string, string, error) {
-	var name, source string
-	err := q.QueryRow(ctx, `DELETE FROM storage_pools WHERE id = $1 RETURNING name, source`, id).Scan(&name, &source)
+// deletePool deletes a pool (allocations cascade) and returns its name,
+// source and external reference.
+func deletePool(ctx context.Context, q db.Querier, id string) (name, source string, ref *string, err error) {
+	err = q.QueryRow(ctx, `DELETE FROM storage_pools WHERE id = $1 RETURNING name, source, external_ref`, id).
+		Scan(&name, &source, &ref)
 	if db.IsNoRows(err) {
-		return "", "", httpx.NotFound("Storage pool")
+		return "", "", nil, httpx.NotFound("Storage pool")
 	}
-	return name, source, err
+	return name, source, ref, err
+}
+
+// recordPoolTombstone records that a discovered pool was deleted from the
+// storage UI, so discovery never re-creates it from a later inventory report.
+func recordPoolTombstone(ctx context.Context, q db.Querier, ref, name string) error {
+	_, err := q.Exec(ctx, `
+		INSERT INTO deleted_discovered_assets (external_ref, kind, name)
+		VALUES ($1, 'storage_pool', $2)
+		ON CONFLICT (external_ref) DO UPDATE
+		  SET name = EXCLUDED.name, deleted_at = now()`, ref, name)
+	return err
 }

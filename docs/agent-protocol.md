@@ -187,6 +187,14 @@ and logged as a warning. An agent whose server asset could not take the node ref
 another asset holds it (typically the integration's node asset, when the enrollment auto-link did not
 match the hostname) stays unbound: enroll it onto that asset instead (enrollment token bound to it).
 
+**Deleted assets (tombstones).** Deleting a discovered container or guest from the inventory UI,
+or a discovered storage pool from the storage UI, records its `external_ref` in
+`deleted_discovered_assets`: the reconciliation below never re-creates a tombstoned reference.
+Deleting through the UI is therefore how an entity an agent keeps reporting is made to stay
+deleted. Tombstones are keyed by reference only: a **server** asset is never tombstoned
+(deleting it lets the agent re-enroll or the integration re-create the node), and the same
+Docker id on another host is unaffected (container references are namespaced per host, §5).
+
 1. **Host facts**: update the reporting asset's `hostname`, `os`
    (`platform platform_version`), `cpu_model`, `cpu_cores` (threads), `memory_bytes`,
    `disk_bytes` (local disk space, the rule of the live `disk_total`: `protocol.DiskTotals`
