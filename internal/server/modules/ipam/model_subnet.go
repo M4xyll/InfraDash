@@ -7,7 +7,9 @@ import (
 )
 
 // SubnetUsage is the occupation of a subnet (docs/api.md §4). Size and Free
-// are decimal strings because IPv6 subnets exceed every JSON number.
+// are decimal strings because IPv6 subnets exceed every JSON number. When the
+// subnet owns ranges, Usable is not exposed (the frontend derives it from
+// Size - NotOurs) and Free counts only the addresses inside the ranges.
 type SubnetUsage struct {
 	Size           string  `json:"size"`
 	Assigned       int     `json:"assigned"`
@@ -15,6 +17,7 @@ type SubnetUsage struct {
 	DHCP           int     `json:"dhcp"`
 	Deprecated     int     `json:"deprecated"`
 	Free           string  `json:"free"`
+	NotOurs        string  `json:"not_ours,omitempty"` // addresses outside the owned ranges
 	UtilizationPct float64 `json:"utilization_pct"`
 }
 
@@ -33,9 +36,12 @@ type Subnet struct {
 	IsPublic       bool               `json:"is_public"`
 	Tags           []string           `json:"tags"`
 	ParentSubnetID *string            `json:"parent_subnet_id"`
-	Usage          SubnetUsage        `json:"usage"`
-	CreatedAt      time.Time          `json:"created_at"`
-	UpdatedAt      time.Time          `json:"updated_at"`
+	// Owned ranges: when non-empty, only the addresses inside them are ours
+	// to allocate; the rest of the subnet is "not ours".
+	Ranges    []SubnetRange `json:"ranges"`
+	Usage     SubnetUsage   `json:"usage"`
+	CreatedAt time.Time     `json:"created_at"`
+	UpdatedAt time.Time     `json:"updated_at"`
 }
 
 // FamilyUsage is the per-family block of the summary.
@@ -45,6 +51,7 @@ type FamilyUsage struct {
 	Reserved       int     `json:"reserved"`
 	DHCP           int     `json:"dhcp"`
 	Free           string  `json:"free"`
+	NotOurs        string  `json:"not_ours,omitempty"`
 	UtilizationPct float64 `json:"utilization_pct"`
 }
 
@@ -70,6 +77,9 @@ const (
 	slotNetwork   = "network"
 	slotBroadcast = "broadcast"
 	slotGateway   = "gateway"
+	// slotNotOurs marks an address of a subnet that has owned ranges but
+	// falls outside all of them: it is not allocatable by us.
+	slotNotOurs = "not_ours"
 )
 
 // subnetCreateRequest is the body of POST /ipam/subnets.

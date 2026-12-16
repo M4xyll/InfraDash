@@ -18,6 +18,7 @@ import { useSubnet } from '../api'
 import { AllocateDialog } from '../components/AllocateDialog'
 import { DeleteSubnetDialog } from '../components/DeleteSubnetDialog'
 import { FreeAddressesDialog } from '../components/FreeAddressesDialog'
+import { RangesSection } from '../components/RangesSection'
 import { SubnetAddressMap } from '../components/grid/SubnetAddressMap'
 import { Ipv6Addresses } from '../components/Ipv6Addresses'
 import { SubnetActionsMenu } from '../components/SubnetActionsMenu'
@@ -113,6 +114,7 @@ export function SubnetPage() {
       />
       <div className="flex flex-col gap-6">
         <SubnetOverview subnet={subnet} />
+        <RangesSection subnet={subnet} canWrite={canWrite} />
         {info && subnet.version === 4 ? (
           <SubnetAddressMap subnet={subnet} info={info} canWrite={canWrite} reveal={reveal} />
         ) : info ? (

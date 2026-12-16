@@ -158,7 +158,7 @@ func field(t *testing.T, raw json.RawMessage, key string) string {
 }
 
 var subnetKeys = []string{"id", "cidr", "version", "name", "description", "location", "routed_to", "vlan_id",
-	"gateway", "dns_servers", "is_public", "tags", "parent_subnet_id", "usage", "created_at", "updated_at"}
+	"gateway", "dns_servers", "is_public", "tags", "parent_subnet_id", "ranges", "usage", "created_at", "updated_at"}
 
 var usageKeys = []string{"size", "assigned", "reserved", "dhcp", "deprecated", "free", "utilization_pct"}
 

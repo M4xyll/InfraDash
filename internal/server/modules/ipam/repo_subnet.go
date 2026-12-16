@@ -48,7 +48,18 @@ func subnetQuery(from string) string {
 	  LEFT JOIN assets ra ON ra.id = s.routed_to_asset_id` + usageLateral
 }
 
-func scanSubnet(row pgx.Row) (Subnet, error) {
+// subnetScan is one scanned subnet with the facts attachRanges needs to
+// recompute its usage against the owned ranges.
+type subnetScan struct {
+	sub        Subnet
+	usage      usageResult // usage over the whole usable range
+	gateway    *netip.Addr
+	gwRecorded bool
+}
+
+// scanSubnet reads one subnet row with its base usage (computed over the
+// whole usable range, before the owned ranges restrict it).
+func scanSubnet(row pgx.Row) (subnetScan, error) {
 	var (
 		x                              Subnet
 		locID, locName                 *string
@@ -63,11 +74,11 @@ func scanSubnet(row pgx.Row) (Subnet, error) {
 		&c.Assigned, &c.Reserved, &c.DHCP, &c.Deprecated, &c.NetworkRecorded, &c.BroadcastRecorded, &c.GatewayRecorded,
 		&x.CreatedAt, &x.UpdatedAt)
 	if err != nil {
-		return Subnet{}, err
+		return subnetScan{}, err
 	}
 	p, err := parsePrefix(x.CIDR)
 	if err != nil {
-		return Subnet{}, fmt.Errorf("ipam: stored cidr %q: %w", x.CIDR, err)
+		return subnetScan{}, fmt.Errorf("ipam: stored cidr %q: %w", x.CIDR, err)
 	}
 	x.CIDR, x.Version = p.String(), ipVersion(p.Addr())
 	if locID != nil {
@@ -91,9 +102,11 @@ func scanSubnet(row pgx.Row) (Subnet, error) {
 	if x.Tags == nil {
 		x.Tags = []string{}
 	}
-	x.Usage = computeUsage(p, gw, c).toAPI()
+	x.Ranges = []SubnetRange{}
+	u := computeUsage(p, gw, c)
+	x.Usage = u.toAPI()
 	x.CreatedAt, x.UpdatedAt = x.CreatedAt.UTC(), x.UpdatedAt.UTC()
-	return x, nil
+	return subnetScan{sub: x, usage: u, gateway: gw, gwRecorded: c.GatewayRecorded}, nil
 }
 
 func deref(s *string) string {
@@ -158,24 +171,79 @@ func listSubnets(ctx context.Context, q db.Querier, f subnetFilter, p httpx.Page
 		return nil, 0, err
 	}
 	defer rows.Close()
-	out := []Subnet{}
+	scans := []subnetScan{}
 	for rows.Next() {
 		x, err := scanSubnet(rows)
 		if err != nil {
 			return nil, 0, err
 		}
-		out = append(out, x)
+		scans = append(scans, x)
 	}
-	return out, total, rows.Err()
+	if err := rows.Err(); err != nil {
+		return nil, 0, err
+	}
+	if err := attachRanges(ctx, q, scans); err != nil {
+		return nil, 0, err
+	}
+	out := make([]Subnet, len(scans))
+	for i := range scans {
+		out[i] = scans[i].sub
+	}
+	return out, total, nil
 }
 
 // getSubnet loads one subnet with its usage.
 func getSubnet(ctx context.Context, q db.Querier, id string) (Subnet, error) {
-	x, err := scanSubnet(q.QueryRow(ctx, subnetQuery(`ip_subnets s`)+` WHERE s.id = $1`, id))
+	s, err := scanSubnet(q.QueryRow(ctx, subnetQuery(`ip_subnets s`)+` WHERE s.id = $1`, id))
 	if db.IsNoRows(err) {
 		return Subnet{}, errSubnetNotFound()
 	}
-	return x, err
+	if err != nil {
+		return Subnet{}, err
+	}
+	one := []subnetScan{s}
+	if err := attachRanges(ctx, q, one); err != nil {
+		return Subnet{}, err
+	}
+	return one[0].sub, nil
+}
+
+// attachRanges loads the owned ranges of every scanned subnet and, when a
+// subnet owns some, recomputes its usage against them (usable and free count
+// only the addresses inside the ranges; the rest is "not ours"). The ranges
+// are also embedded in the API response.
+func attachRanges(ctx context.Context, q db.Querier, scans []subnetScan) error {
+	subs := make([]Subnet, len(scans))
+	for i := range scans {
+		subs[i] = scans[i].sub
+	}
+	if err := rangesOfSubnets(ctx, q, subs); err != nil {
+		return err
+	}
+	owned := make([]string, 0, len(scans))
+	for i := range scans {
+		scans[i].sub.Ranges = subs[i].Ranges
+		if len(subs[i].Ranges) > 0 {
+			owned = append(owned, subs[i].ID)
+		}
+	}
+	if len(owned) == 0 {
+		return nil
+	}
+	inRange, err := recordedInRangeSubnets(ctx, q, owned)
+	if err != nil {
+		return err
+	}
+	for i := range scans {
+		rs := scans[i].sub.Ranges
+		if len(rs) == 0 {
+			continue
+		}
+		counts := inRange[scans[i].sub.ID]
+		scans[i].sub.Usage = scans[i].usage.
+			withRanges(rangesHost(rs), scans[i].gateway, counts, scans[i].gwRecorded).toAPI()
+	}
+	return nil
 }
 
 // Row lock strengths for lockSubnet.

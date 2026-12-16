@@ -34,7 +34,8 @@
     "free": "Free",
     "freeCount": "<n/> free",
     "aria": "{{pct}} used: {{details}}",
-    "exact": "Exactly {{value}} addresses"
+    "exact": "Exactly {{value}} addresses",
+    "notOurs": "Not ours"
   },
   "source": {
     "manual": "Manual",
@@ -307,5 +308,22 @@
       "title": "No address recorded in this subnet",
       "description": "Record the addresses you hand out so they show up in searches and on assets."
     }
+  },
+  "ranges": {
+    "section": "Owned ranges",
+    "title": "Owned ranges",
+    "description": "Addresses inside these ranges are ours to hand out; the rest of the block is shown as not ours and stays untouched.",
+    "empty": "No owned range yet: the whole usable range of the subnet is ours.",
+    "first": "First address",
+    "last": "Last address",
+    "descriptionLabel": "Description",
+    "add": "Add range",
+    "created": "Range {{first}} – {{last}} added",
+    "remove": "Remove range starting at {{first}}",
+    "removeTitle": "Remove range {{first}} – {{last}}?",
+    "removeDescription": "Addresses already recorded keep their row; only the boundary of what is ours changes.",
+    "removeConfirm": "Remove range",
+    "removed": "Range removed",
+    "removeFailed": "Could not remove the range"
   }
 }

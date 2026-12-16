@@ -12,6 +12,7 @@ import type {
   AddressListParams,
   AllocateAddressRequest,
   CreateAddressRequest,
+  CreateSubnetRangeRequest,
   CreateSubnetRequest,
   IPAddress,
   IpamSummary,
@@ -19,6 +20,7 @@ import type {
   List,
   Subnet,
   SubnetListParams,
+  SubnetRange,
   SubnetSlot,
   UpdateAddressRequest,
   UpdateSubnetRequest,
@@ -188,6 +190,28 @@ export function useAllocateAddress(subnetId: string) {
       api.post<IPAddress>(`/ipam/subnets/${subnetId}/allocate`, body),
     meta: { errorToast: false },
     onSuccess: () => invalidateIpam(queryClient, { assets: true }),
+  })
+}
+
+/** `POST /ipam/subnets/{id}/ranges`. */
+export function useCreateSubnetRange(subnetId: string) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (body: CreateSubnetRangeRequest) =>
+      api.post<Items<SubnetRange>>(`/ipam/subnets/${subnetId}/ranges`, body),
+    meta: { errorToast: false },
+    onSuccess: () => invalidateIpam(queryClient),
+  })
+}
+
+/** `DELETE /ipam/subnets/{id}/ranges/{rid}`. */
+export function useDeleteSubnetRange(subnetId: string) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (rangeId: string) =>
+      api.delete<void>(`/ipam/subnets/${subnetId}/ranges/${rangeId}`),
+    meta: { errorToast: false },
+    onSuccess: () => invalidateIpam(queryClient),
   })
 }
 

@@ -10,7 +10,18 @@ export interface SubnetUsage {
   deprecated: number
   /** Decimal string (IPv6 safe). */
   free: string
+  /** Decimal string (IPv6 safe). Present when the subnet has owned ranges. */
+  not_ours?: string
   utilization_pct: number
+}
+
+/** One owned range of a subnet: only these addresses are ours to hand out. */
+export interface SubnetRange {
+  id: Uuid
+  first: IP
+  last: IP
+  description: string
+  created_at: Timestamp
 }
 
 export interface Subnet {
@@ -28,6 +39,8 @@ export interface Subnet {
   tags: string[]
   /** Smallest strictly containing subnet. */
   parent_subnet_id: Uuid | null
+  /** Owned ranges; empty when every usable address is ours. */
+  ranges: SubnetRange[]
   usage: SubnetUsage
   created_at: Timestamp
   updated_at: Timestamp
@@ -53,7 +66,7 @@ export interface IPAddress {
   updated_at: Timestamp
 }
 
-export type SlotStatus = IPStatus | 'free' | 'network' | 'broadcast' | 'gateway'
+export type SlotStatus = IPStatus | 'free' | 'network' | 'broadcast' | 'gateway' | 'not_ours'
 
 export interface SubnetSlot {
   address: IP
@@ -68,6 +81,8 @@ export interface IpamVersionSummary {
   reserved: number
   dhcp: number
   free: string
+  /** Decimal string (IPv6 safe). Present when owned ranges exist. */
+  not_ours?: string
   utilization_pct: number
 }
 
@@ -126,6 +141,13 @@ export interface AllocateAddressRequest {
   description?: string
   dns_name?: string
   is_primary?: boolean
+}
+
+/** `POST /ipam/subnets/{id}/ranges`. */
+export interface CreateSubnetRangeRequest {
+  first: IP
+  last: IP
+  description?: string
 }
 
 /** `GET /ipam/addresses` query. */

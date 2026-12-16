@@ -24,11 +24,12 @@ type usageCounts struct {
 func (c usageCounts) total() int { return c.Assigned + c.Reserved + c.DHCP + c.Deprecated }
 
 // usageResult is the computed usage of one subnet (or of a set of disjoint
-// subnets once summed).
+// subnets once summed). NotOurs is only set for subnets that own ranges.
 type usageResult struct {
 	Size       *big.Int
 	Usable     *big.Int
 	Free       *big.Int
+	NotOurs    *big.Int
 	Assigned   int
 	Reserved   int
 	DHCP       int
@@ -78,10 +79,46 @@ func (u *usageResult) add(o usageResult) {
 	u.Size.Add(u.Size, o.Size)
 	u.Usable.Add(u.Usable, o.Usable)
 	u.Free.Add(u.Free, o.Free)
+	if o.NotOurs != nil {
+		if u.NotOurs == nil {
+			u.NotOurs = new(big.Int)
+		}
+		u.NotOurs.Add(u.NotOurs, o.NotOurs)
+	}
 	u.Assigned += o.Assigned
 	u.Reserved += o.Reserved
 	u.DHCP += o.DHCP
 	u.Deprecated += o.Deprecated
+}
+
+// withRanges restricts a base usage to the owned ranges of the subnet: the
+// usable space is the ranges, the free space is what is left inside them, and
+// the addresses of the usable range outside every range are "not ours".
+// inRange holds the recorded rows inside the ranges; gwRecorded whether a row
+// exists at the gateway address (an unrecorded gateway inside a range still
+// consumes one address, like in the base usage).
+func (u usageResult) withRanges(owned []addrRange, gateway *netip.Addr, inRange usageCounts, gwRecorded bool) usageResult {
+	ownedUsable := new(big.Int)
+	for _, r := range owned {
+		ownedUsable.Add(ownedUsable, r.count())
+	}
+	free := new(big.Int).Set(ownedUsable)
+	free.Sub(free, big.NewInt(int64(inRange.total())))
+	if gateway != nil && inRanges(owned, *gateway) && !gwRecorded {
+		free.Sub(free, big.NewInt(1))
+	}
+	if free.Sign() < 0 {
+		free.SetInt64(0)
+	}
+	notOurs := new(big.Int).Sub(u.Usable, ownedUsable)
+	if notOurs.Sign() < 0 {
+		notOurs.SetInt64(0)
+	}
+	out := u
+	out.Usable = ownedUsable
+	out.Free = free
+	out.NotOurs = notOurs
+	return out
 }
 
 // utilizationPct is (usable - free) / usable * 100 rounded to two decimals,
@@ -97,7 +134,7 @@ func (u usageResult) utilizationPct() float64 {
 
 // toAPI renders the usage of one subnet.
 func (u usageResult) toAPI() SubnetUsage {
-	return SubnetUsage{
+	out := SubnetUsage{
 		Size:           u.Size.String(),
 		Assigned:       u.Assigned,
 		Reserved:       u.Reserved,
@@ -106,11 +143,15 @@ func (u usageResult) toAPI() SubnetUsage {
 		Free:           u.Free.String(),
 		UtilizationPct: u.utilizationPct(),
 	}
+	if u.NotOurs != nil && u.NotOurs.Sign() > 0 {
+		out.NotOurs = u.NotOurs.String()
+	}
+	return out
 }
 
 // toFamily renders the per-family totals of the summary.
 func (u usageResult) toFamily() FamilyUsage {
-	return FamilyUsage{
+	out := FamilyUsage{
 		Size:           u.Size.String(),
 		Assigned:       u.Assigned,
 		Reserved:       u.Reserved,
@@ -118,4 +159,8 @@ func (u usageResult) toFamily() FamilyUsage {
 		Free:           u.Free.String(),
 		UtilizationPct: u.utilizationPct(),
 	}
+	if u.NotOurs != nil && u.NotOurs.Sign() > 0 {
+		out.NotOurs = u.NotOurs.String()
+	}
+	return out
 }

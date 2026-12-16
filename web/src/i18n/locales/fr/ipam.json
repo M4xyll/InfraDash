@@ -36,7 +36,8 @@
     "free": "Libres",
     "freeCount": "<n/> libres",
     "aria": "{{pct}} utilisé : {{details}}",
-    "exact": "Exactement {{value}} adresses"
+    "exact": "Exactement {{value}} adresses",
+    "notOurs": "Pas à nous"
   },
   "source": {
     "manual": "Manuelle",
@@ -312,5 +313,22 @@
       "title": "Aucune adresse enregistrée dans ce sous-réseau",
       "description": "Enregistrez les adresses que vous distribuez pour les retrouver dans les recherches et sur les ressources."
     }
+  },
+  "ranges": {
+    "section": "Plages attribuées",
+    "title": "Plages attribuées",
+    "description": "Les adresses dans ces plages sont les nôtres à attribuer ; le reste du bloc apparaît comme « pas à nous » et reste intact.",
+    "empty": "Aucune plage pour l'instant : toute la plage utilisable du sous-réseau est à nous.",
+    "first": "Première adresse",
+    "last": "Dernière adresse",
+    "descriptionLabel": "Description",
+    "add": "Ajouter la plage",
+    "created": "Plage {{first}} – {{last}} ajoutée",
+    "remove": "Supprimer la plage commençant à {{first}}",
+    "removeTitle": "Supprimer la plage {{first}} – {{last}} ?",
+    "removeDescription": "Les adresses déjà enregistrées conservent leur ligne ; seule la limite de ce qui nous appartient change.",
+    "removeConfirm": "Supprimer la plage",
+    "removed": "Plage supprimée",
+    "removeFailed": "Impossible de supprimer la plage"
   }
 }

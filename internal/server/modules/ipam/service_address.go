@@ -67,6 +67,9 @@ func (m *Module) createAddress(ctx context.Context, in *addressCreateRequest) (I
 		if err != nil {
 			return err
 		}
+		if err := m.checkOwnedRange(ctx, tx, subnetID, f.Address); err != nil {
+			return err
+		}
 		if unset, err = claimPrimary(ctx, tx, f, ""); err != nil {
 			return err
 		}
@@ -160,6 +163,9 @@ func (m *Module) updateAddress(ctx context.Context, id string, in *addressPatchR
 		if err != nil {
 			return err
 		}
+		if err := m.checkOwnedRange(ctx, tx, subnetID, f.Address); err != nil {
+			return err
+		}
 		if f.IsPrimary && f.AssetID != nil {
 			// The prediction above locked this asset; unset its other primary.
 			if unset, err = unsetPrimary(ctx, tx, *f.AssetID, f.Version, id); err != nil {
@@ -173,6 +179,28 @@ func (m *Module) updateAddress(ctx context.Context, id string, in *addressPatchR
 	}
 	m.auditAddress(ctx, "ipam.address.update", id, addressAuditMeta(f, changed, unset))
 	return getAddress(ctx, m.pool, id)
+}
+
+// checkOwnedRange rejects (422) a manual address that belongs to a subnet
+// owning ranges but falls outside all of them: such slots are "not ours",
+// only discovery may record rows there (reality over configuration).
+func (m *Module) checkOwnedRange(ctx context.Context, q db.Querier, subnetID *string, address string) error {
+	if subnetID == nil {
+		return nil
+	}
+	owned, err := m.ownedRanges(ctx, q, *subnetID)
+	if err != nil || len(owned) == 0 {
+		return err
+	}
+	a, err := parseAddr(address)
+	if err != nil {
+		return nil
+	}
+	if !inRanges(owned, a) {
+		return httpx.FieldError("address",
+			"This address is outside the owned ranges of its subnet and cannot be recorded manually")
+	}
+	return nil
 }
 
 // validUUIDOrNil drops values the validator will reject anyway, so the

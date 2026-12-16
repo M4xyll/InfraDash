@@ -73,7 +73,8 @@
       "free": "Free",
       "network": "Network",
       "broadcast": "Broadcast",
-      "gateway": "Gateway"
+      "gateway": "Gateway",
+      "not_ours": "Not ours"
     }
   },
   "assetKind": {

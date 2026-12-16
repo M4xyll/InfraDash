@@ -11,6 +11,33 @@ application; 3.0.0 replaces them with a single Go server, Go agents and a React 
 
 ## [Unreleased]
 
+## [3.3.0] - 2026-12-16
+
+### Added
+
+- **IPAM owned ranges** (plages attribuées): a subnet can now declare up to 64 owned
+  ranges (`ip_subnet_ranges` table, migration 00012). When a subnet owns ranges, only
+  the addresses inside them are ours to hand out; the rest of the block becomes
+  `not_ours`:
+  - New endpoints: `GET/POST /api/v1/ipam/subnets/{id}/ranges` [ipam:read/write] and
+    `DELETE /api/v1/ipam/subnets/{id}/ranges/{rid}` [ipam:write]. Ranges must be inside
+    the usable range of the subnet, same family, first ≤ last, non-overlapping (409) and
+    at most 64 per subnet; each carries an optional description.
+  - `Subnet.ranges` is embedded in every subnet response (list and detail).
+  - Usage is range-aware: `usage.free` counts only what is left inside the ranges, and a
+    new `usage.not_ours` field (decimal string, present when ranges exist) reports the
+    addresses of the usable range outside every range. The IPAM summary exposes the same
+    `not_ours` per family.
+  - The address grid gets a `not_ours` slot status (hatched, non-actionable) and a legend
+    entry; the free listing and allocation only walk the owned ranges, in order.
+  - Guard: manually creating or moving an address outside the owned ranges of its most
+    specific subnet is rejected with 422 — only discovery (agent/proxmox) records rows
+    there, and existing rows are never rewritten (reality over configuration).
+  - UI: new "Owned ranges" section on the subnet page (list with size and description,
+    add form, delete with confirmation), a "Not ours" row in the usage breakdown, and
+    translations (en/fr).
+- Audit actions `ipam.range.create` and `ipam.range.delete`.
+
 ## [3.2.1] - 2026-12-16
 
 ### Fixed
@@ -328,7 +355,8 @@ First public release, under the GPL 3.0 license.
   Query for data fetching.
 - **Stack**: Next.js 14, TypeScript, Prisma, PostgreSQL 16, Express backend.
 
-[Unreleased]: https://github.com/M4xyll/InfraDash/compare/v3.2.1...HEAD
+[Unreleased]: https://github.com/M4xyll/InfraDash/compare/v3.3.0...HEAD
+[3.3.0]: https://github.com/M4xyll/InfraDash/compare/v3.2.1...v3.3.0
 [3.2.1]: https://github.com/M4xyll/InfraDash/compare/v3.2.0...v3.2.1
 [3.2.0]: https://github.com/M4xyll/InfraDash/compare/v3.1.0...v3.2.0
 [3.1.0]: https://github.com/M4xyll/InfraDash/compare/V3...v3.1.0

@@ -9,20 +9,23 @@ import (
 
 // RegisterRoutes implements core.Module.
 //
-//	GET    /ipam/summary                  ipam:read
-//	GET    /ipam/subnets                  ipam:read
-//	POST   /ipam/subnets                  ipam:write
-//	GET    /ipam/subnets/{id}             ipam:read
-//	PATCH  /ipam/subnets/{id}             ipam:write
-//	DELETE /ipam/subnets/{id}             ipam:write
-//	GET    /ipam/subnets/{id}/slots       ipam:read
-//	GET    /ipam/subnets/{id}/free        ipam:read
-//	POST   /ipam/subnets/{id}/allocate    ipam:write
-//	GET    /ipam/addresses                ipam:read
-//	POST   /ipam/addresses                ipam:write
-//	GET    /ipam/addresses/{id}           ipam:read
-//	PATCH  /ipam/addresses/{id}           ipam:write
-//	DELETE /ipam/addresses/{id}           ipam:write
+// GET    /ipam/summary                  ipam:read
+// GET    /ipam/subnets                  ipam:read
+// POST   /ipam/subnets                  ipam:write
+// GET    /ipam/subnets/{id}             ipam:read
+// PATCH  /ipam/subnets/{id}             ipam:write
+// DELETE /ipam/subnets/{id}             ipam:write
+// GET    /ipam/subnets/{id}/slots       ipam:read
+// GET    /ipam/subnets/{id}/free        ipam:read
+// POST   /ipam/subnets/{id}/allocate    ipam:write
+// GET    /ipam/subnets/{id}/ranges      ipam:read
+// POST   /ipam/subnets/{id}/ranges      ipam:write
+// DELETE /ipam/subnets/{id}/ranges/{rid} ipam:write
+// GET    /ipam/addresses                ipam:read
+// POST   /ipam/addresses                ipam:write
+// GET    /ipam/addresses/{id}           ipam:read
+// PATCH  /ipam/addresses/{id}           ipam:write
+// DELETE /ipam/addresses/{id}           ipam:write
 func (m *Module) RegisterRoutes(r chi.Router) {
 	read := identity.Require(identity.PermIPAMRead)
 	write := identity.Require(identity.PermIPAMWrite)
@@ -38,6 +41,9 @@ func (m *Module) RegisterRoutes(r chi.Router) {
 		r.With(read).Get("/subnets/{id}/slots", httpx.H(m.handleSlots))
 		r.With(read).Get("/subnets/{id}/free", httpx.H(m.handleFree))
 		r.With(write).Post("/subnets/{id}/allocate", httpx.H(m.handleAllocate))
+		r.With(read).Get("/subnets/{id}/ranges", httpx.H(m.handleListRanges))
+		r.With(write).Post("/subnets/{id}/ranges", httpx.H(m.handleCreateRange))
+		r.With(write).Delete("/subnets/{id}/ranges/{rid}", httpx.H(m.handleDeleteRange))
 
 		r.With(read).Get("/addresses", httpx.H(m.handleListAddresses))
 		r.With(write).Post("/addresses", httpx.H(m.handleCreateAddress))

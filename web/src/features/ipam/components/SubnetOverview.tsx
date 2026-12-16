@@ -106,6 +106,13 @@ export function SubnetOverview({ subnet }: { subnet: Subnet }) {
             label={t('usage.free')}
             value={<BigCount value={free} />}
           />
+          {subnet.usage.not_ours ? (
+            <LegendRow
+              swatch="border border-dashed border-line bg-surface-inset"
+              label={t('usage.notOurs')}
+              value={<BigCount value={subnet.usage.not_ours} />}
+            />
+          ) : null}
         </ul>
       </div>
       <KeyValueGrid items={items} columns={3} className="content-start" />

@@ -25,7 +25,10 @@ export function GridLegend({ slots }: { slots: readonly SubnetSlot[] }) {
         const count = counts.get(status) ?? 0
         if (
           count === 0 &&
-          (status === 'network' || status === 'broadcast' || status === 'gateway')
+          (status === 'network' ||
+            status === 'broadcast' ||
+            status === 'gateway' ||
+            status === 'not_ours')
         ) {
           return null
         }

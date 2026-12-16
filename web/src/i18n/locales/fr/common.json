@@ -73,7 +73,8 @@
       "free": "Libre",
       "network": "Réseau",
       "broadcast": "Diffusion",
-      "gateway": "Passerelle"
+      "gateway": "Passerelle",
+      "not_ours": "Pas à nous"
     }
   },
   "assetKind": {

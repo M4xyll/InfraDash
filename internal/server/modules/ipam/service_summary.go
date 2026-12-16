@@ -20,6 +20,9 @@ func (m *Module) summary(ctx context.Context) (Summary, error) {
 			v4, v6 := newUsageResult(), newUsageResult()
 			for _, t := range tops {
 				u := computeUsage(t.Prefix, t.Gateway, t.Counts)
+				if len(t.Ranges) > 0 {
+					u = u.withRanges(t.Ranges, t.Gateway, t.InRanges, t.Counts.GatewayRecorded)
+				}
 				if t.Prefix.Addr().Is4() {
 					v4.add(u)
 				} else {

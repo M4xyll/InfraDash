@@ -64,13 +64,19 @@ func (m *Module) slots(ctx context.Context, id string, page httpx.Page) (httpx.L
 	if err != nil {
 		return httpx.List[SubnetSlot]{}, err
 	}
-	return httpx.NewList(buildSlots(first, n, recorded, reserved), size, page), nil
+	owned, err := m.ownedRanges(ctx, m.pool, id)
+	if err != nil {
+		return httpx.List[SubnetSlot]{}, err
+	}
+	return httpx.NewList(buildSlots(first, n, recorded, reserved, owned), size, page), nil
 }
 
 // buildSlots renders n consecutive addresses from first. A recorded row
 // always wins (it carries the data); otherwise the reserved positions of the
-// subnet and of its nested subnets are flagged and everything else is free.
-func buildSlots(first netip.Addr, n int, recorded []IPAddress, reserved reservedAddrs) []SubnetSlot {
+// subnet and of its nested subnets are flagged, the addresses outside the
+// owned ranges (when the subnet owns some) are "not ours" and everything
+// else is free.
+func buildSlots(first netip.Addr, n int, recorded []IPAddress, reserved reservedAddrs, owned []addrRange) []SubnetSlot {
 	byAddr := make(map[netip.Addr]*IPAddress, len(recorded))
 	for i := range recorded {
 		if a, err := parseAddr(recorded[i].Address); err == nil {
@@ -85,6 +91,8 @@ func buildSlots(first netip.Addr, n int, recorded []IPAddress, reserved reserved
 			slot.Status, slot.IP = ip.Status, ip
 		} else if why, ok := reserved[a]; ok {
 			slot.Status = why
+		} else if !inRanges(owned, a) {
+			slot.Status = slotNotOurs
 		}
 		out = append(out, slot)
 		a = a.Next()
@@ -93,7 +101,8 @@ func buildSlots(first netip.Addr, n int, recorded []IPAddress, reserved reserved
 }
 
 // freeAddresses returns the first limit free usable addresses of a subnet,
-// skipping reserved positions (nested subnets' included) like allocations.
+// skipping reserved positions (nested subnets' included) like allocations,
+// and restricted to the owned ranges when the subnet owns some.
 func (m *Module) freeAddresses(ctx context.Context, id string, limit int) ([]string, error) {
 	p, gw, err := subnetBasics(ctx, m.pool, id)
 	if err != nil {
@@ -103,14 +112,72 @@ func (m *Module) freeAddresses(ctx context.Context, id string, limit int) ([]str
 	if err != nil {
 		return nil, err
 	}
-	r := usableRange(p)
-	free, err := firstFree(r, limit, recordedAddrs(ctx, m.pool, r.First, r.Last), reserved)
+	owned, err := m.ownedRanges(ctx, m.pool, id)
+	if err != nil {
+		return nil, err
+	}
+	candidates := allocateCandidates(owned, usableRange(p))
+	first, last := rangeBounds(owned, usableRange(p))
+	free, err := firstFreeAcross(candidates, limit, takenAddrs(ctx, m.pool, first, last), reserved)
 	if err != nil {
 		return nil, err
 	}
 	out := make([]string, 0, len(free))
 	for _, a := range free {
 		out = append(out, a.String())
+	}
+	return out, nil
+}
+
+// ownedRanges loads the owned ranges of a subnet in Go form (nil when none).
+func (m *Module) ownedRanges(ctx context.Context, q db.Querier, id string) ([]addrRange, error) {
+	rs, err := listRanges(ctx, q, id)
+	if err != nil {
+		return nil, err
+	}
+	return rangesHost(rs), nil
+}
+
+// takenAddrs opens the recorded-address stream between first and last
+// (multi-value expansion of rangeBounds/boundsOf is not legal mid-call).
+func takenAddrs(ctx context.Context, q db.Querier, first, last netip.Addr) addrSource {
+	return recordedAddrs(ctx, q, first, last)
+}
+
+// rangeBounds returns the smallest range covering every candidate range, for
+// the recorded-address stream of the free walk (the whole usable range when
+// the subnet owns none).
+func rangeBounds(owned []addrRange, usable hostRange) (netip.Addr, netip.Addr) {
+	if len(owned) == 0 {
+		return usable.First, usable.Last
+	}
+	first, last := owned[0].First, owned[0].Last
+	for _, r := range owned[1:] {
+		if r.First.Compare(first) < 0 {
+			first = r.First
+		}
+		if r.Last.Compare(last) > 0 {
+			last = r.Last
+		}
+	}
+	return first, last
+}
+
+// firstFreeAcross walks the candidate ranges in order and returns up to limit
+// free addresses, skipping the reserved positions and the recorded rows. The
+// taken stream must be sorted across all the ranges (the walk advances it
+// only forwards, so rows outside the ranges are skipped for free).
+func firstFreeAcross(candidates []hostRange, limit int, taken addrSource, skip reservedAddrs) ([]netip.Addr, error) {
+	var out []netip.Addr
+	for _, r := range candidates {
+		free, err := firstFree(r, limit-len(out), taken, skip)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, free...)
+		if len(out) == limit {
+			break
+		}
 	}
 	return out, nil
 }

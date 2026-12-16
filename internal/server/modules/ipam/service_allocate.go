@@ -52,7 +52,11 @@ func (m *Module) allocate(ctx context.Context, subnetID string, in *allocateRequ
 		if err != nil {
 			return err
 		}
-		id, err = insertFirstFree(ctx, tx, p, reserved, &f)
+		owned, err := m.ownedRanges(ctx, tx, subnetID)
+		if err != nil {
+			return err
+		}
+		id, err = insertFirstFree(ctx, tx, allocateCandidates(owned, usableRange(p)), reserved, &f)
 		return err
 	})
 	if err != nil {
@@ -64,13 +68,14 @@ func (m *Module) allocate(ctx context.Context, subnetID string, in *allocateRequ
 	return getAddress(ctx, m.pool, id)
 }
 
-// insertFirstFree picks the first free usable address of p that is not
-// reserved (its gateway, the network/broadcast/gateway of nested subnets) and
-// inserts f there, linked to its most specific subnet.
-func insertFirstFree(ctx context.Context, tx pgx.Tx, p netip.Prefix, reserved reservedAddrs, f *addressFields) (string, error) {
-	r := usableRange(p)
+// insertFirstFree picks the first free address of the candidate ranges (the
+// owned ranges of the subnet, or its whole usable range) that is not reserved
+// (its gateway, the network/broadcast/gateway of nested subnets) and inserts
+// f there, linked to its most specific subnet.
+func insertFirstFree(ctx context.Context, tx pgx.Tx, candidates []hostRange, reserved reservedAddrs, f *addressFields) (string, error) {
 	for range maxAllocateAttempts {
-		free, err := firstFree(r, 1, recordedAddrs(ctx, tx, r.First, r.Last), reserved)
+		first, last := boundsOf(candidates)
+		free, err := firstFreeAcross(candidates, 1, takenAddrs(ctx, tx, first, last), reserved)
 		if err != nil {
 			return "", err
 		}
@@ -91,6 +96,21 @@ func insertFirstFree(ctx context.Context, tx pgx.Tx, p netip.Prefix, reserved re
 		}
 	}
 	return "", httpx.Conflict("The subnet is changing too fast to allocate an address; retry")
+}
+
+// boundsOf returns the smallest range covering every candidate (for the
+// recorded-address stream of the walk).
+func boundsOf(candidates []hostRange) (netip.Addr, netip.Addr) {
+	first, last := candidates[0].First, candidates[0].Last
+	for _, r := range candidates[1:] {
+		if r.First.Compare(first) < 0 {
+			first = r.First
+		}
+		if r.Last.Compare(last) > 0 {
+			last = r.Last
+		}
+	}
+	return first, last
 }
 
 // gatewayAddr parses a stored gateway (nil when unset).

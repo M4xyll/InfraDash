@@ -320,12 +320,14 @@ interface TreeNode { id: uuid; kind: AssetKind; subtype: string; name: string; s
 ## 4. IPAM
 
 ```ts
-interface SubnetUsage { size: string /* decimal string, IPv6 safe */; assigned: number; reserved: number; dhcp: number; deprecated: number; free: string; utilization_pct: number }
+interface SubnetUsage { size: string /* decimal string, IPv6 safe */; assigned: number; reserved: number; dhcp: number; deprecated: number; free: string; not_ours?: string; utilization_pct: number }
+interface SubnetRange { id: uuid; first: ip; last: ip; description: string; created_at: ts }
 interface Subnet {
   id: uuid; cidr: cidr; version: 4 | 6; name: string; description: string;
   location: { id: uuid; name: string }?; routed_to: AssetRef?;
   vlan_id: number?; gateway: ip?; dns_servers: ip[]; is_public: boolean; tags: string[];
   parent_subnet_id: uuid?;   // smallest strictly containing subnet
+  ranges: SubnetRange[];     // owned ranges (empty when the whole usable range is ours)
   usage: SubnetUsage; created_at: ts; updated_at: ts;
 }
 type IPStatus = 'assigned' | 'reserved' | 'dhcp' | 'deprecated';
@@ -335,9 +337,21 @@ interface IPAddress {
   interface_name: string; is_primary: boolean; dns_name: string; mac: string; description: string;
   reserved_until: ts?; source: Source; created_at: ts; updated_at: ts;
 }
-interface SubnetSlot { address: ip; status: IPStatus | 'free' | 'network' | 'broadcast' | 'gateway'; ip: IPAddress? }
+interface SubnetSlot { address: ip; status: IPStatus | 'free' | 'network' | 'broadcast' | 'gateway' | 'not_ours'; ip: IPAddress? }
 ```
-* `GET /api/v1/ipam/summary` [ipam:read] → `{ subnets: number; addresses: number; v4: { size: string; assigned: number; reserved: number; dhcp: number; free: string; utilization_pct: number }; v6: { …same } ; public_v4_assigned: number }`
+
+**Owned ranges.** A subnet may declare up to 64 *owned ranges*: when it has at least one, only the
+addresses inside them are ours to hand out. Addresses of the usable range outside every range get
+the `not_ours` slot status (not actionable, excluded from `/free` and from allocation) and are
+reported in `usage.not_ours` (and the summary's per-version `not_ours`) as `usable − Σ range sizes`.
+`usage.free` only counts what is left **inside** the ranges. Recorded rows outside the ranges still
+exist and are shown (reality over configuration); discovery (agent/proxmox) is never blocked, but
+manually creating or moving an address outside the ranges of its most specific subnet → `422`
+(details `{ address }`). Allocation picks the first free address across the ranges in order.
+Ranges must be inside the usable range of the subnet, well-formed, same family, non-overlapping
+(overlap → `409`) and ordered first ≤ last; rows are never rewritten when a range is removed.
+
+* `GET /api/v1/ipam/summary` [ipam:read] → `{ subnets: number; addresses: number; v4: { size: string; assigned: number; reserved: number; dhcp: number; free: string; not_ours?: string; utilization_pct: number }; v6: { …same } ; public_v4_assigned: number }`
   Computed over **top-level** subnets only (nested subnets are not counted twice). `size` is the raw
   prefix size; `free` = usable − rows inside the usable range − the gateway when it is not recorded.
 * `GET /api/v1/ipam/subnets?q&location_id&version&is_public&limit&offset` [ipam:read] → `List<Subnet>` (sorted by cidr)
@@ -351,17 +365,22 @@ interface SubnetSlot { address: ip; status: IPStatus | 'free' | 'network' | 'bro
 * `GET|PATCH|DELETE /api/v1/ipam/subnets/{id}` (cidr immutable: an unchanged `cidr` in PATCH is accepted, a different one → 422; delete cascades addresses).
   Subnet `q` also matches tags and containment (`q=10.0.0.5` finds the subnets holding it).
 * `GET /api/v1/ipam/subnets/{id}/slots?offset&limit` [ipam:read] → `List<SubnetSlot>` — every address of the subnet in order (IPv4 only; IPv6 → `422 validation_failed`; `limit` default 256, ≤ 1024). `total` = subnet size.
-  A slot shows the recorded row first, then network/broadcast, then gateway, else `free`. Positions reserved
+  A slot shows the recorded row first, then network/broadcast, then gateway, then `not_ours` (outside
+  every owned range), else `free`. Positions reserved
   by nested subnets (their network/broadcast for IPv4 < /31, IPv6 subnet-router anycast, gateway) are
   reported as `network`/`broadcast`/`gateway` too.
-* `GET /api/v1/ipam/subnets/{id}/free?limit` [ipam:read] → `{ items: ip[] }` first free host addresses (excludes network/broadcast for IPv4 < /31, gateway; IPv6 skips `::` subnet-router anycast — for the subnet itself and for every subnet nested in it), `limit` default 10, ≤ 256
-* `POST /api/v1/ipam/subnets/{id}/allocate` [ipam:write] `{ status: 'assigned'|'reserved'; asset_id?; description?; dns_name?; is_primary? }` → `201 IPAddress` (next free, never an address reserved by the subnet or by a nested subnet — same rule as `/free`; `409` when full; unknown fields → 422;
+* `GET /api/v1/ipam/subnets/{id}/free?limit` [ipam:read] → `{ items: ip[] }` first free host addresses (excludes network/broadcast for IPv4 < /31, gateway; IPv6 skips `::` subnet-router anycast — for the subnet itself and for every subnet nested in it), `limit` default 10, ≤ 256. With owned ranges, only addresses inside the ranges are proposed.
+* `POST /api/v1/ipam/subnets/{id}/allocate` [ipam:write] `{ status: 'assigned'|'reserved'; asset_id?; description?; dns_name?; is_primary? }` → `201 IPAddress` (next free, never an address reserved by the subnet or by a nested subnet — same rule as `/free`; with owned ranges, the walk covers the ranges in order; `409` when full; unknown fields → 422;
   concurrency-safe via `SELECT … FOR NO KEY UPDATE` on the subnet row — plain `FOR UPDATE` deadlocked against
   concurrent manual inserts; after 8 lost races → `409` "retry")
+* `GET /api/v1/ipam/subnets/{id}/ranges` [ipam:read] → `{ items: SubnetRange[] }` (sorted by first address)
+* `POST /api/v1/ipam/subnets/{id}/ranges` [ipam:write] `{ first: ip; last: ip; description? }` → `{ items: SubnetRange[] }` (the full list, sorted; 64 ranges per subnet → `422`; overlap → `409`; outside the usable range, wrong family or first > last → `422`)
+* `DELETE /api/v1/ipam/subnets/{id}/ranges/{rid}` [ipam:write] → `204` (unknown → `404`)
 * `GET /api/v1/ipam/addresses?q&status&asset_id&subnet_id&version&source&limit&offset` [ipam:read] → `List<IPAddress>` (`q` also matches the MAC)
 * `POST /api/v1/ipam/addresses` [ipam:write] `{ address; status; asset_id?; interface_name?; is_primary?; dns_name?; mac?; description?; reserved_until? }` → `IPAddress`
   (subnet auto-detected = most specific containing subnet, may be null; `assigned` requires `asset_id`; duplicate → 409;
-  `is_primary` without `asset_id` → 422; `reserved_until` with a status other than `reserved` → 422)
+  `is_primary` without `asset_id` → 422; `reserved_until` with a status other than `reserved` → 422; an address
+  outside the owned ranges of its subnet → `422` `{ address }` — only discovery records those)
 * `GET|PATCH|DELETE /api/v1/ipam/addresses/{id}` (delete = release). PATCH also accepts `address`
   (the subnet link is re-detected) and `source` (only `'manual'`). Discovered rows (`source`
   `agent`/`proxmox`) can only be edited together with `source: 'manual'` in the same PATCH, which

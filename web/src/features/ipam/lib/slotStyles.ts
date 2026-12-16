@@ -17,6 +17,7 @@ export const SLOT_STATUSES: readonly SlotStatus[] = [
   'gateway',
   'network',
   'broadcast',
+  'not_ours',
 ]
 
 const HATCH =
@@ -32,6 +33,7 @@ export const SLOT_CELL_CLASSES: Record<SlotStatus, string> = {
   gateway: 'border-2 border-accent bg-accent-soft text-accent-ink',
   network: `border-line-strong bg-surface-3 text-fg-faint ${HATCH}`,
   broadcast: `border-line-strong bg-surface-3 text-fg-faint ${HATCH}`,
+  not_ours: `border-line border-dashed bg-surface-inset text-fg-faint ${HATCH}`,
 }
 
 /** Solid fill of each used segment (bars and donut). */
@@ -50,7 +52,7 @@ export const SEGMENT_STROKES: Record<UsageSegmentKey, string> = {
   deprecated: 'var(--c-unknown-solid)',
 }
 
-/** States a user can act on from the grid (network/broadcast are structural). */
+/** States a user can act on from the grid (the others are structural or not ours). */
 export function isActionableSlot(status: SlotStatus): boolean {
-  return status !== 'network' && status !== 'broadcast'
+  return status !== 'network' && status !== 'broadcast' && status !== 'not_ours'
 }
