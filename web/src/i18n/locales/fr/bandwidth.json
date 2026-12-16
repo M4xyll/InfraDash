@@ -6,7 +6,9 @@
   },
   "live": {
     "title": "Trafic en direct",
-    "description": "Total de tous les serveurs, mis à jour toutes les 5 secondes.",
+    "description_one": "Total de tous les serveurs, mis à jour chaque seconde.",
+    "description_other": "Total de tous les serveurs, mis à jour toutes les {{count}} secondes.",
+    "descriptionMs": "Total de tous les serveurs, mis à jour toutes les {{ms}} ms.",
     "live": "En direct",
     "reconnecting": "Reconnexion",
     "inbound": "Entrant",

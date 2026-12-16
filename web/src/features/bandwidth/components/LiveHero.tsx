@@ -1,6 +1,7 @@
 import { Radio } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
+import { usePublicSettings } from '@/api/hooks/usePublicSettings'
 import type { BandwidthSummary } from '@/api/types'
 import { Card, CardBody, CardHeader } from '@/components/ui/Card'
 import { useBandwidthTotal } from '@/lib/realtime'
@@ -17,6 +18,8 @@ export interface LiveHeroProps {
   warnAt: number
 }
 
+const DEFAULT_UPDATE_MS = 5_000
+
 /**
  * Fleet traffic right now: inbound and outbound against the capacity, and
  * a rolling 10-minute chart seeded from the last hour of history.
@@ -26,7 +29,14 @@ export function LiveHero({ summary, summaryLoading, warnAt }: LiveHeroProps) {
   const live = useBandwidthTotal()
   const seed = useBandwidthHistory(null, '1h')
   const points = useRollingBandwidth(live, seed.data?.points)
-  // The summary seeds the first render; live values replace it every 5 s.
+  const { data: publicSettings } = usePublicSettings()
+  const updateMs = publicSettings?.['realtime.update_ms'] ?? DEFAULT_UPDATE_MS
+  const description =
+    updateMs < 1_000
+      ? t('live.descriptionMs', { ms: updateMs })
+      : t('live.description', { count: updateMs / 1_000 })
+  // The summary seeds the first render; live values replace it at the
+  // configured cadence.
   const total = live ?? summary?.total ?? null
   const updatedAt = live?.ts ?? summary?.ts
   const loading = !live && summaryLoading
@@ -35,7 +45,7 @@ export function LiveHero({ summary, summaryLoading, warnAt }: LiveHeroProps) {
       <CardHeader
         icon={<Radio />}
         title={t('live.title')}
-        description={t('live.description')}
+        description={description}
         actions={<LiveIndicator updatedAt={updatedAt} />}
       />
       <CardBody className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">

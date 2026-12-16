@@ -6,7 +6,9 @@
   },
   "live": {
     "title": "Live traffic",
-    "description": "Total of all servers, updated every 5 seconds.",
+    "description_one": "Total of all servers, updated every second.",
+    "description_other": "Total of all servers, updated every {{count}} seconds.",
+    "descriptionMs": "Total of all servers, updated every {{ms}} ms.",
     "live": "Live",
     "reconnecting": "Reconnecting",
     "inbound": "Inbound",

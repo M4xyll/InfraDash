@@ -11,6 +11,24 @@ application; 3.0.0 replaces them with a single Go server, Go agents and a React 
 
 ## [Unreleased]
 
+## [3.3.1] - 2026-12-16
+
+### Fixed
+
+- The "Live traffic" panel of the bandwidth page no longer hardcodes its
+  "updated every 5 seconds" description: it now reflects the configured
+  `realtime.update_ms` setting ("every second", "every 3 seconds", "every
+  500 ms", …), in English and French.
+
+### Notes
+
+- `realtime.update_ms` sets how often the server pushes live values to open
+  dashboards. Per-machine live metrics (`metrics.live`) can only change as
+  often as the agents report, though: an agent reporting every 5 s limits the
+  effective cadence of its own values to 5 s, whatever the setting. The fleet
+  bandwidth total (`bandwidth.total`) is computed server-side and follows the
+  setting exactly.
+
 ## [3.3.0] - 2026-12-16
 
 ### Added
@@ -355,7 +373,8 @@ First public release, under the GPL 3.0 license.
   Query for data fetching.
 - **Stack**: Next.js 14, TypeScript, Prisma, PostgreSQL 16, Express backend.
 
-[Unreleased]: https://github.com/M4xyll/InfraDash/compare/v3.3.0...HEAD
+[Unreleased]: https://github.com/M4xyll/InfraDash/compare/v3.3.1...HEAD
+[3.3.1]: https://github.com/M4xyll/InfraDash/compare/v3.3.0...v3.3.1
 [3.3.0]: https://github.com/M4xyll/InfraDash/compare/v3.2.1...v3.3.0
 [3.2.1]: https://github.com/M4xyll/InfraDash/compare/v3.2.0...v3.2.1
 [3.2.0]: https://github.com/M4xyll/InfraDash/compare/v3.1.0...v3.2.0
