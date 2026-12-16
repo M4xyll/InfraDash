@@ -76,7 +76,8 @@ func (m *Module) validateTokenRequest(ctx context.Context, in *createTokenReques
 		v.Check(row.ParentAssetID == nil, "parent_asset_id", "must be empty when asset_id is set")
 		v.Check(row.LocationID == nil, "location_id", "must be empty when asset_id is set")
 	case row.AssetKind == "vm":
-		v.Check(row.ParentAssetID != nil, "parent_asset_id", "is required when asset_kind is vm")
+		// Optional: a VM hosted at an external provider has no host server
+		// inside InfraDash. When set it must reference a server (below).
 	default:
 		v.Check(row.ParentAssetID == nil, "parent_asset_id", "is only allowed when asset_kind is vm")
 	}

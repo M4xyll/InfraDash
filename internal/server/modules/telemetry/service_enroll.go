@@ -285,17 +285,16 @@ func createEnrollAsset(ctx context.Context, tx pgx.Tx, tok *enrollTokenRow, in *
 		OS: in.Platform, CPUModel: in.CPUModel,
 	}
 	if tok.AssetKind == "vm" {
-		if tok.ParentAssetID == nil {
-			return enrollAsset{}, errOrphanVMToken
+		if tok.ParentAssetID != nil {
+			kind, err := assetKind(ctx, tx, *tok.ParentAssetID)
+			if err != nil {
+				return enrollAsset{}, err
+			}
+			if kind != "server" {
+				return enrollAsset{}, errOrphanVMToken
+			}
+			row.ParentID = tok.ParentAssetID
 		}
-		kind, err := assetKind(ctx, tx, *tok.ParentAssetID)
-		if err != nil {
-			return enrollAsset{}, err
-		}
-		if kind != "server" {
-			return enrollAsset{}, errOrphanVMToken
-		}
-		row.ParentID = tok.ParentAssetID
 		row.Subtype = "vm"
 		if in.Virtual == "lxc" {
 			row.Subtype = "lxc"

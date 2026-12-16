@@ -57,20 +57,15 @@ describe('wizard state machine', () => {
     expect(state.enrolled?.assetName).toBe('web-01')
   })
 
-  it('requires a host for a new VM and an asset for an existing machine', () => {
+  it('lets a new VM be standalone and requires an asset for an existing machine', () => {
     let state = run({ type: 'update', patch: { mode: 'new_vm' } })
-    expect(targetError(state.draft)).toBe('agents:wizard.target.parentRequired')
-    expect(canAdvance(state)).toBe(false)
-    expect(wizardReducer(state, { type: 'next' }).step).toBe('target')
-
-    state = wizardReducer(state, {
-      type: 'update',
-      patch: { parent: { id: 'h1', name: 'pve-1', kind: 'server' } },
-    })
+    expect(targetError(state.draft)).toBeNull()
     expect(wizardReducer(state, { type: 'next' }).step).toBe('options')
 
     state = wizardReducer(state, { type: 'update', patch: { mode: 'existing' } })
     expect(targetError(state.draft)).toBe('agents:wizard.target.assetRequired')
+    expect(canAdvance(state)).toBe(false)
+    expect(wizardReducer(state, { type: 'next' }).step).toBe('target')
   })
 
   it('goes back from options and from waiting, never from install', () => {

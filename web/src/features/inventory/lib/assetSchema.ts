@@ -11,8 +11,9 @@ const MAX_COST = 21_474_836.47
 
 /**
  * Asset create/edit form. Mirrors the server rules of docs/api.md §3:
- * server ⇒ no parent; vm ⇒ parent is a server; container ⇒ parent is a
- * server or a VM; name 1–128; tags ≤ 32; attributes ≤ 50; http(s) URL.
+ * server ⇒ no parent; vm ⇒ parent is a server, or no parent (external VPS);
+ * container ⇒ parent is a server or a VM (required); name 1–128; tags ≤ 32;
+ * attributes ≤ 50; http(s) URL.
  * `parent_kind` is UI state (kind of the picked parent), never sent.
  * `monthly_cost` is entered in currency units and sent as cents.
  */
@@ -51,13 +52,13 @@ export const assetFormSchema = z
           message: 'inventory:validation.serverNoParent',
         })
       }
-    } else if (!v.parent_id) {
+    } else if (v.kind === 'container' && !v.parent_id) {
       ctx.addIssue({
         code: 'custom',
         path: ['parent_id'],
-        message: `inventory:validation.parentRequired.${v.kind}`,
+        message: 'inventory:validation.parentRequired.container',
       })
-    } else if (v.parent_kind && !PARENT_KINDS[v.kind].includes(v.parent_kind)) {
+    } else if (v.parent_id && v.parent_kind && !PARENT_KINDS[v.kind].includes(v.parent_kind)) {
       ctx.addIssue({
         code: 'custom',
         path: ['parent_id'],
@@ -200,6 +201,9 @@ export function toCreateRequest(v: AssetFormValues): CreateAssetRequest {
     body.hypervisor = v.hypervisor
   } else {
     body.parent_id = v.parent_id
+    // A standalone VM (no host, external VPS) owns its location; with a
+    // host the location is inherited and the server rejects an explicit one.
+    if (v.kind === 'vm' && !v.parent_id) body.location_id = v.location_id
   }
   if (v.kind === 'container') body.image = v.image
   return body

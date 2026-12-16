@@ -256,6 +256,27 @@ func TestEnrollVMToken(t *testing.T) {
 	}
 }
 
+func TestEnrollStandaloneVMToken(t *testing.T) {
+	h := newHarness(t)
+	var loc string
+	h.scalar(&loc, `INSERT INTO locations (name) VALUES ('DC1') RETURNING id`)
+
+	tok := h.createToken(map[string]any{"asset_kind": "vm", "location_id": loc})
+	if tok.Token.ParentAsset != nil {
+		t.Fatalf("token %+v", tok.Token)
+	}
+	req := enrollRequest(tok.Secret, "ct-1")
+	out := h.enroll(req, "")
+	var kind, subtype, parent, gotLoc string
+	h.scalar(&kind, `SELECT kind FROM assets WHERE id = $1`, out.AssetID)
+	h.scalar(&subtype, `SELECT subtype FROM assets WHERE id = $1`, out.AssetID)
+	h.scalar(&parent, `SELECT coalesce(parent_id::text, '') FROM assets WHERE id = $1`, out.AssetID)
+	h.scalar(&gotLoc, `SELECT location_id::text FROM assets WHERE id = $1`, out.AssetID)
+	if kind != "vm" || subtype != "vm" || parent != "" || gotLoc != loc {
+		t.Fatalf("standalone vm asset %s/%s parent %q loc %s", kind, subtype, parent, gotLoc)
+	}
+}
+
 func TestEnrollRateLimit(t *testing.T) {
 	h := newHarness(t)
 	body := enrollRequest(protocol.EnrollmentTokenPrefix+strings.Repeat("z", 40), "x")

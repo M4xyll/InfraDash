@@ -187,9 +187,7 @@ func checkPlacement(v *httpx.Validator, kind string, hasParent bool, parentKind 
 	case kindServer:
 		v.Check(!hasParent, "parent_id", "must be empty: a server cannot have a parent")
 	case kindVM:
-		if !hasParent {
-			v.Add("parent_id", "is required: a vm must run on a server")
-		} else {
+		if hasParent {
 			v.Check(parentKind == kindServer, "parent_id", "must be a server")
 		}
 	case kindContainer:

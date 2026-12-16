@@ -11,7 +11,9 @@ export function TargetSummary({ draft }: { draft: WizardDraft }) {
   const Icon = ICONS[draft.mode]
   const text =
     draft.mode === 'new_vm'
-      ? t('wizard.summary.new_vm', { host: draft.parent?.name ?? '' })
+      ? draft.parent
+        ? t('wizard.summary.new_vm', { host: draft.parent.name })
+        : t('wizard.summary.new_vm_standalone')
       : draft.mode === 'existing'
         ? t('wizard.summary.existing', { asset: draft.asset?.name ?? '' })
         : t('wizard.summary.new_server')

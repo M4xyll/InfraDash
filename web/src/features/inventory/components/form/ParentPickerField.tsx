@@ -11,7 +11,7 @@ import type { AssetFormInput } from '../../lib/assetSchema'
 import { PARENT_KINDS } from '../../lib/kinds'
 
 export interface ParentPickerFieldProps {
-  /** Kind of the asset being edited (vm: servers; container: servers or VMs). */
+  /** Kind of the asset being edited (vm: servers, optional; container: servers or VMs, required). */
   kind: Exclude<AssetKind, 'server'>
   /** Known label of the current parent. */
   selected?: AssetRef | null
@@ -40,7 +40,7 @@ export function ParentPickerField({
       label={t(`form.parent.${kind}`)}
       description={description}
       error={fieldErrorMessage(fieldState.error)}
-      required
+      required={kind === 'container'}
       disabled={disabled}
       className="sm:col-span-2"
     >
@@ -56,7 +56,7 @@ export function ParentPickerField({
         excludeId={excludeId}
         selected={selected?.id === field.value ? selected : null}
         placeholder={t(`form.parent.placeholder.${kind}`)}
-        clearable={false}
+        clearable={kind === 'vm'}
         disabled={disabled}
       />
     </Field>

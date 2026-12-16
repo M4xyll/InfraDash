@@ -115,7 +115,7 @@ func TestCheckPlacement(t *testing.T) {
 	}{
 		{kindServer, false, "", true},
 		{kindServer, true, kindServer, false},
-		{kindVM, false, "", false},
+		{kindVM, false, "", true}, // standalone VM (external VPS)
 		{kindVM, true, kindServer, true},
 		{kindVM, true, kindVM, false},
 		{kindVM, true, kindContainer, false},

@@ -175,10 +175,9 @@ func TestEnrollmentTokensAPI(t *testing.T) {
 
 	invalid := []map[string]any{
 		{"asset_kind": "container"},
-		{"asset_kind": "vm"},                                    // vm without parent
-		{"asset_kind": "vm", "parent_asset_id": vm},             // parent must be a server
-		{"parent_asset_id": server},                             // parent only for vm
-		{"asset_id": server, "parent_asset_id": server},         // binding + parent
+		{"asset_kind": "vm", "parent_asset_id": vm},      // parent must be a server
+		{"parent_asset_id": server},                      // parent only for vm
+		{"asset_id": server, "parent_asset_id": server},  // binding + parent
 		{"asset_id": "00000000-0000-4000-8000-000000000000"},    // unknown asset
 		{"location_id": "00000000-0000-4000-8000-000000000000"}, // unknown location
 		{"asset_id": "nope"},
@@ -191,6 +190,15 @@ func TestEnrollmentTokensAPI(t *testing.T) {
 		}
 	}
 	vmTok := h.createToken(map[string]any{"asset_kind": "vm", "parent_asset_id": server, "asset_id": nil})
+	if vmTok.Token.ParentAsset == nil || vmTok.Token.ParentAsset.ID != server {
+		t.Fatalf("vm token parent: %+v", vmTok.Token)
+	}
+	// A standalone VM (external VPS) enrols without a host server.
+	standalone := h.createToken(map[string]any{"asset_kind": "vm", "asset_id": nil})
+	if standalone.Token.AssetKind != "vm" || standalone.Token.ParentAsset != nil {
+		t.Fatalf("standalone vm token: %+v", standalone.Token)
+	}
+	h.exec(`UPDATE agent_enrollment_tokens SET expires_at = now() - interval '1 minute' WHERE id = $1`, standalone.Token.ID)
 	bound := h.createToken(map[string]any{"asset_id": vm, "asset_kind": "server"})
 	if bound.Token.AssetKind != "vm" || bound.Token.Asset == nil || bound.Token.Asset.Name != "vm" {
 		t.Fatalf("bound token takes the asset kind: %+v", bound.Token)
@@ -214,7 +222,7 @@ func TestEnrollmentTokensAPI(t *testing.T) {
 	for _, it := range items.Items {
 		states[it.ID] = it.State
 	}
-	if len(states) != 3 || states[vmTok.Token.ID] != "expired" || states[bound.Token.ID] != "revoked" || states[tk.ID] != "active" {
+	if len(states) != 4 || states[vmTok.Token.ID] != "expired" || states[standalone.Token.ID] != "expired" || states[bound.Token.ID] != "revoked" || states[tk.ID] != "active" {
 		t.Fatalf("states %v", states)
 	}
 	if n := authtest.CountAudit(t, h.pool, "agent.enrollment_token.revoke", true); n != 1 {

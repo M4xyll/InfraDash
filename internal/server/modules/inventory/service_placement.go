@@ -17,8 +17,9 @@ type placementRequest struct {
 }
 
 // placeAsset validates the parent of f and settles its location: a server
-// keeps the requested location (which must exist); a VM or container always
-// takes its root server's location, so asking for another one is an error.
+// (or a standalone VM without parent) keeps the requested location (which
+// must exist); a child with a parent always takes its root server's
+// location, so asking for another one is an error.
 // It must run inside the write transaction (it locks the parent chain).
 func placeAsset(ctx context.Context, tx pgx.Tx, f *assetFields, req placementRequest) error {
 	v := httpx.NewValidator()
@@ -29,7 +30,10 @@ func placeAsset(ctx context.Context, tx pgx.Tx, f *assetFields, req placementReq
 		if err := v.Err(); err != nil {
 			return err
 		}
-		if f.Kind == kindServer && req.LocationChanged && f.LocationID != nil {
+		// Containers always have a parent (checkPlacement above fails
+		// otherwise), so this is a server or a standalone VM: its location
+		// is its own and must exist.
+		if req.LocationChanged && f.LocationID != nil {
 			ok, err := locationExists(ctx, tx, *f.LocationID)
 			if err != nil {
 				return err

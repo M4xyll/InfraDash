@@ -86,7 +86,7 @@ export function initialWizardState(): WizardState {
 
 /** i18n key of what blocks the target step, or null when it is complete. */
 export function targetError(draft: WizardDraft): string | null {
-  if (draft.mode === 'new_vm' && !draft.parent) return 'agents:wizard.target.parentRequired'
+  // A new VM may be standalone (external VPS): no host required.
   if (draft.mode === 'existing' && !draft.asset) return 'agents:wizard.target.assetRequired'
   return null
 }

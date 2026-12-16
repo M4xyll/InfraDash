@@ -196,11 +196,12 @@
     "none": "Non renseigné",
     "location": "Site",
     "locationHint": "Les VM et conteneurs de ce serveur en héritent.",
+    "standaloneLocationHint": "Affichée dans l’arbre sous ce site (aucun hôte sélectionné).",
     "parent": {
-      "vm": "Serveur hôte",
+      "vm": "Serveur hôte (optionnel)",
       "container": "Hôte",
       "placeholder": {
-        "vm": "Choisir un serveur",
+        "vm": "Choisir un serveur, ou laisser vide pour un VPS externe",
         "container": "Choisir un serveur ou une VM"
       }
     },
@@ -245,7 +246,6 @@
   "validation": {
     "serverNoParent": "Un serveur ne peut pas avoir d’hôte.",
     "parentRequired": {
-      "vm": "Choisissez le serveur qui héberge cette VM.",
       "container": "Choisissez le serveur ou la VM qui exécute ce conteneur."
     },
     "parentKind": {

@@ -29,10 +29,8 @@ describe('assetFormSchema kind/parent rules', () => {
     expect(issues(input)).toEqual(['parent_id:inventory:validation.serverNoParent'])
   })
 
-  it('requires a parent for VMs and containers', () => {
-    expect(issues({ ...emptyAssetForm('vm'), name: 'vm' })).toEqual([
-      'parent_id:inventory:validation.parentRequired.vm',
-    ])
+  it('lets VMs be standalone (external VPS) but requires a parent for containers', () => {
+    expect(issues({ ...emptyAssetForm('vm'), name: 'vm' })).toEqual([])
     expect(issues({ ...emptyAssetForm('container'), name: 'c' })).toEqual([
       'parent_id:inventory:validation.parentRequired.container',
     ])
@@ -109,6 +107,26 @@ describe('toCreateRequest', () => {
     expect(cbody.image).toBe('nginx:1.27')
     expect(cbody).not.toHaveProperty('location_id')
     expect(cbody).not.toHaveProperty('hypervisor')
+  })
+
+  it('sends the location of a standalone VM, not of a hosted one', () => {
+    const standalone = assetFormSchema.parse({
+      ...emptyAssetForm('vm'),
+      name: 'vps-01',
+      location_id: 'loc',
+    })
+    const sbody = toCreateRequest(standalone)
+    expect(sbody.parent_id).toBeNull()
+    expect(sbody.location_id).toBe('loc')
+
+    const hosted = assetFormSchema.parse({
+      ...emptyAssetForm('vm', { id: PARENT, kind: 'server' }),
+      name: 'web-01',
+      location_id: 'ignored',
+    })
+    const hbody = toCreateRequest(hosted)
+    expect(hbody.parent_id).toBe(PARENT)
+    expect(hbody).not.toHaveProperty('location_id')
   })
 
   it('converts the cost to cents and upper-cases the currency', () => {

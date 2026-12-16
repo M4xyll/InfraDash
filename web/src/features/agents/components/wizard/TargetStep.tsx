@@ -48,8 +48,7 @@ export function TargetStep({ draft, onChange, error }: TargetStepProps) {
         <Field
           label={t('wizard.target.parent')}
           description={t('wizard.target.parentHelp')}
-          error={draft.parent ? undefined : errorText}
-          required
+          error={errorText}
         >
           <AgentlessAssetPicker
             value={draft.parent}

@@ -11,6 +11,28 @@ application; 3.0.0 replaces them with a single Go server, Go agents and a React 
 
 ## [Unreleased]
 
+## [3.4.4] - 2026-12-16
+
+### Added
+
+- **Standalone VMs (external VPS)**: a VM no longer requires a host server.
+  A machine hosted at an external provider is created without a parent and
+  owns its location directly, instead of being forced under an inventorial
+  server it does not run on.
+  - API: `POST/PATCH /api/v1/assets` accept a VM with `parent_id` empty
+    (with its own `location_id`); a VM with a parent keeps the inherited
+    location rules, and clearing the parent of a hosted VM turns it into a
+    standalone one. Containers still require a host (a Docker container
+    always runs on something InfraDash knows).
+  - Enrollment tokens of kind `vm` accept `parent_asset_id` optionally: a
+    standalone VM enrols without a host server. The agent wizard's "new VM"
+    target no longer blocks on the host picker, and its summary says
+    "standalone VM" when no host is picked.
+  - The asset form shows the location picker for a VM as soon as no host is
+    selected, and the host picker of a VM is optional and clearable.
+  - Migration: `assets_child_has_parent` now requires a parent only for
+    containers.
+
 ## [3.4.3] - 2026-12-16
 
 ### Added
@@ -424,7 +446,8 @@ First public release, under the GPL 3.0 license.
   Query for data fetching.
 - **Stack**: Next.js 14, TypeScript, Prisma, PostgreSQL 16, Express backend.
 
-[Unreleased]: https://github.com/M4xyll/InfraDash/compare/v3.4.3...HEAD
+[Unreleased]: https://github.com/M4xyll/InfraDash/compare/v3.4.4...HEAD
+[3.4.4]: https://github.com/M4xyll/InfraDash/compare/v3.4.3...v3.4.4
 [3.4.3]: https://github.com/M4xyll/InfraDash/compare/v3.4.2...v3.4.3
 [3.4.2]: https://github.com/M4xyll/InfraDash/compare/v3.4.1...v3.4.2
 [3.4.1]: https://github.com/M4xyll/InfraDash/compare/v3.4.0...v3.4.1

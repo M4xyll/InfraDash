@@ -18,8 +18,8 @@ CREATE UNIQUE INDEX locations_name_key ON locations (lower(name));
 
 -- kind/parent rules (enforced in the inventory service):
 --   server    : parent_id IS NULL
---   vm        : parent is a server
---   container : parent is a server or a vm
+--   vm        : parent is a server, or no parent (external VPS)
+--   container : parent is a server or a vm (required)
 CREATE TABLE assets (
     id                      uuid PRIMARY KEY DEFAULT gen_random_uuid(),
     kind                    text NOT NULL CHECK (kind IN ('server', 'vm', 'container')),

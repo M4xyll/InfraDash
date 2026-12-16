@@ -23,7 +23,6 @@ func TestAssetPlacementRules(t *testing.T) {
 		field string
 	}{
 		{"server with parent", map[string]any{"kind": "server", "name": "x", "parent_id": srv.ID}, "parent_id"},
-		{"vm without parent", map[string]any{"kind": "vm", "name": "x"}, "parent_id"},
 		{"vm under vm", map[string]any{"kind": "vm", "name": "x", "parent_id": vm.ID}, "parent_id"},
 		{"container under container", map[string]any{"kind": "container", "name": "x", "parent_id": ct.ID}, "parent_id"},
 		{"unknown parent", map[string]any{"kind": "vm", "name": "x", "parent_id": "00000000-0000-4000-8000-000000000001"}, "parent_id"},
@@ -51,12 +50,20 @@ func TestAssetPlacementRules(t *testing.T) {
 	}
 	vm2 := h.createAsset(map[string]any{"kind": "vm", "name": "vm2", "parent_id": srv.ID})
 	h.patchAsset(vm.ID, map[string]any{"parent_id": vm2.ID}, http.StatusUnprocessableEntity)
-	h.patchAsset(vm.ID, map[string]any{"parent_id": nil}, http.StatusUnprocessableEntity)
+	// A standalone VM (external VPS) has no parent and owns its location;
+	// clearing the parent of a hosted VM turns it into one.
+	var loc string
+	h.scalar(&loc, `INSERT INTO locations (name) VALUES ('External') RETURNING id`)
+	vps := h.createAsset(map[string]any{"kind": "vm", "name": "vps", "subtype": "vm", "location_id": loc})
+	if vps.Parent != nil {
+		t.Fatal("standalone vm has a parent")
+	}
+	h.patchAsset(vm.ID, map[string]any{"parent_id": nil}, http.StatusOK)
 	h.patchAsset(srv.ID, map[string]any{"parent_id": vm.ID}, http.StatusUnprocessableEntity)
 	// A container may move from a VM to a server.
 	h.patchAsset(ct.ID, map[string]any{"parent_id": srv.ID}, http.StatusOK)
 
-	if authtest.CountAudit(t, h.pool, "asset.create", true) != 5 {
+	if authtest.CountAudit(t, h.pool, "asset.create", true) != 6 {
 		t.Fatal("asset.create not audited")
 	}
 }

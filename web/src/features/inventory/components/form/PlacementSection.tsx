@@ -10,7 +10,7 @@ import { FormSection } from './FormSection'
 import type { FieldLock } from './fieldLock'
 import { ParentPickerField } from './ParentPickerField'
 
-/** Location (servers) or host (VMs, containers, which inherit the host's location). */
+/** Location (servers, standalone VMs) or host (VMs with a host, containers). */
 export function PlacementSection({
   lock,
   selectedParent,
@@ -25,6 +25,7 @@ export function PlacementSection({
   const { t } = useTranslation('inventory')
   const { control } = useFormContext<AssetFormInput>()
   const kind = useWatch({ control, name: 'kind' })
+  const parentId = useWatch({ control, name: 'parent_id' })
   return (
     <FormSection title={t('form.sections.placement')}>
       {kind === 'server' ? (
@@ -36,13 +37,26 @@ export function PlacementSection({
           className="sm:col-span-2"
         />
       ) : (
-        <ParentPickerField
-          kind={kind}
-          selected={selectedParent}
-          excludeId={assetId}
-          disabled={lock.locked('parent_id')}
-          description={lock.hint('parent_id') ?? t('form.parentHint')}
-        />
+        <>
+          <ParentPickerField
+            kind={kind}
+            selected={selectedParent}
+            excludeId={assetId}
+            disabled={lock.locked('parent_id')}
+            description={lock.hint('parent_id') ?? t('form.parentHint')}
+          />
+          {/* A standalone VM has no host to inherit the location from: it
+              picks its own. Hidden as soon as a host is selected. */}
+          {kind === 'vm' && !parentId && (
+            <FormLocationPickerField<AssetFormInput>
+              name="location_id"
+              label={t('form.location')}
+              description={t('form.standaloneLocationHint')}
+              selected={selectedLocation}
+              className="sm:col-span-2"
+            />
+          )}
+        </>
       )}
     </FormSection>
   )

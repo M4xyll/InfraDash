@@ -298,9 +298,10 @@ interface TreeNode { id: uuid; kind: AssetKind; subtype: string; name: string; s
   `q` matches name/hostname/primary IP/tags. Unknown `sort` or malformed filters → `422`.
 * `POST /api/v1/assets` [assets:write] body = editable fields:
   `{ kind; subtype?; parent_id?; location_id?; name; hostname?; description?; tags?; provider?; os?; cpu_model?; cpu_cores?; memory_bytes?; disk_bytes?; bandwidth_capacity_mbps?; hypervisor?; image?; maintenance?; monthly_cost_cents?; currency?; management_url?; attributes? }`
-  Rules: server ⇒ no parent; vm ⇒ parent is a server; container ⇒ parent is server|vm;
-  children always inherit `location_id` from their root server (sending a different
-  non-null value → `422` on `location_id`); `name` 1–128;
+  Rules: server ⇒ no parent; vm ⇒ parent is a server, or no parent (standalone
+  VM such as an external VPS, which then owns its `location_id`); container ⇒ parent is
+  server|vm (required); children with a parent always inherit `location_id` from their
+  root server (sending a different non-null value → `422` on `location_id`); `name` 1–128;
   `tags` ≤ 32 × 1–48 chars `[a-z0-9._:-]` (lower-cased); `attributes` ≤ 50 keys;
   `management_url` must be http(s). → `201 AssetDetail`.
 * `GET /api/v1/assets/{id}` [assets:read] → `AssetDetail`
@@ -489,7 +490,8 @@ interface InstallCommands { command: string; premium_command: string; uninstall_
   `<server>` is `instance.public_url`, else `INFRADASH_PUBLIC_URL`, else the request's scheme and host;
   only shell-safe URLs are used, and when none is available the request fails with `409`.
   With `asset_id`, `asset_kind` comes from that asset and `parent_asset_id`/`location_id` must be
-  empty (422); `parent_asset_id` is only accepted with `asset_kind: 'vm'`. Empty-string ids count as absent.
+  empty (422); `parent_asset_id` is only accepted with `asset_kind: 'vm'` and is optional there
+  (a standalone VM — external VPS — enrolls without a host server). Empty-string ids count as absent.
 * `DELETE /api/v1/agents/enrollment-tokens/{id}` [agents:write] → `204` (revoke)
 
 ### Metrics & bandwidth

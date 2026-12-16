@@ -133,18 +133,17 @@
           "description": "Machine physique ou dédiée ; l'équipement est créé à l'inscription."
         },
         "new_vm": {
-          "label": "Une nouvelle VM sur un hôte",
-          "description": "L'équipement est créé comme VM sous le serveur choisi."
+          "label": "Une nouvelle VM",
+          "description": "L'équipement est créé comme VM, sous un hôte choisi ou autonome (VPS externe)."
         },
         "existing": {
           "label": "Un serveur ou une VM existants",
           "description": "Rattache l'agent à un équipement déjà présent dans l'inventaire."
         }
       },
-      "parent": "Serveur hôte",
-      "parentHelp": "Le serveur sur lequel tourne cette VM.",
-      "parentPlaceholder": "Choisir l'hôte",
-      "parentRequired": "Choisissez le serveur hôte de cette VM",
+      "parent": "Serveur hôte (optionnel)",
+      "parentHelp": "Le serveur sur lequel tourne cette VM. Laissez vide pour une VM hébergée chez un fournisseur externe.",
+      "parentPlaceholder": "Choisir l'hôte, ou laisser vide",
       "asset": "Équipement",
       "assetHelp": "Seuls les serveurs et VM sans agent actif sont proposés.",
       "assetPlaceholder": "Choisir un serveur ou une VM",
@@ -159,6 +158,7 @@
     "summary": {
       "new_server": "Inscrit comme nouveau serveur",
       "new_vm": "Inscrit comme nouvelle VM sur {{host}}",
+      "new_vm_standalone": "Inscrit comme VM autonome",
       "existing": "Rattaché à {{asset}}"
     },
     "options": {

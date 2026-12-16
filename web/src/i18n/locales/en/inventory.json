@@ -192,11 +192,12 @@
     "none": "Not set",
     "location": "Location",
     "locationHint": "VMs and containers of this server inherit it.",
+    "standaloneLocationHint": "Shown in the tree under this location (no host is selected).",
     "parent": {
-      "vm": "Host server",
+      "vm": "Host server (optional)",
       "container": "Host",
       "placeholder": {
-        "vm": "Select a server",
+        "vm": "Select a server, or leave empty for an external VPS",
         "container": "Select a server or a VM"
       }
     },
@@ -241,7 +242,6 @@
   "validation": {
     "serverNoParent": "A server cannot have a host.",
     "parentRequired": {
-      "vm": "Select the server hosting this VM.",
       "container": "Select the server or VM running this container."
     },
     "parentKind": {

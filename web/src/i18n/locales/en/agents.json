@@ -131,18 +131,17 @@
           "description": "Physical or dedicated machine; the asset is created on enrolment."
         },
         "new_vm": {
-          "label": "A new VM on a host",
-          "description": "The asset is created as a VM under the server you pick."
+          "label": "A new VM",
+          "description": "The asset is created as a VM, under a host you pick or standalone (external VPS)."
         },
         "existing": {
           "label": "An existing server or VM",
           "description": "Attach the agent to an asset already in the inventory."
         }
       },
-      "parent": "Host server",
-      "parentHelp": "The server this VM runs on.",
-      "parentPlaceholder": "Choose the host",
-      "parentRequired": "Choose the host server of this VM",
+      "parent": "Host server (optional)",
+      "parentHelp": "The server this VM runs on. Leave empty for a VM hosted at an external provider.",
+      "parentPlaceholder": "Choose the host, or leave empty",
       "asset": "Asset",
       "assetHelp": "Only servers and VMs without an active agent are listed.",
       "assetPlaceholder": "Choose a server or VM",
@@ -157,6 +156,7 @@
     "summary": {
       "new_server": "Enrols as a new server",
       "new_vm": "Enrols as a new VM on {{host}}",
+      "new_vm_standalone": "Enrols as a standalone VM",
       "existing": "Attaches to {{asset}}"
     },
     "options": {
