@@ -42,6 +42,9 @@ func (c *Collector) Live(ctx context.Context, t Toggles) *LiveSample {
 	if c.zfs != nil {
 		s.Capabilities = append(s.Capabilities, protocol.CapZFS)
 	}
+	if c.pbsDetected {
+		s.Capabilities = append(s.Capabilities, protocol.CapPBS)
+	}
 	slices.Sort(s.Capabilities)
 	return s
 }

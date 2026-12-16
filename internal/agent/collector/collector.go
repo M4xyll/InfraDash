@@ -56,6 +56,8 @@ type Collector struct {
 	proxmoxApplicable bool // the host is (or is declared to be) a PVE node
 
 	zfs *zfsCollector // nil: zpool or /dev/zfs not available
+
+	pbsDetected bool // the host is a Proxmox Backup Server (passive fact)
 }
 
 // New builds a collector from the agent configuration. No I/O is performed
@@ -78,6 +80,7 @@ func New(o Options) (*Collector, error) {
 		zfs: detectZFS(),
 	}
 	cfg := o.Config
+	c.pbsDetected = DetectPBS()
 	if cfg.Collectors.Docker {
 		c.docker = newDockerCollector(cfg.Collectors.DockerSocket, now)
 	} else {

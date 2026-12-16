@@ -90,6 +90,7 @@ type EnrollResponse struct {
 const (
 	CapDocker  = "docker"
 	CapProxmox = "proxmox"
+	CapPBS     = "pbs" // the host is a Proxmox Backup Server
 	CapZFS     = "zfs"
 )
 

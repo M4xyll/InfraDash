@@ -23,9 +23,20 @@ const (
 // pveConfigDir is the Proxmox cluster filesystem mount point.
 const pveConfigDir = "/etc/pve"
 
+// pbsConfigDir is the Proxmox Backup Server configuration directory.
+const pbsConfigDir = "/etc/proxmox-backup"
+
 // DetectProxmox reports whether this host is a Proxmox VE node.
 func DetectProxmox() bool {
 	info, err := os.Stat(pveConfigDir)
+	return err == nil && info.IsDir()
+}
+
+// DetectPBS reports whether this host is a Proxmox Backup Server. The
+// configuration directory exists on every PBS install and (unlike the
+// binaries) is not something a regular guest would have.
+func DetectPBS() bool {
+	info, err := os.Stat(pbsConfigDir)
 	return err == nil && info.IsDir()
 }
 

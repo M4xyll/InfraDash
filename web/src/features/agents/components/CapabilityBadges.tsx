@@ -1,4 +1,4 @@
-import { Container, HardDrive, Layers, Puzzle, type LucideIcon } from 'lucide-react'
+import { Container, DatabaseBackup, HardDrive, Layers, Puzzle, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { Badge } from '@/components/ui/Badge'
@@ -10,6 +10,7 @@ import { sortCapabilities } from '../lib/agentState'
 const ICONS: Record<string, LucideIcon> = {
   docker: Container,
   proxmox: Layers,
+  pbs: DatabaseBackup,
   zfs: HardDrive,
 }
 

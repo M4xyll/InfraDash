@@ -11,6 +11,18 @@ application; 3.0.0 replaces them with a single Go server, Go agents and a React 
 
 ## [Unreleased]
 
+## [3.4.3] - 2026-12-16
+
+### Added
+
+- **Proxmox Backup Server detection**: an agent running on a machine where
+  PBS is installed (`/etc/proxmox-backup` present) now advertises a `pbs`
+  capability, displayed as a "Proxmox Backup Server" badge next to the
+  other detected capabilities (Docker, Proxmox VE, ZFS) on the agent and
+  in the agent sheet. Detection is passive — no PBS collector, no API
+  calls; it rides along in the enrollment facts and every live report,
+  like the other capabilities.
+
 ## [3.4.2] - 2026-12-16
 
 ### Changed
@@ -412,7 +424,8 @@ First public release, under the GPL 3.0 license.
   Query for data fetching.
 - **Stack**: Next.js 14, TypeScript, Prisma, PostgreSQL 16, Express backend.
 
-[Unreleased]: https://github.com/M4xyll/InfraDash/compare/v3.4.2...HEAD
+[Unreleased]: https://github.com/M4xyll/InfraDash/compare/v3.4.3...HEAD
+[3.4.3]: https://github.com/M4xyll/InfraDash/compare/v3.4.2...v3.4.3
 [3.4.2]: https://github.com/M4xyll/InfraDash/compare/v3.4.1...v3.4.2
 [3.4.1]: https://github.com/M4xyll/InfraDash/compare/v3.4.0...v3.4.1
 [3.4.0]: https://github.com/M4xyll/InfraDash/compare/v3.3.1...v3.4.0

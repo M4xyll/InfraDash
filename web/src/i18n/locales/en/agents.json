@@ -12,6 +12,7 @@
   "capabilities": {
     "docker": "Docker",
     "proxmox": "Proxmox VE",
+    "pbs": "Proxmox Backup Server",
     "zfs": "ZFS"
   },
   "filters": {
