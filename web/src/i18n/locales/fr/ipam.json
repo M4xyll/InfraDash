@@ -217,7 +217,11 @@
       "primaryNeedsAsset": "Seule une adresse liée à une ressource peut être principale",
       "mac": "Saisissez une adresse MAC comme 00:1a:2b:3c:4d:5e",
       "dnsName": "Saisissez un nom DNS valide"
-    }
+    },
+    "overrideNotice": "Cette adresse est en dehors des plages attribuées de son sous-réseau, elle est donc marquée « pas à nous ». Ne l'enregistrez que si elle vous appartient vraiment.",
+    "overrideTitle": "Enregistrer une adresse « pas à nous » ?",
+    "overrideBody": "{{address}} est en dehors des plages attribuées de son sous-réseau. L'enregistrer comme à vous quand même ?",
+    "overrideConfirm": "Enregistrer quand même"
   },
   "release": {
     "title": "Libérer {{address}} ?",
@@ -303,7 +307,9 @@
       "assigned": "Attribuée.",
       "reserved": "Réservée.",
       "dhcp": "Fait partie d'une plage DHCP.",
-      "deprecated": "Obsolète."
+      "deprecated": "Obsolète.",
+      "assignAnyway": "Attribuer quand même",
+      "not_ours": "Pas à nous : en dehors des plages attribuées de ce sous-réseau. Elle peut quand même être enregistrée à la main."
     }
   },
   "v6": {

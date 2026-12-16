@@ -11,6 +11,24 @@ application; 3.0.0 replaces them with a single Go server, Go agents and a React 
 
 ## [Unreleased]
 
+## [3.4.0] - 2026-12-16
+
+### Added
+
+- **Manual override of "not ours" addresses** (IPAM): a free `not_ours` slot is
+  now actionable from the subnet grid ("Assign anyway"). Recording the address
+  — or moving an address to another `not_ours` slot — requires an explicit
+  confirmation dialog, and the write is audited (`override_owned` in the audit
+  metadata). This covers blocks where you only own isolated addresses that
+  cannot be expressed as owned ranges.
+  - API: `POST /api/v1/ipam/addresses` and `PATCH /api/v1/ipam/addresses/{id}`
+    accept `override_owned: true`; without it the 422 guard applies as before.
+  - The guard only gates a change of address: a row that already lives outside
+    the owned ranges (discovery, or an override at creation) stays editable in
+    place without the flag, including converting a discovered row to manual.
+  - The details panel of a `not_ours` slot now has a description instead of
+    the raw i18n key.
+
 ## [3.3.1] - 2026-12-16
 
 ### Fixed
@@ -373,7 +391,8 @@ First public release, under the GPL 3.0 license.
   Query for data fetching.
 - **Stack**: Next.js 14, TypeScript, Prisma, PostgreSQL 16, Express backend.
 
-[Unreleased]: https://github.com/M4xyll/InfraDash/compare/v3.3.1...HEAD
+[Unreleased]: https://github.com/M4xyll/InfraDash/compare/v3.4.0...HEAD
+[3.4.0]: https://github.com/M4xyll/InfraDash/compare/v3.3.1...v3.4.0
 [3.3.1]: https://github.com/M4xyll/InfraDash/compare/v3.3.0...v3.3.1
 [3.3.0]: https://github.com/M4xyll/InfraDash/compare/v3.2.1...v3.3.0
 [3.2.1]: https://github.com/M4xyll/InfraDash/compare/v3.2.0...v3.2.1

@@ -67,7 +67,7 @@ func (m *Module) createAddress(ctx context.Context, in *addressCreateRequest) (I
 		if err != nil {
 			return err
 		}
-		if err := m.checkOwnedRange(ctx, tx, subnetID, f.Address); err != nil {
+		if err := m.checkOwnedRange(ctx, tx, subnetID, f.Address, in.OverrideOwned); err != nil {
 			return err
 		}
 		if unset, err = claimPrimary(ctx, tx, f, ""); err != nil {
@@ -85,7 +85,7 @@ func (m *Module) createAddress(ctx context.Context, in *addressCreateRequest) (I
 	if err != nil {
 		return IPAddress{}, err
 	}
-	m.auditAddress(ctx, "ipam.address.create", id, addressAuditMeta(f, nil, unset))
+	m.auditAddress(ctx, "ipam.address.create", id, addressAuditMeta(f, nil, unset, in.OverrideOwned))
 	return getAddress(ctx, m.pool, id)
 }
 
@@ -123,9 +123,10 @@ func sameID(a, b *string) bool { return (a == nil && b == nil) || (a != nil && b
 // rules on discovered rows). The subnet link is re-detected.
 func (m *Module) updateAddress(ctx context.Context, id string, in *addressPatchRequest) (IPAddress, error) {
 	var (
-		f       addressFields
-		changed []string
-		unset   []string
+		f        addressFields
+		changed  []string
+		unset    []string
+		override = in.OverrideOwned != nil && *in.OverrideOwned
 	)
 	err := db.WithTx(ctx, m.pool, func(tx pgx.Tx) error {
 		if err := lockLinksShared(ctx, tx); err != nil {
@@ -163,8 +164,13 @@ func (m *Module) updateAddress(ctx context.Context, id string, in *addressPatchR
 		if err != nil {
 			return err
 		}
-		if err := m.checkOwnedRange(ctx, tx, subnetID, f.Address); err != nil {
-			return err
+		// The guard only gates a change of address: a row that already lives
+		// outside the owned ranges (discovery, or an override at creation)
+		// stays editable in place. override_owned accepts a move there.
+		if in.Address != nil {
+			if err := m.checkOwnedRange(ctx, tx, subnetID, f.Address, override); err != nil {
+				return err
+			}
 		}
 		if f.IsPrimary && f.AssetID != nil {
 			// The prediction above locked this asset; unset its other primary.
@@ -177,15 +183,16 @@ func (m *Module) updateAddress(ctx context.Context, id string, in *addressPatchR
 	if err != nil {
 		return IPAddress{}, err
 	}
-	m.auditAddress(ctx, "ipam.address.update", id, addressAuditMeta(f, changed, unset))
+	m.auditAddress(ctx, "ipam.address.update", id, addressAuditMeta(f, changed, unset, override))
 	return getAddress(ctx, m.pool, id)
 }
 
 // checkOwnedRange rejects (422) a manual address that belongs to a subnet
 // owning ranges but falls outside all of them: such slots are "not ours",
-// only discovery may record rows there (reality over configuration).
-func (m *Module) checkOwnedRange(ctx context.Context, q db.Querier, subnetID *string, address string) error {
-	if subnetID == nil {
+// only discovery may record rows there (reality over configuration). The
+// caller may override the check with an explicit, confirmed flag.
+func (m *Module) checkOwnedRange(ctx context.Context, q db.Querier, subnetID *string, address string, override bool) error {
+	if override || subnetID == nil {
 		return nil
 	}
 	owned, err := m.ownedRanges(ctx, q, *subnetID)
@@ -226,7 +233,7 @@ func (m *Module) deleteAddress(ctx context.Context, id string) error {
 }
 
 // addressAuditMeta describes an address write for the audit log.
-func addressAuditMeta(f addressFields, changed, unset []string) map[string]any {
+func addressAuditMeta(f addressFields, changed, unset []string, overrideOwned bool) map[string]any {
 	meta := map[string]any{"address": f.Address, "status": f.Status}
 	if f.AssetID != nil {
 		meta["asset_id"] = *f.AssetID
@@ -236,6 +243,9 @@ func addressAuditMeta(f addressFields, changed, unset []string) map[string]any {
 	}
 	if len(unset) > 0 {
 		meta["unset_primary_ids"] = unset
+	}
+	if overrideOwned {
+		meta["override_owned"] = true
 	}
 	return meta
 }

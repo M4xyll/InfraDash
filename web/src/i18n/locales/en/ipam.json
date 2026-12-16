@@ -213,7 +213,11 @@
       "primaryNeedsAsset": "Only an address linked to an asset can be primary",
       "mac": "Enter a MAC address like 00:1a:2b:3c:4d:5e",
       "dnsName": "Enter a valid DNS name"
-    }
+    },
+    "overrideNotice": "This address is outside the owned ranges of its subnet, so it is marked \"not ours\". Record it only if it really is ours.",
+    "overrideTitle": "Record a \"not ours\" address?",
+    "overrideBody": "{{address}} is outside the owned ranges of its subnet. Record it as ours anyway?",
+    "overrideConfirm": "Record anyway"
   },
   "release": {
     "title": "Release {{address}}?",
@@ -298,7 +302,9 @@
       "assigned": "Assigned.",
       "reserved": "Reserved.",
       "dhcp": "Part of a DHCP pool.",
-      "deprecated": "Deprecated."
+      "deprecated": "Deprecated.",
+      "assignAnyway": "Assign anyway",
+      "not_ours": "Not ours: outside the owned ranges of this subnet. It can still be recorded by hand."
     }
   },
   "v6": {

@@ -100,7 +100,14 @@ export function SubnetAddressMap({ subnet, info, canWrite, reveal }: SubnetAddre
     (slot: SubnetSlot, status: IPStatus) =>
       setEditor({
         open: true,
-        target: { mode: 'create', address: slot.address, status, lockAddress: true },
+        target: {
+          mode: 'create',
+          address: slot.address,
+          status,
+          lockAddress: true,
+          // A "not ours" slot goes through the explicit override flow.
+          overrideOwned: slot.status === 'not_ours',
+        },
       }),
     [setEditor],
   )

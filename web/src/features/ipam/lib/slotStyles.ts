@@ -52,7 +52,10 @@ export const SEGMENT_STROKES: Record<UsageSegmentKey, string> = {
   deprecated: 'var(--c-unknown-solid)',
 }
 
-/** States a user can act on from the grid (the others are structural or not ours). */
+/**
+ * States a user can act on from the grid (the others are structural). A
+ * "not ours" slot is actionable through the explicit override flow.
+ */
 export function isActionableSlot(status: SlotStatus): boolean {
-  return status !== 'network' && status !== 'broadcast' && status !== 'not_ours'
+  return status !== 'network' && status !== 'broadcast'
 }

@@ -173,6 +173,11 @@ export interface CreateAddressRequest {
   mac?: string
   description?: string
   reserved_until?: Timestamp | null
+  /**
+   * Record the address even though it is outside the owned ranges of its
+   * subnet ("not ours"): a deliberate, confirmed exception.
+   */
+  override_owned?: boolean
 }
 
 /**

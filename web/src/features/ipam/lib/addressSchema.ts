@@ -93,7 +93,10 @@ export function addressDefaults(
 }
 
 /** `POST /ipam/addresses` body. */
-export function toCreateAddressRequest(values: AddressFormValues): CreateAddressRequest {
+export function toCreateAddressRequest(
+  values: AddressFormValues,
+  overrideOwned = false,
+): CreateAddressRequest {
   return {
     address: values.address,
     status: values.status,
@@ -105,6 +108,8 @@ export function toCreateAddressRequest(values: AddressFormValues): CreateAddress
     description: values.description,
     // Only reservations expire: drop a stale value when the status changed.
     reserved_until: values.status === 'reserved' ? fromLocalInput(values.reserved_until) : null,
+    // Only sent when the user confirmed recording a "not ours" address.
+    override_owned: overrideOwned || undefined,
   }
 }
 

@@ -62,7 +62,7 @@ func (m *Module) allocate(ctx context.Context, subnetID string, in *allocateRequ
 	if err != nil {
 		return IPAddress{}, err
 	}
-	meta := addressAuditMeta(f, nil, unset)
+	meta := addressAuditMeta(f, nil, unset, false)
 	meta["allocated_from"] = cidr
 	m.auditAddress(ctx, "ipam.address.allocate", id, meta)
 	return getAddress(ctx, m.pool, id)

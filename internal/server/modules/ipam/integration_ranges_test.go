@@ -79,6 +79,30 @@ func TestSubnetRanges(t *testing.T) {
 	a.Do(http.MethodPost, "/api/v1/ipam/addresses", map[string]any{"address": "10.30.0.12", "status": "reserved"}).
 		Expect(t, http.StatusCreated)
 
+	// The rejection is overridable with an explicit, confirmed flag: a block
+	// where we own a single isolated address cannot be expressed as a range
+	// need, but the address can be recorded by hand.
+	var orphan ipam.IPAddress
+	a.Do(http.MethodPost, "/api/v1/ipam/addresses", map[string]any{
+		"address": "10.30.0.5", "status": "reserved", "override_owned": true,
+	}).Expect(t, http.StatusCreated).JSON(t, &orphan)
+	if orphan.Address != "10.30.0.5" || orphan.Status != "reserved" {
+		t.Fatalf("override create = %+v", orphan)
+	}
+	// The row stays editable in place without the flag...
+	a.Do(http.MethodPatch, "/api/v1/ipam/addresses/"+orphan.ID, map[string]any{"description": "single ip"}).
+		Expect(t, http.StatusOK)
+	// ...but moving it to another "not ours" address needs the flag again.
+	a.Do(http.MethodPatch, "/api/v1/ipam/addresses/"+orphan.ID, map[string]any{"address": "10.30.0.6"}).
+		Expect(t, http.StatusUnprocessableEntity)
+	var moved ipam.IPAddress
+	a.Do(http.MethodPatch, "/api/v1/ipam/addresses/"+orphan.ID, map[string]any{"address": "10.30.0.6", "override_owned": true}).
+		Expect(t, http.StatusOK).JSON(t, &moved)
+	if moved.Address != "10.30.0.6" {
+		t.Fatalf("override move = %+v", moved)
+	}
+	a.Do(http.MethodDelete, "/api/v1/ipam/addresses/"+moved.ID, nil).Expect(t, http.StatusNoContent)
+
 	// Allocation lands on the first free address of the ranges.
 	var ip ipam.IPAddress
 	a.Do(http.MethodPost, "/api/v1/ipam/subnets/"+sub.ID+"/allocate", map[string]any{"status": "reserved"}).

@@ -76,6 +76,15 @@ export function SlotDetails({ slot, canWrite, onAssign, onEdit, onRelease }: Slo
                 {t('addresses.release')}
               </Button>
             </>
+          ) : slot.status === 'not_ours' ? (
+            <Button
+              size="sm"
+              variant="primary"
+              icon={<Plus />}
+              onClick={() => onAssign(slot, 'assigned')}
+            >
+              {t('grid.details.assignAnyway')}
+            </Button>
           ) : (
             <>
               <Button

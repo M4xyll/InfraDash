@@ -62,6 +62,9 @@ type addressCreateRequest struct {
 	MAC           string     `json:"mac"`
 	Description   string     `json:"description"`
 	ReservedUntil *time.Time `json:"reserved_until"`
+	// OverrideOwned records the address even when it falls outside the owned
+	// ranges of its subnet ("not ours"): a deliberate, confirmed exception.
+	OverrideOwned bool `json:"override_owned"`
 }
 
 // addressPatchRequest is the body of PATCH /ipam/addresses/{id}. source is
@@ -78,6 +81,9 @@ type addressPatchRequest struct {
 	Description   *string             `json:"description"`
 	ReservedUntil nullable[time.Time] `json:"reserved_until"`
 	Source        *string             `json:"source"`
+	// OverrideOwned accepts a row outside the owned ranges of its subnet,
+	// including converting a discovered "not ours" row to manual.
+	OverrideOwned *bool `json:"override_owned"`
 }
 
 // allocateRequest is the body of POST /ipam/subnets/{id}/allocate.
