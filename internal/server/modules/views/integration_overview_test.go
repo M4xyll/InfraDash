@@ -249,3 +249,20 @@ func deref[T any](p *T) T {
 	}
 	return *p
 }
+
+// The overview counts the owned ranges of a subnet like the IPAM page: the
+// space outside them is not ours and is neither usable nor used, whatever
+// discovery recorded there.
+func TestOverviewIPAMRanges(t *testing.T) {
+	h := newHarness(t)
+	sub := h.id(`INSERT INTO ip_subnets (cidr) VALUES ('10.9.0.0/24') RETURNING id`)
+	h.exec(`INSERT INTO ip_subnet_ranges (subnet_id, first, last) VALUES ($1, '10.9.0.10', '10.9.0.19')`, sub)
+	h.exec(`INSERT INTO ip_addresses (address, status) VALUES ('10.9.0.10', 'assigned'), ('10.9.0.200', 'assigned')`)
+
+	var o views.Overview
+	h.admin.Do(http.MethodGet, "/api/v1/overview", nil).Expect(t, http.StatusOK).JSON(t, &o)
+	want := views.OverviewIPAM{V4Size: "10", V4Used: 1, V4Free: "9", UtilizationPct: 10, Subnets: 1}
+	if o.IPAM != want {
+		t.Fatalf("ipam %+v, want %+v", o.IPAM, want)
+	}
+}

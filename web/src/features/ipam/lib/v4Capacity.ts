@@ -30,9 +30,13 @@ export function v4Capacity(subnets: readonly CapacitySubnet[]): V4Capacity {
     if (subnet.version !== 4 || subnet.parent_subnet_id !== null) continue
     const info = parseCidr(subnet.cidr)
     if (!info || info.version !== 4) continue
+    // Range-aware, like the IPAM page: the addresses outside the owned
+    // ranges are not ours — neither usable nor used.
+    const notOurs = subnet.usage.not_ours ? BigInt(subnet.usage.not_ours) : 0n
+    const subnetUsable = info.usable > notOurs ? info.usable - notOurs : 0n
     const subnetFree = freeCount(subnet.usage)
-    usable += info.usable
-    free += subnetFree < info.usable ? subnetFree : info.usable
+    usable += subnetUsable
+    free += subnetFree < subnetUsable ? subnetFree : subnetUsable
   }
   return { usable, free, used: usable - free }
 }

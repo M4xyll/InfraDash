@@ -62,21 +62,48 @@ const (
 	// dashboard and the IPAM page agree; network/broadcast are excluded
 	// below /31 only.
 	ovV4SubnetsSQL = `
-		SELECT masklen(s.cidr),
-		       (SELECT count(*) FROM ip_addresses a
-		         WHERE a.address <<= s.cidr
-		           AND (masklen(s.cidr) >= 31
-		                OR (a.address <> set_masklen(s.cidr::inet, 32)
-		                    AND a.address <> set_masklen(broadcast(s.cidr), 32))))
-		       + CASE WHEN s.gateway IS NOT NULL AND s.gateway <<= s.cidr
-		                   AND (masklen(s.cidr) >= 31
-		                        OR (s.gateway <> set_masklen(s.cidr::inet, 32)
-		                            AND s.gateway <> set_masklen(broadcast(s.cidr), 32)))
-		                   AND NOT EXISTS (SELECT 1 FROM ip_addresses g WHERE g.address = s.gateway)
-		              THEN 1 ELSE 0 END
-		FROM ip_subnets s
-		WHERE family(s.cidr) = 4
-		  AND NOT EXISTS (SELECT 1 FROM ip_subnets p WHERE p.cidr >> s.cidr)`
+SELECT masklen(s.cidr),
+       rng.size,
+       CASE WHEN rng.size IS NOT NULL THEN
+           -- Range-aware: only the owned ranges count, as on the IPAM page.
+           (SELECT count(*) FROM ip_subnet_ranges r
+             JOIN ip_addresses a ON a.address >= r.first AND a.address <= r.last
+            WHERE r.subnet_id = s.id)
+         + CASE WHEN s.gateway IS NOT NULL
+                     AND NOT EXISTS (SELECT 1 FROM ip_addresses g WHERE g.address = s.gateway)
+                     AND EXISTS (SELECT 1 FROM ip_subnet_ranges r
+                                  WHERE r.subnet_id = s.id
+                                    AND s.gateway >= r.first AND s.gateway <= r.last)
+                THEN 1 ELSE 0 END
+       ELSE
+           (SELECT count(*) FROM ip_addresses a
+             WHERE a.address <<= s.cidr
+               AND (masklen(s.cidr) >= 31
+                    OR (a.address <> set_masklen(s.cidr::inet, 32)
+                        AND a.address <> set_masklen(broadcast(s.cidr), 32))))
+         + CASE WHEN s.gateway IS NOT NULL AND s.gateway <<= s.cidr
+                     AND (masklen(s.cidr) >= 31
+                          OR (s.gateway <> set_masklen(s.cidr::inet, 32)
+                              AND s.gateway <> set_masklen(broadcast(s.cidr), 32)))
+                     AND NOT EXISTS (SELECT 1 FROM ip_addresses g WHERE g.address = s.gateway)
+                THEN 1 ELSE 0 END
+       END AS consumed
+  FROM ip_subnets s
+  LEFT JOIN LATERAL (
+       -- NULL when the subnet owns no range: the Go side falls back to the
+       -- usable host size of the prefix.
+       SELECT sum((split_part(host(r.last),'.',1)::bigint << 24)
+                         + (split_part(host(r.last),'.',2)::bigint << 16)
+                         + (split_part(host(r.last),'.',3)::bigint << 8)
+                         +  split_part(host(r.last),'.',4)::bigint
+                         - (split_part(host(r.first),'.',1)::bigint << 24)
+                         - (split_part(host(r.first),'.',2)::bigint << 16)
+                         - (split_part(host(r.first),'.',3)::bigint << 8)
+                         -  split_part(host(r.first),'.',4)::bigint
+                         + 1) AS size
+         FROM ip_subnet_ranges r WHERE r.subnet_id = s.id) rng ON true
+ WHERE family(s.cidr) = 4
+   AND NOT EXISTS (SELECT 1 FROM ip_subnets p WHERE p.cidr >> s.cidr)`
 
 	ovSubnetCountSQL = `SELECT count(*)::int FROM ip_subnets`
 
@@ -161,7 +188,15 @@ func loadOverviewRows(ctx context.Context, q db.Querier, liveIDs []string) (over
 		var err error
 		out.V4Subnets, err = pgx.CollectRows(rows, func(r pgx.CollectableRow) (v4SubnetUse, error) {
 			var u v4SubnetUse
-			err := r.Scan(&u.PrefixLen, &u.Consumed)
+			var plen int
+			var ranges *int64
+			if err := r.Scan(&plen, &ranges, &u.Consumed); err != nil {
+				return u, err
+			}
+			u.Usable = ipv4UsableSize(plen)
+			if ranges != nil {
+				u.Usable = *ranges
+			}
 			return u, err
 		})
 		return err

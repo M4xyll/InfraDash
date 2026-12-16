@@ -19,7 +19,7 @@ func TestIPv4UsableSize(t *testing.T) {
 }
 
 func TestIPv4Totals(t *testing.T) {
-	got := ipv4Totals([]v4SubnetUse{{24, 100}, {24, 25}, {31, 1}, {32, 0}, {32, 0}, {32, 1}})
+	got := ipv4Totals([]v4SubnetUse{{254, 100}, {254, 25}, {2, 1}, {1, 0}, {1, 0}, {1, 1}})
 	if got.V4Size != "513" || got.V4Used != 127 || got.V4Free != "386" || got.UtilizationPct != 24.76 {
 		t.Fatalf("totals %+v", got)
 	}
@@ -29,7 +29,7 @@ func TestIPv4Totals(t *testing.T) {
 	}
 	// An over-consumed subnet (inconsistent data) is clamped on its own: it
 	// must not eat the free space of the others.
-	over := ipv4Totals([]v4SubnetUse{{30, 4}, {30, 0}})
+	over := ipv4Totals([]v4SubnetUse{{2, 4}, {2, 0}})
 	if over.V4Free != "2" || over.V4Used != 2 || over.UtilizationPct != 50 {
 		t.Fatalf("over %+v", over)
 	}

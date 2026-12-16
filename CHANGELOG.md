@@ -11,6 +11,17 @@ application; 3.0.0 replaces them with a single Go server, Go agents and a React 
 
 ## [Unreleased]
 
+## [3.4.1] - 2026-12-16
+
+### Fixed
+
+- "IPv4 in use" and the dashboard capacity no longer count the addresses
+  outside the owned ranges of a subnet as used: both the IPAM overview tiles
+  and the dashboard/TV `overview` endpoint now count a subnet that owns
+  ranges against its ranges (like the IPAM summary already did), so the
+  "not ours" space is neither usable nor used. Discovery rows recorded
+  outside the ranges no longer inflate the in-use count.
+
 ## [3.4.0] - 2026-12-16
 
 ### Added
@@ -391,7 +402,8 @@ First public release, under the GPL 3.0 license.
   Query for data fetching.
 - **Stack**: Next.js 14, TypeScript, Prisma, PostgreSQL 16, Express backend.
 
-[Unreleased]: https://github.com/M4xyll/InfraDash/compare/v3.4.0...HEAD
+[Unreleased]: https://github.com/M4xyll/InfraDash/compare/v3.4.1...HEAD
+[3.4.1]: https://github.com/M4xyll/InfraDash/compare/v3.4.0...v3.4.1
 [3.4.0]: https://github.com/M4xyll/InfraDash/compare/v3.3.1...v3.4.0
 [3.3.1]: https://github.com/M4xyll/InfraDash/compare/v3.3.0...v3.3.1
 [3.3.0]: https://github.com/M4xyll/InfraDash/compare/v3.2.1...v3.3.0

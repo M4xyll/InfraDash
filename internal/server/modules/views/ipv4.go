@@ -21,12 +21,13 @@ func ipv4UsableSize(prefixLen int) int64 {
 	}
 }
 
-// v4SubnetUse is a top-level IPv4 subnet with the number of its usable
-// addresses already consumed (recorded rows in the usable range, plus the
-// gateway when it is not recorded).
+// v4SubnetUse is a top-level IPv4 subnet with its range-aware facts: the
+// number of usable addresses (the owned ranges when the subnet declares any,
+// the usable host range otherwise) and of the addresses already consumed
+// (recorded rows in that space, plus the gateway when it is not recorded).
 type v4SubnetUse struct {
-	PrefixLen int
-	Consumed  int64
+	Usable   int64
+	Consumed int64
 }
 
 // ipv4Totals sums the usable size and free space of top-level subnets with
@@ -38,9 +39,8 @@ type v4SubnetUse struct {
 func ipv4Totals(subnets []v4SubnetUse) OverviewIPAM {
 	var usable, free int64
 	for _, s := range subnets {
-		u := ipv4UsableSize(s.PrefixLen)
-		usable += u
-		free += max(u-max(s.Consumed, 0), 0)
+		usable += s.Usable
+		free += max(s.Usable-max(s.Consumed, 0), 0)
 	}
 	used := usable - free
 	pct := 0.0

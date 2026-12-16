@@ -56,6 +56,26 @@ describe('v4Capacity', () => {
     expect(v4Capacity([subnet('10.0.0.0/30', '9')])).toEqual({ usable: 2n, free: 2n, used: 0n })
   })
 
+  it('excludes the not-ours space of subnets owning ranges', () => {
+    // A /24 where we only own 10 addresses: the 244 others are not ours, so
+    // "in use" is 1 (the recorded row inside the range), not 1 + 244.
+    const capacity = v4Capacity([
+      subnet('10.9.0.0/24', '9', {
+        usage: {
+          size: '256',
+          assigned: 1,
+          reserved: 0,
+          dhcp: 0,
+          deprecated: 0,
+          free: '9',
+          utilization_pct: 10,
+          not_ours: '244',
+        } satisfies Subnet['usage'],
+      }),
+    ])
+    expect(capacity).toEqual({ usable: 10n, free: 9n, used: 1n })
+  })
+
   it('is zero without IPv4 subnets and ignores malformed CIDRs', () => {
     expect(v4Capacity([])).toEqual({ usable: 0n, free: 0n, used: 0n })
     expect(v4Capacity([subnet('not-a-cidr', '5', { version: 4 })])).toEqual({
