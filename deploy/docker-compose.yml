@@ -79,5 +79,30 @@ services:
     stop_grace_period: 30s
     logging: *logging
 
+  # Optional in-app update sidecar: enables the "Install update" button in the
+  # web UI (Settings → Version). Start the stack with:
+  #   docker compose --profile updater up -d
+  # (or COMPOSE_PROFILES=updater in .env). It is the only container with the
+  # Docker socket: the app itself stays distroless and socket-less. On an
+  # update request it pins the released image in .env (INFRADASH_IMAGE) and
+  # rolls the infradash service. The app reaches it at
+  # INFRADASH_UPDATER_URL with the shared INFRADASH_UPDATER_TOKEN.
+  updater:
+    image: ${INFRADASH_UPDATER_IMAGE:-ghcr.io/m4xyll/infradash-updater:latest}
+    # Without a published image (or with --build), compose builds from source.
+    build:
+      context: ./updater
+    restart: unless-stopped
+    profiles: [updater]
+    environment:
+      UPDATER_TOKEN: ${INFRADASH_UPDATER_TOKEN:-}
+      IMAGE_PREFIX: ${INFRADASH_UPDATE_IMAGE:-ghcr.io/m4xyll/infradash}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - .:/deploy
+    security_opt:
+      - no-new-privileges:true
+    logging: *logging
+
 volumes:
   pgdata:

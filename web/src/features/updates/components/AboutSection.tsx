@@ -1,4 +1,4 @@
-import { ArrowUpRight, RefreshCw, Rocket } from 'lucide-react'
+import { ArrowUpRight, Download, RefreshCw, Rocket } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { TimeAgo } from '@/components/data/TimeAgo'
@@ -6,7 +6,8 @@ import { Button } from '@/components/ui/Button'
 import { Spinner } from '@/components/ui/Spinner'
 import { cn } from '@/lib/cn'
 
-import { GITHUB_RELEASES_URL, useUpdateCheck } from '../api'
+import { GITHUB_RELEASES_URL, useUpdateCheck, useUpdaterStatus } from '../api'
+import { useInstallUpdate } from './InstallUpdateDialog'
 import { SettingsSection } from '@/features/settings/components/SettingsSection'
 
 function VersionValue({
@@ -24,18 +25,19 @@ function VersionValue({
 
 /**
  * Settings section: the version the server runs, the latest stable release
- * published on GitHub, and a manual "check now". Applying an update stays a
- * deliberate operator action (new image, restart); InfraDash never does it by
- * itself.
+ * published on GitHub, and a manual "check now". When the updater sidecar is
+ * configured, the latest release can be installed from here: one click pulls
+ * the image and rolls the stack.
  */
 export function AboutSection() {
   const { t } = useTranslation('updates')
   const update = useUpdateCheck()
+  const updater = useUpdaterStatus()
+  const install = useInstallUpdate()
 
   const checking = update.checking
-  let status = (
-    <span className="text-sm text-fg-subtle">{t('about.upToDate')}</span>
-  )
+  const canInstall = Boolean(updater.data?.enabled) && update.updateAvailable
+  let status = <span className="text-sm text-fg-subtle">{t('about.upToDate')}</span>
   if (update.updateAvailable) {
     status = (
       <a
@@ -68,7 +70,11 @@ export function AboutSection() {
       <div className="flex flex-col gap-2 text-sm">
         <div className="flex items-center justify-between gap-3">
           <span className="text-fg-subtle">{t('about.current')}</span>
-          <VersionValue value={update.currentVersion || null} loading={update.pending} fallback={t('about.unknown')} />
+          <VersionValue
+            value={update.currentVersion || null}
+            loading={update.pending}
+            fallback={t('about.unknown')}
+          />
         </div>
         <div className="flex items-center justify-between gap-3">
           <span className="text-fg-subtle">{t('about.latest')}</span>
@@ -93,27 +99,41 @@ export function AboutSection() {
             t('about.neverChecked')
           )}
         </span>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => void update.refetch()}
-          disabled={checking}
-        >
-          <RefreshCw className={cn(checking && 'animate-spin')} aria-hidden />
-          {checking ? t('about.checking') : t('about.checkNow')}
-        </Button>
+        <div className="flex items-center gap-2">
+          {canInstall && (
+            <Button
+              onClick={() => install.openDialog(update.latestVersion ?? '')}
+              disabled={checking}
+            >
+              <Download aria-hidden />
+              {t('about.install', { version: update.latestVersion?.replace(/^v/, '') })}
+            </Button>
+          )}
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => void update.refetch()}
+            disabled={checking}
+          >
+            <RefreshCw className={cn(checking && 'animate-spin')} aria-hidden />
+            {checking ? t('about.checking') : t('about.checkNow')}
+          </Button>
+        </div>
       </div>
       <p className="text-xs text-fg-faint">
-        {t('about.manualHint')}{' '}
-        <a
-          href={GITHUB_RELEASES_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="text-fg-muted underline hover:text-fg"
-        >
-          {t('about.releasesPage')}
-        </a>
+        {canInstall ? t('about.installHint') : `${t('about.manualHint')} `}
+        {!canInstall && (
+          <a
+            href={GITHUB_RELEASES_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="text-fg-muted underline hover:text-fg"
+          >
+            {t('about.releasesPage')}
+          </a>
+        )}
       </p>
+      {install.element}
     </SettingsSection>
   )
 }

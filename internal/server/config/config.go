@@ -31,6 +31,11 @@ type Config struct {
 	LogFormat       string // json | text
 	Dev             bool
 	Version         string // injected by main (ldflags)
+	// In-app updates (Settings → Version): URL and shared token of the
+	// "updater" sidecar (deploy/updater). Empty URL = feature disabled.
+	UpdaterURL   string
+	UpdaterToken string
+	UpdateImage  string // image updates are installed from
 }
 
 // TLSEnabled reports whether the server terminates TLS itself.
@@ -141,6 +146,19 @@ func LoadFrom(getenv func(string) string, version string) (*Config, error) {
 	if c.SetupToken != "" && len(c.SetupToken) < 16 {
 		errs = append(errs, errors.New("INFRADASH_SETUP_TOKEN must be at least 16 characters"))
 	}
+
+	// In-app updates: both variables (or neither) must be set.
+	c.UpdaterURL = strings.TrimRight(must(get("INFRADASH_UPDATER_URL")), "/")
+	c.UpdaterToken = must(get("INFRADASH_UPDATER_TOKEN"))
+	switch {
+	case c.UpdaterURL != "" && c.UpdaterToken == "":
+		errs = append(errs, errors.New("INFRADASH_UPDATER_URL is set but INFRADASH_UPDATER_TOKEN is empty"))
+	case c.UpdaterURL != "":
+		if u, err := url.Parse(c.UpdaterURL); err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
+			errs = append(errs, errors.New("INFRADASH_UPDATER_URL must be an absolute http(s) URL"))
+		}
+	}
+	c.UpdateImage = orDefault(must(get("INFRADASH_UPDATE_IMAGE")), "ghcr.io/m4xyll/infradash")
 
 	c.DistDir = orDefault(must(get("INFRADASH_DIST_DIR")), "/opt/infradash/dist")
 

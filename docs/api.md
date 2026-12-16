@@ -82,6 +82,25 @@ type TimeRange = '1h' | '6h' | '24h' | '7d' | '30d';
   with role `admin`, sets setting `instance.name`. The setup token is printed in the server
   log at start-up while no user exists (or set with `INFRADASH_SETUP_TOKEN`).
 
+### In-app updates
+Available only when the optional update sidecar is deployed (see deployment.md §9);
+otherwise the endpoints answer as described below and the UI hides the controls.
+All routes require `settings:write`.
+
+* `GET /api/v1/updates/status` → `{ enabled: boolean; version: string; image: string }`.
+  `enabled` is false when `INFRADASH_UPDATER_URL`/`INFRADASH_UPDATER_TOKEN` are unset
+  (the response is still 200).
+* `POST /api/v1/updates/apply` body `{ version: string; force?: boolean }`
+  (version like `3.2.0` or `v3.2.0`) → `202 { job_id: string }`. The sidecar pins
+  `image:version` in `deploy/.env`, pulls the image and recreates the service.
+  Errors: `422` on a malformed version; `409` when the requested version is older
+  than (or equal to) the running one unless `force` is true, when updates are not
+  configured, or when another update is already running; audit entry `server.update`.
+* `GET /api/v1/updates/jobs/{id}` → `{ id: string; image: string; status: 'running'|'done'|'failed'; log: string[]; error?: string; started_at: ts; finished_at?: ts }`.
+  `404` for an unknown id; `503 { code: 'updater_unavailable' }` while the sidecar is
+  unreachable — expected during the restart, clients keep polling until the job
+  terminates or the target version shows up at `GET /api/v1/version`.
+
 ### Auth
 ```ts
 interface RoleRef { id: uuid; name: string }
@@ -181,6 +200,7 @@ interface Settings {
   'instance.name': string;                     // default "InfraDash"
   'instance.public_url': string;               // default "" (fallback: INFRADASH_PUBLIC_URL, then request host)
   'bandwidth.total_capacity_mbps': number;     // default 0 = sum of servers' capacities
+  'realtime.update_ms': number;                // default 5000 (500..10000), cadence of realtime pushes
   'metrics.raw_retention_hours': number;       // default 48 (6..720)
   'metrics.rollup_retention_days': number;     // default 90 (7..1095)
   'monitoring.results_retention_days': number; // default 30 (1..365)
@@ -193,13 +213,12 @@ interface Settings {
 }
 ```
 * `GET /api/v1/settings` [settings:read] → `Settings`
-* `GET /api/v1/settings/public` [authenticated] → `{ 'instance.name': string; 'alerts.storage_warn_pct': number; 'alerts.bandwidth_warn_pct': number }`
+* `GET /api/v1/settings/public` [authenticated] → `{ 'instance.name': string; 'realtime.update_ms': number; 'alerts.storage_warn_pct': number; 'alerts.bandwidth_warn_pct': number }`
 * `PATCH /api/v1/settings` [settings:write] body `Partial<Settings>` → `Settings` (unknown key / out of range → 422;
   `instance.public_url` must be an absolute http(s) URL or `""`, ≤ 512 characters)
 
 ### Realtime
-* `POST /api/v1/realtime/ticket` [authenticated] → `{ ticket: string; expires_at: ts }`
-  (single use, valid 30 s; 30 tickets/min per user → `429`)
+* `POST /api/v1/realtime/ticket` [authenticated] → `{ ticket: string; expires_at: ts }`  (single use, valid 30 s; 30 tickets/min per user → `429`)
 * `GET /api/v1/realtime/ws?ticket=…` WebSocket (see architecture.md §7). The `Origin` header
   is validated. Limits: 1000 connections per server (`503`), 20 per user (`429`); client
   messages ≤ 4 KiB, ≤ 16 topics each, about 5/s (burst 20) — beyond that the socket is
@@ -218,6 +237,12 @@ interface LiveMetrics { asset_id: uuid; ts: ts; cpu_pct: number?; mem_used: numb
 interface BandwidthTotal { ts: ts; rx_bps: number; tx_bps: number; capacity_mbps: number; usage_pct: number }
 // ddos.* → DDoSEvent
 ```
+
+The cadence of the periodic `bandwidth.total` pushes is the `realtime.update_ms`
+setting (§2, default 5 s, 500 ms..10 s); it takes effect on the next tick after a
+change. DDoS events are provider-driven, not periodic: clients should never poll
+the DDoS views faster than the smallest `sync_interval_seconds` of the summary's
+`providers` (or faster than `realtime.update_ms`).
 
 ## 3. Inventory
 
@@ -575,7 +600,7 @@ interface ProtectedIP { integration: { id: uuid; name: string }; ip: string; ass
 interface DDoSSummary {
   active_attacks: number; attacks_24h: number; attacks_30d: number; protected_ips: number; ips_under_attack: number;
   max_peak_bps_30d: number?; last_attack: DDoSEvent?;
-  providers: { id: uuid; name: string; type: string; status: string; last_sync_at: ts? }[];
+  providers: { id: uuid; name: string; type: string; status: string; last_sync_at: ts?; sync_interval_seconds: int }[];
   timeline: { day: string /* YYYY-MM-DD */; attacks: number; peak_bps: number? }[];   // last 30 days
 }
 ```

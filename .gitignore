@@ -47,3 +47,6 @@ __pycache__/
 # Demo seeder state (holds agent tokens, webhook secret, demo passwords)
 infradash-seed-state.json
 *.seed-state.json
+
+# deploy/updater build output
+deploy/updater/updater

@@ -1,6 +1,7 @@
 import { keepPreviousData, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query'
 
 import { api } from '@/api/client'
+import { usePublicSettings } from '@/api/hooks/usePublicSettings'
 import { queryRoots } from '@/api/queryKeys'
 import type {
   DDoSEvent,
@@ -23,12 +24,26 @@ export const ddosKeys = {
   ips: (params: ProtectedIPListParams) => [...queryRoots.ddos, 'ips', params] as const,
 }
 
-/** `GET /ddos/summary`. */
+/** Fallback poll of the summary when no provider interval is known. */
+const DEFAULT_REALTIME_MS = 5_000
+
+/**
+ * Fallback cadence of the summary poll: the realtime setting, never faster
+ * than the smallest provider sync interval — the data cannot change sooner.
+ * (Live changes are pushed on the `ddos` topic and invalidate this query.)
+ */
 export function useDdosSummary() {
+  const { data: publicSettings } = usePublicSettings()
   return useQuery({
     queryKey: ddosKeys.summary(),
     queryFn: ({ signal }) => api.get<DDoSSummary>('/ddos/summary', { signal }),
-    refetchInterval: 60_000,
+    refetchInterval: (query) => {
+      const realtimeMs = publicSettings?.['realtime.update_ms'] ?? DEFAULT_REALTIME_MS
+      const providers = query.state.data?.providers ?? []
+      if (providers.length === 0) return realtimeMs
+      const syncMs = Math.min(...providers.map((p) => p.sync_interval_seconds * 1_000))
+      return Math.max(realtimeMs, syncMs)
+    },
   })
 }
 

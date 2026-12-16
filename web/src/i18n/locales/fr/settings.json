@@ -22,6 +22,10 @@
       "title": "Bande passante",
       "description": "Capacité totale des liens montants : le 100 % de la jauge de bande passante du parc."
     },
+    "realtime": {
+      "title": "Temps réel",
+      "description": "Fréquence à laquelle les valeurs en direct (bande passante, jauges) sont poussées vers les tableaux ouverts."
+    },
     "retention": {
       "title": "Conservation des données",
       "description": "Durée de conservation de l’historique. Plus elle est longue, plus la base de données occupe d’espace disque.",
@@ -51,6 +55,10 @@
       "label": "Capacité totale",
       "auto": "0 : la somme des capacités de chaque serveur est utilisée.",
       "equals": "= {{value}}"
+    },
+    "updateMs": {
+      "label": "Intervalle de mise à jour",
+      "hint": "S'applique au flux bande passante en direct. Les vues anti-DDoS ne rafraîchissent jamais plus vite que l'intervalle de synchronisation de leur fournisseur."
     },
     "rawRetention": {
       "label": "Métriques brutes"

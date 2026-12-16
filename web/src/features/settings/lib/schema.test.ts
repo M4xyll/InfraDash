@@ -15,6 +15,7 @@ const defaults: Settings = {
   'instance.name': 'InfraDash',
   'instance.public_url': '',
   'bandwidth.total_capacity_mbps': 0,
+  'realtime.update_ms': 5_000,
   'metrics.raw_retention_hours': 48,
   'metrics.rollup_retention_days': 90,
   'monitoring.results_retention_days': 30,

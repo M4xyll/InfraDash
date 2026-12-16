@@ -22,6 +22,10 @@
       "title": "Bandwidth",
       "description": "Total uplink capacity, the 100% mark of the fleet bandwidth gauge."
     },
+    "realtime": {
+      "title": "Realtime",
+      "description": "How often live values (bandwidth, gauges) are pushed to open dashboards."
+    },
     "retention": {
       "title": "Data retention",
       "description": "How long history is kept. Longer retention means more disk space used by the database.",
@@ -51,6 +55,10 @@
       "label": "Total capacity",
       "auto": "0: the sum of each server's bandwidth capacity is used.",
       "equals": "= {{value}}"
+    },
+    "updateMs": {
+      "label": "Update interval",
+      "hint": "Applies to the live bandwidth push. DDoS views never refresh faster than their provider's sync interval."
     },
     "rawRetention": {
       "label": "Raw metrics"

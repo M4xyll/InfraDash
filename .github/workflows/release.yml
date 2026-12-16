@@ -122,3 +122,32 @@ jobs:
           subject-name: ${{ steps.image.outputs.name }}
           subject-digest: ${{ steps.build.outputs.digest }}
           push-to-registry: true
+
+      # The in-app update sidecar (deploy/updater), published next to the app
+      # image as ghcr.io/<owner>/<repo>-updater:<version> (+ "latest").
+      - id: meta-updater
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ steps.image.outputs.name }}-updater
+          tags: |
+            type=semver,pattern={{version}}
+          flavor: |
+            latest=auto
+
+      - id: build-updater
+        uses: docker/build-push-action@v7
+        with:
+          context: deploy/updater
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta-updater.outputs.tags }}
+          labels: ${{ steps.meta-updater.outputs.labels }}
+          provenance: mode=max
+          cache-from: type=gha,scope=updater
+          cache-to: type=gha,mode=max,scope=updater
+
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-name: ${{ steps.image.outputs.name }}-updater
+          subject-digest: ${{ steps.build-updater.outputs.digest }}
+          push-to-registry: true

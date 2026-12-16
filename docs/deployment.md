@@ -302,13 +302,55 @@ docker compose logs -f infradash          # "migration applied", "InfraDash serv
   downgrade: roll back by restoring the pre-upgrade dump with the previous image.
 - The web UI checks GitHub for a newer stable release (read-only, from the browser, so
   it also works when the server itself cannot reach api.github.com) and shows a badge
-  in the top bar plus a "Version" section in Settings. It never updates anything by
-  itself: applying the steps below stays manual.
+  in the top bar plus a "Version" section in Settings.
 - The image ships the agent binaries of the same version; re-run the install command on a
   host (it keeps the enrollment) to upgrade its agent. Older agents keep reporting while the
   protocol version is supported.
 - PostgreSQL major upgrades (e.g. 17 → 18) need a dump/restore into a new volume.
 - Read the [CHANGELOG](../CHANGELOG.md) first.
+
+### In-app updates (optional)
+
+With the `updater` sidecar enabled, Settings → Version grows an **Install** button:
+one click pulls the released image, pins it in `deploy/.env` (`INFRADASH_IMAGE`),
+rolls the `infradash` container and verifies the new version answers. No terminal
+needed; the browser page reloads on its own when the new version is up.
+
+Enable it by adding to `deploy/.env`:
+
+```sh
+# shared secret between the app and the sidecar
+INFRADASH_UPDATER_TOKEN=<openssl rand -hex 32>
+# where the app reaches the sidecar on the compose network
+INFRADASH_UPDATER_URL=http://updater:8081
+# namespace updates are installed from (the sidecar refuses anything else)
+INFRADASH_UPDATE_IMAGE=ghcr.io/m4xyll/infradash
+# start the sidecar
+COMPOSE_PROFILES=updater
+```
+
+then `docker compose up -d` once (the sidecar image builds locally on first start,
+or use the published `ghcr.io/m4xyll/infradash-updater:X.Y.Z` via
+`INFRADASH_UPDATER_IMAGE`).
+
+How it is scoped:
+
+- The sidecar (`deploy/updater/`) is the **only** container with the Docker socket;
+  the app image itself stays distroless, read-only and socket-less. It is a ~40 MB
+  Alpine image running a small standard-library Go server.
+- It accepts one request shape only: an image under `INFRADASH_UPDATE_IMAGE` with a
+  strict semver tag (no `latest`, no arbitrary images), authenticated with the shared
+  bearer token. One update at a time; each job's log is queryable by the UI.
+- The app only forwards what you click: `POST /api/v1/updates/apply` requires the
+  `settings:write` permission, refuses versions older than the running one (a
+  reinstall of the same version needs an explicit `force`), and writes an audit
+  entry (`server.update`).
+- Rollback: put the previous version back in `deploy/.env` and
+  `docker compose up -d` (see §9 for the database caveat — there is no automatic
+  downgrade).
+
+Without the sidecar the UI keeps the manual workflow above: it detects the release
+and links to GitHub, and `POST /updates/apply` answers 409.
 
 ## 10. Running without Docker
 

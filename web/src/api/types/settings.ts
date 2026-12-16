@@ -7,6 +7,8 @@ export interface Settings {
   'instance.public_url': string
   /** default 0 = sum of servers' capacities */
   'bandwidth.total_capacity_mbps': number
+  /** default 5000 (500..10000): cadence of the realtime pushes (ms) */
+  'realtime.update_ms': number
   /** default 48 (6..720) */
   'metrics.raw_retention_hours': number
   /** default 90 (7..1095) */
@@ -35,6 +37,7 @@ export type SettingsPatch = Partial<Settings>
 /** `GET /settings/public` (any authenticated user). */
 export interface PublicSettings {
   'instance.name': string
+  'realtime.update_ms': number
   'alerts.storage_warn_pct': number
   'alerts.bandwidth_warn_pct': number
 }

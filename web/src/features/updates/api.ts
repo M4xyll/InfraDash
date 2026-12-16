@@ -139,7 +139,9 @@ export function useUpdateCheck() {
     latestVersion: latest?.version ?? null,
     latestName: latest?.name ?? null,
     releaseUrl: latest?.url ?? GITHUB_RELEASES_URL,
-    updateAvailable: Boolean(latest && currentVersion && isNewerVersion(currentVersion, latest.version)),
+    updateAvailable: Boolean(
+      latest && currentVersion && isNewerVersion(currentVersion, latest.version),
+    ),
     /** Date of the last successful GitHub check (ms epoch), or null. */
     checkedAt: release.dataUpdatedAt > 0 ? release.dataUpdatedAt : null,
     /** True while the very first lookups have not resolved. */
@@ -150,4 +152,71 @@ export function useUpdateCheck() {
     checking: release.isFetching,
     refetch: release.refetch,
   }
+}
+
+// --- In-app updates (updater sidecar) -----------------------------------------
+
+/** `GET /updates/status` [settings:write]. */
+export interface UpdaterStatus {
+  enabled: boolean
+  version: string
+  image: string
+}
+
+export const updaterStatusQueryOptions = queryOptions({
+  queryKey: ['system', 'updater-status'] as const,
+  queryFn: ({ signal }) => api.get<UpdaterStatus>('/updates/status', { signal }),
+  staleTime: 60_000,
+  retry: shouldRetry,
+})
+
+/** Whether this instance can install updates from the UI (settings:write only). */
+export function useUpdaterStatus(options: { enabled?: boolean } = {}) {
+  return useQuery({ ...updaterStatusQueryOptions, enabled: options.enabled ?? true })
+}
+
+/** Sidecar job states while an update runs. */
+export interface UpdateJob {
+  id: string
+  image: string
+  status: 'running' | 'done' | 'failed'
+  log: string[]
+  error?: string
+  started_at: string
+  finished_at?: string
+}
+
+/** `POST /updates/apply` [settings:write]: start installing `version`. */
+export function applyUpdate(version: string, force = false): Promise<{ job_id: string }> {
+  return api.post('/updates/apply', { version, force })
+}
+
+/** `GET /updates/jobs/{id}` [settings:write]. 503 while the server restarts. */
+export function fetchUpdateJob(
+  id: string,
+  options: { signal?: AbortSignal } = {},
+): Promise<UpdateJob> {
+  return api.get<UpdateJob>(`/updates/jobs/${encodeURIComponent(id)}`, { signal: options.signal })
+}
+
+/**
+ * Polls a sidecar update job every 2 s until it is done or failed. Polling
+ * errors (the server restarts itself mid-update) keep the query in an error
+ * state and resume once the server is back.
+ */
+export function useUpdateJob(id: string | null) {
+  return useQuery({
+    queryKey: ['system', 'update-job', id] as const,
+    queryFn: ({ signal }) => fetchUpdateJob(id ?? '', { signal }),
+    enabled: Boolean(id),
+    refetchInterval: (query) => {
+      const status = query.state.data?.status
+      return status === 'done' || status === 'failed' ? false : 2_000
+    },
+    refetchIntervalInBackground: true,
+    // The server is down for a few seconds during the restart: keep polling.
+    retry: true,
+    retryOnMount: true,
+    gcTime: 0,
+  })
 }

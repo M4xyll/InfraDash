@@ -21,6 +21,7 @@ const (
 	InstanceName              = "instance.name"
 	InstancePublicURL         = "instance.public_url"
 	BandwidthTotalCapacity    = "bandwidth.total_capacity_mbps"
+	RealtimeUpdateMs          = "realtime.update_ms"
 	MetricsRawRetentionHours  = "metrics.raw_retention_hours"
 	MetricsRollupRetention    = "metrics.rollup_retention_days"
 	MonitoringResultRetention = "monitoring.results_retention_days"
@@ -53,6 +54,7 @@ var definitions = map[string]definition{
 	InstanceName:              {kind: kindString, def: "InfraDash", maxLen: 64, public: true, validate: nonEmpty},
 	InstancePublicURL:         {kind: kindString, def: "", maxLen: 512, validate: optionalHTTPURL},
 	BandwidthTotalCapacity:    {kind: kindInt, def: int64(0), min: 0, max: 100_000_000},
+	RealtimeUpdateMs:          {kind: kindInt, def: int64(5000), min: 500, max: 10_000, public: true},
 	MetricsRawRetentionHours:  {kind: kindInt, def: int64(48), min: 6, max: 720},
 	MetricsRollupRetention:    {kind: kindInt, def: int64(90), min: 7, max: 1095},
 	MonitoringResultRetention: {kind: kindInt, def: int64(30), min: 1, max: 365},

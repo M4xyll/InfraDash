@@ -8,6 +8,7 @@ import type { Settings, SettingsPatch } from '@/api/types'
  */
 export const SETTINGS_RANGES = {
   'bandwidth.total_capacity_mbps': { min: 0, max: 100_000_000 },
+  'realtime.update_ms': { min: 500, max: 10_000 },
   'metrics.raw_retention_hours': { min: 6, max: 720 },
   'metrics.rollup_retention_days': { min: 7, max: 1095 },
   'monitoring.results_retention_days': { min: 1, max: 365 },
@@ -72,6 +73,7 @@ export const settingsSchema = z.object({
       .refine(isPublicUrl, 'settings:validation.publicUrl'),
   }),
   bandwidth: z.object({ total_capacity_mbps: ranged('bandwidth.total_capacity_mbps') }),
+  realtime: z.object({ update_ms: ranged('realtime.update_ms') }),
   metrics: z.object({
     raw_retention_hours: ranged('metrics.raw_retention_hours'),
     rollup_retention_days: ranged('metrics.rollup_retention_days'),
@@ -96,6 +98,7 @@ export function toFormValues(s: Settings): SettingsFormInput {
   return {
     instance: { name: s['instance.name'], public_url: s['instance.public_url'] },
     bandwidth: { total_capacity_mbps: s['bandwidth.total_capacity_mbps'] },
+    realtime: { update_ms: s['realtime.update_ms'] },
     metrics: {
       raw_retention_hours: s['metrics.raw_retention_hours'],
       rollup_retention_days: s['metrics.rollup_retention_days'],
@@ -120,6 +123,7 @@ export function fromFormValues(v: SettingsFormValues): Settings {
     'instance.name': v.instance.name,
     'instance.public_url': v.instance.public_url,
     'bandwidth.total_capacity_mbps': v.bandwidth.total_capacity_mbps,
+    'realtime.update_ms': v.realtime.update_ms,
     'metrics.raw_retention_hours': v.metrics.raw_retention_hours,
     'metrics.rollup_retention_days': v.metrics.rollup_retention_days,
     'monitoring.results_retention_days': v.monitoring.results_retention_days,
@@ -146,6 +150,7 @@ export const SETTINGS_DEFAULTS: Settings = {
   'instance.name': 'InfraDash',
   'instance.public_url': '',
   'bandwidth.total_capacity_mbps': 0,
+  'realtime.update_ms': 5_000,
   'metrics.raw_retention_hours': 48,
   'metrics.rollup_retention_days': 90,
   'monitoring.results_retention_days': 30,

@@ -6,21 +6,22 @@ import (
 	"time"
 
 	"github.com/M4xyll/InfraDash/internal/server/events"
+	"github.com/M4xyll/InfraDash/internal/server/settings"
 )
 
 // Background job schedule.
 const (
-	rollupInterval     = 5 * time.Minute
-	rollupInitialDelay = 30 * time.Second
-	retentionInterval  = time.Hour
-	retentionDelay     = 3 * time.Minute
-	publishInterval    = 5 * time.Second
-	watchInterval      = 5 * time.Second
-	pruneInterval      = time.Minute
-	limiterIdle        = 2 * time.Hour
-	enrollLimiterIdle  = 10 * time.Minute
-	jobTimeout         = 10 * time.Minute
-	quickJobTimeout    = 4 * time.Second
+	rollupInterval      = 5 * time.Minute
+	rollupInitialDelay  = 30 * time.Second
+	retentionInterval   = time.Hour
+	retentionDelay      = 3 * time.Minute
+	publishInitialDelay = 5 * time.Second
+	watchInterval       = 5 * time.Second
+	pruneInterval       = time.Minute
+	limiterIdle         = 2 * time.Hour
+	enrollLimiterIdle   = 10 * time.Minute
+	jobTimeout          = 10 * time.Minute
+	quickJobTimeout     = 4 * time.Second
 )
 
 // startJobs launches the background jobs; they stop with ctx.
@@ -30,11 +31,42 @@ func (m *Module) startJobs(ctx context.Context) {
 	rollups := &rollupJob{m: m}
 	m.every(ctx, "rollups", rollupInitialDelay, rollupInterval, jobTimeout, rollups.run)
 	m.every(ctx, "retention", retentionDelay, retentionInterval, jobTimeout, m.applyRetention)
-	m.every(ctx, "bandwidth publisher", publishInterval, publishInterval, quickJobTimeout, m.publishBandwidthTotal)
+	// The bandwidth publisher follows the realtime.update_ms setting, so the
+	// loop re-reads it (cached) before every tick instead of a fixed interval.
+	go m.publisherLoop(ctx)
 	// The first watcher run initialises the connection states without
 	// publishing, hence no initial delay.
 	m.every(ctx, "connection watcher", 0, watchInterval, quickJobTimeout, m.watchConnections)
 	m.every(ctx, "cache pruning", pruneInterval, pruneInterval, quickJobTimeout, m.pruneCaches)
+}
+
+// publisherLoop publishes bandwidth.total every realtime.update_ms until ctx
+// is done; setting changes take effect on the next tick.
+func (m *Module) publisherLoop(ctx context.Context) {
+	timer := time.NewTimer(publishInitialDelay)
+	defer timer.Stop()
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-timer.C:
+		}
+		m.runJob(ctx, "bandwidth publisher", quickJobTimeout, m.publishBandwidthTotal)
+		timer.Reset(m.publishInterval())
+	}
+}
+
+// publishInterval returns the configured cadence of bandwidth.total events,
+// clamped to the bounds of the setting.
+func (m *Module) publishInterval() time.Duration {
+	ms := m.settings.Int(settings.RealtimeUpdateMs)
+	if ms < 500 {
+		ms = 500
+	}
+	if ms > 10_000 {
+		ms = 10_000
+	}
+	return time.Duration(ms) * time.Millisecond
 }
 
 // every runs fn after delay then every interval until ctx is done. Each run

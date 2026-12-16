@@ -6,7 +6,7 @@
   },
   "about": {
     "title": "Version",
-    "description": "What this instance runs, and the latest stable release published on GitHub. Applying an update is always manual: pull the new image and restart the container.",
+    "description": "What this instance runs, and the latest stable release published on GitHub. With the updater sidecar enabled, the release can be installed from here.",
     "current": "Installed version",
     "latest": "Latest release",
     "status": "Status",
@@ -19,6 +19,28 @@
     "neverChecked": "Never checked",
     "unknown": "unknown",
     "manualHint": "Release notes and upgrade instructions are on the GitHub releases page:",
-    "releasesPage": "releases"
+    "releasesPage": "releases",
+    "install": "Install {{version}}",
+    "installHint": "One click pulls the released image, restarts the container and verifies the new version. A rollback is a one-line change in deploy/.env."
+  },
+  "install": {
+    "title": "Install version {{version}}",
+    "description": "The updater sidecar pulls the released image, pins it in deploy/.env and rolls the infradash container. The server restarts: everyone is briefly disconnected, agents keep reporting.",
+    "confirm": "Install and restart",
+    "confirmHint": "The update usually takes one to two minutes (image pull included). The page reloads by itself once the new version answers.",
+    "phase": {
+      "confirm": "Ready to install.",
+      "running": "Pulling the image and rolling the container…",
+      "verifying": "Container restarted, waiting for the new version to answer…",
+      "success": "Update applied.",
+      "failed": "The update failed. The previous version is still running (or start it again with: docker compose up -d)."
+    },
+    "running": "In progress…",
+    "verifying": "Final verification…",
+    "success": "Update applied, reloading…",
+    "errors": {
+      "apply": "The update could not be started.",
+      "generic": "The update did not complete. Check the sidecar logs (docker compose logs updater)."
+    }
   }
 }

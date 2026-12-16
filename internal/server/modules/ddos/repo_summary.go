@@ -38,7 +38,7 @@ func loadSummaryCounters(ctx context.Context, q db.Querier, now time.Time) (summ
 // loadProviders lists the configured anti-DDoS integrations.
 func loadProviders(ctx context.Context, q db.Querier, types []string) ([]ProviderBrief, error) {
 	rows, err := q.Query(ctx, `
-		SELECT id::text, name, type, status, last_sync_at
+		SELECT id::text, name, type, status, last_sync_at, sync_interval_seconds
 		FROM integrations WHERE type = ANY($1::text[])
 		ORDER BY lower(name), id`, types)
 	if err != nil {
@@ -48,7 +48,7 @@ func loadProviders(ctx context.Context, q db.Querier, types []string) ([]Provide
 	out := make([]ProviderBrief, 0)
 	for rows.Next() {
 		var p ProviderBrief
-		if err := rows.Scan(&p.ID, &p.Name, &p.Type, &p.Status, &p.LastSyncAt); err != nil {
+		if err := rows.Scan(&p.ID, &p.Name, &p.Type, &p.Status, &p.LastSyncAt, &p.SyncIntervalSeconds); err != nil {
 			return nil, err
 		}
 		if p.LastSyncAt != nil {

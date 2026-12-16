@@ -6,7 +6,7 @@
   },
   "about": {
     "title": "Version",
-    "description": "Ce que cette instance exécute, et la dernière version stable publiée sur GitHub. Appliquer une mise à jour reste manuel : récupérer la nouvelle image et redémarrer le conteneur.",
+    "description": "Ce que cette instance exécute, et la dernière version stable publiée sur GitHub. Avec le sidecar de mise à jour activé, la version s'installe d'ici.",
     "current": "Version installée",
     "latest": "Dernière version",
     "status": "État",
@@ -19,6 +19,28 @@
     "neverChecked": "Jamais vérifiée",
     "unknown": "inconnue",
     "manualHint": "Les notes de version et les instructions de mise à jour sont sur la page GitHub :",
-    "releasesPage": "releases"
+    "releasesPage": "releases",
+    "install": "Installer {{version}}",
+    "installHint": "Un clic récupère l'image publiée, redémarre le conteneur et vérifie la nouvelle version. Un retour arrière se fait en une ligne dans deploy/.env."
+  },
+  "install": {
+    "title": "Installer la version {{version}}",
+    "description": "Le sidecar de mise à jour récupère l'image publiée, l'épingle dans deploy/.env et redéploie le conteneur infradash. Le serveur redémarre : brève déconnexion pour tout le monde, les agents continuent de remonter leurs données.",
+    "confirm": "Installer et redémarrer",
+    "confirmHint": "La mise à jour prend généralement une à deux minutes (téléchargement de l'image compris). La page se recharge toute seule dès que la nouvelle version répond.",
+    "phase": {
+      "confirm": "Prêt à installer.",
+      "running": "Récupération de l'image et redéploiement du conteneur…",
+      "verifying": "Conteneur redémarré, en attente de réponse de la nouvelle version…",
+      "success": "Mise à jour appliquée.",
+      "failed": "La mise à jour a échoué. La version précédente tourne toujours (ou relancez-la avec : docker compose up -d)."
+    },
+    "running": "En cours…",
+    "verifying": "Vérification finale…",
+    "success": "Mise à jour appliquée, rechargement…",
+    "errors": {
+      "apply": "La mise à jour n'a pas pu être lancée.",
+      "generic": "La mise à jour ne s'est pas terminée. Consultez les logs du sidecar (docker compose logs updater)."
+    }
   }
 }

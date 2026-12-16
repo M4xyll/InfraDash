@@ -15,6 +15,7 @@ import { AlertsSection } from './AlertsSection'
 import { BandwidthSection } from './BandwidthSection'
 import { GeneralSection } from './GeneralSection'
 import { LeaveGuard } from './LeaveGuard'
+import { RealtimeSection } from './RealtimeSection'
 import { RetentionSection } from './RetentionSection'
 import { SecuritySection } from './SecuritySection'
 import { UnsavedChangesBar } from './UnsavedChangesBar'
@@ -68,6 +69,7 @@ export function SettingsForm({ settings, readOnly }: SettingsFormProps) {
         <legend className="sr-only">{t('title')}</legend>
         <GeneralSection readOnly={readOnly} />
         <BandwidthSection />
+        <RealtimeSection />
         <RetentionSection />
         <SecuritySection readOnly={readOnly} />
         <AlertsSection />

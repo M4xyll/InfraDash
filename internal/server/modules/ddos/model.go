@@ -48,6 +48,9 @@ type ProviderBrief struct {
 	Type       string     `json:"type"`
 	Status     string     `json:"status"`
 	LastSyncAt *time.Time `json:"last_sync_at"`
+	// Seconds between two provider syncs: the fastest the provider data can
+	// change, so clients never poll the DDoS views faster than this.
+	SyncIntervalSeconds int `json:"sync_interval_seconds"`
 }
 
 // TimelineDay aggregates the attacks started on one UTC day.

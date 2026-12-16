@@ -11,6 +11,39 @@ application; 3.0.0 replaces them with a single Go server, Go agents and a React 
 
 ## [Unreleased]
 
+## [3.2.0] - 2026-12-16
+
+### Added
+
+- Configurable realtime cadence: the new `realtime.update_ms` setting
+  (500 ms..10 s, default 5 s, public) sets how often the server pushes live
+  values (`bandwidth.total`, `metrics.live`) to open dashboards. It is edited
+  in Settings → Realtime with a stepped slider (500 ms, 1, 2, 3, 5, 10 s) and
+  takes effect on the next tick, without a restart. The frontend bandwidth and
+  metrics views read the cadence from `GET /api/v1/settings/public` and adapt
+  their charts automatically.
+
+- Anti-DDoS polling respects the providers' own pace: the provider summaries
+  now carry `sync_interval_seconds`, and the DDoS views never refetch faster
+  than the smallest provider sync interval (or the realtime cadence, whichever
+  is larger) — a fast user cadence can no longer hammer the provider API
+  beyond its rate limit.
+
+- In-app updates: a one-click "Install {version}" flow in Settings → About
+  that pulls the new release and rolls the server without touching a
+  terminal. A dedicated sidecar (`deploy/updater`, disabled by default) is the
+  only component with access to the Docker socket: it pins the requested
+  release in `deploy/.env`, pulls the image and recreates the service. The
+  server proxies it through `GET /api/v1/updates/status`,
+  `POST /api/v1/updates/apply` and `GET /api/v1/updates/jobs/{id}`
+  [settings:write]; the dialog streams the sidecar log live, then waits for
+  the restarted server to report the new version. The sidecar only accepts
+  images under the configured prefix with a strict semver tag, and every
+  update is audited (`server.update`). Enable it with `INFRADASH_UPDATER_URL`,
+  `INFRADASH_UPDATER_TOKEN` and the `updater` compose profile — see
+  deployment.md §9. The release workflow now publishes
+  `ghcr.io/m4xyll/infradash-updater` alongside the application image.
+
 ## [3.1.0] - 2026-12-16
 
 ### Added
@@ -286,7 +319,9 @@ First public release, under the GPL 3.0 license.
   Query for data fetching.
 - **Stack**: Next.js 14, TypeScript, Prisma, PostgreSQL 16, Express backend.
 
-[Unreleased]: https://github.com/M4xyll/InfraDash/compare/V3...HEAD
+[Unreleased]: https://github.com/M4xyll/InfraDash/compare/v3.2.0...HEAD
+[3.2.0]: https://github.com/M4xyll/InfraDash/compare/v3.1.0...v3.2.0
+[3.1.0]: https://github.com/M4xyll/InfraDash/compare/V3...v3.1.0
 [3.0.0]: https://github.com/M4xyll/InfraDash/compare/V2...V3
 [2.0.0]: https://github.com/M4xyll/InfraDash/compare/V1...V2
 [1.0.0]: https://github.com/M4xyll/InfraDash/tree/V1

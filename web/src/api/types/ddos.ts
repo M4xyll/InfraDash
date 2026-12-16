@@ -44,6 +44,8 @@ export interface DDoSSummary {
     type: string
     status: string
     last_sync_at: Timestamp | null
+    /** Seconds between two syncs: the fastest the provider data can change. */
+    sync_interval_seconds: number
   }[]
   /** Last 30 days; `day` is YYYY-MM-DD. */
   timeline: { day: string; attacks: number; peak_bps: number | null }[]
