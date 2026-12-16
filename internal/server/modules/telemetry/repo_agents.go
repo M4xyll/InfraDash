@@ -63,7 +63,8 @@ func agentWhere(f agentFilter) (string, []any) {
 	if f.Q != "" {
 		p := add(likePattern(f.Q))
 		conds = append(conds, fmt.Sprintf(`(a.name ILIKE %[1]s ESCAPE '\' OR ag.hostname ILIKE %[1]s ESCAPE '\'
-			OR ag.version ILIKE %[1]s ESCAPE '\' OR host(ag.last_ip) ILIKE %[1]s ESCAPE '\')`, p))
+			OR ag.version ILIKE %[1]s ESCAPE '\' OR host(ag.last_ip) ILIKE %[1]s ESCAPE '\'
+			OR ag.id::text ILIKE %[1]s ESCAPE '\')`, p))
 	}
 	if len(conds) == 0 {
 		return "", args

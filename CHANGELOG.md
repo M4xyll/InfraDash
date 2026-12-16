@@ -11,6 +11,15 @@ application; 3.0.0 replaces them with a single Go server, Go agents and a React 
 
 ## [Unreleased]
 
+## [3.2.1] - 2026-12-16
+
+### Fixed
+
+- Agent search by id: the `q` filter of `GET /api/v1/agents` now also matches
+  the agent's UUID, so the "Open in agent" deep link of an asset page (which
+  opens the agents list searched by agent id) finds the agent instead of an
+  empty list.
+
 ## [3.2.0] - 2026-12-16
 
 ### Added
@@ -319,7 +328,8 @@ First public release, under the GPL 3.0 license.
   Query for data fetching.
 - **Stack**: Next.js 14, TypeScript, Prisma, PostgreSQL 16, Express backend.
 
-[Unreleased]: https://github.com/M4xyll/InfraDash/compare/v3.2.0...HEAD
+[Unreleased]: https://github.com/M4xyll/InfraDash/compare/v3.2.1...HEAD
+[3.2.1]: https://github.com/M4xyll/InfraDash/compare/v3.2.0...v3.2.1
 [3.2.0]: https://github.com/M4xyll/InfraDash/compare/v3.1.0...v3.2.0
 [3.1.0]: https://github.com/M4xyll/InfraDash/compare/V3...v3.1.0
 [3.0.0]: https://github.com/M4xyll/InfraDash/compare/V2...V3

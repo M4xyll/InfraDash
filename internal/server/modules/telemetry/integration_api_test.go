@@ -55,6 +55,11 @@ func TestAgentsAPI(t *testing.T) {
 	if list.Total != 1 || list.Items[0].ID != b.AgentID {
 		t.Fatalf("search %+v", list)
 	}
+	// Searching by the agent UUID (the "Open in agent" deep link).
+	h.admin.Do(http.MethodGet, "/api/v1/agents?q="+a.AgentID, nil).Expect(t, http.StatusOK).JSON(t, &list)
+	if list.Total != 1 || list.Items[0].ID != a.AgentID {
+		t.Fatalf("search by id %+v", list)
+	}
 	h.admin.Do(http.MethodGet, "/api/v1/agents?q=%25", nil).Expect(t, http.StatusOK).JSON(t, &list)
 	if list.Total != 0 {
 		t.Fatal("LIKE wildcard not escaped")

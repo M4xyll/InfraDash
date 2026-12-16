@@ -454,7 +454,8 @@ interface InstallInfo {
 }
 interface InstallCommands { command: string; premium_command: string; uninstall_command: string }
 ```
-* `GET /api/v1/agents?status&online&q&limit&offset` [agents:read] → `List<Agent>`
+* `GET /api/v1/agents?status&online&q&limit&offset` [agents:read] → `List<Agent>` (q matches
+  name, hostname, version, last IP or agent id)
 * `GET /api/v1/agents/{id}` [agents:read] → `Agent`
 * `PATCH /api/v1/agents/{id}` [agents:write] `{ report_interval_seconds? /* 5..3600 */; collect_docker?; collect_proxmox? }` → `Agent`
 * `POST /api/v1/agents/{id}/revoke` [agents:write] → `Agent` (status `revoked`)
