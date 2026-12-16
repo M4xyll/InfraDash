@@ -19,6 +19,7 @@ function subnet(id: string, cidr: string, parent: string | null = null): Subnet 
     is_public: false,
     tags: [],
     parent_subnet_id: parent,
+    ranges: [],
     usage: {
       size: '256',
       assigned: 0,

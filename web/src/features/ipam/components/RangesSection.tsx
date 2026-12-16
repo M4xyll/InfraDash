@@ -52,12 +52,10 @@ export function RangesSection({ subnet, canWrite }: RangesSectionProps) {
               {canWrite ? (
                 <IconButton
                   size="sm"
-                  variant="ghost"
-                  aria-label={t('ranges.remove', { first: range.first })}
+                  label={t('ranges.remove', { first: range.first })}
+                  icon={<Trash2 aria-hidden />}
                   onClick={() => setToRemove(range)}
-                >
-                  <Trash2 aria-hidden />
-                </IconButton>
+                />
               ) : null}
             </li>
           ))}
@@ -88,8 +86,9 @@ function toHex(ip: string): string {
     return groups.map((g) => Number(g).toString(16).padStart(2, '0')).join('')
   }
   // IPv6: strip the zone, expand :: into the missing zero groups.
-  const clean = ip.split('%')[0]
-  const [head, tail = ''] = clean.split('::')
+  const parts = ip.split('%')[0]?.split('::') ?? []
+  const head = parts[0] ?? ''
+  const tail = parts[1] ?? ''
   const headGroups = head ? head.split(':') : []
   const tailGroups = tail ? tail.split(':') : []
   const missing = Math.max(8 - headGroups.length - tailGroups.length, 0)

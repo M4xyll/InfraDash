@@ -84,6 +84,7 @@ const TONES: { [K in StatusKind]: ToneMap<string> } = {
     network: 'neutral',
     broadcast: 'neutral',
     gateway: 'neutral',
+    not_ours: 'neutral',
   } satisfies ToneMap<SlotStatus>,
 }
 
