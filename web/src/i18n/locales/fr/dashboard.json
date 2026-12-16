@@ -108,7 +108,9 @@
     "empty": {
       "title": "Aucun équipement",
       "description": "Ajoutez votre premier serveur, ou installez un agent qui s'enregistrera tout seul."
-    }
+    },
+    "dismiss": "Indisponibilité attendue — passer en maintenance",
+    "dismissed": "{{name}} passé en maintenance : il n’apparaît plus comme un problème."
   },
   "bandwidth": {
     "title": "Bande passante",

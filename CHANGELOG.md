@@ -13,6 +13,14 @@ application; 3.0.0 replaces them with a single Go server, Go agents and a React 
 
 ### Added
 
+- Dismiss an expected outage: each row of the dashboard problems panel has a
+  "put in maintenance" action (assets:write) for a down whose outage is
+  expected (planned works, known flap). The asset switches to the maintenance
+  status, leaves the problems list and the status summary, and no notification
+  is sent for the transition; the engine keeps recomputing its real status, so
+  ending maintenance from the asset page brings the problem back if the asset
+  is still down.
+
 - Update check: the web UI compares the running server version (`GET /api/v1/version`)
   with the latest stable GitHub release and shows a dismissible badge in the top bar,
   plus a "Version" section in Settings with the installed version, the latest release,

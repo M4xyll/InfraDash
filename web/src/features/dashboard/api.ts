@@ -1,4 +1,10 @@
-import { useQueries, useQuery, type UseQueryResult } from '@tanstack/react-query'
+import {
+  useQueries,
+  useQuery,
+  useMutation,
+  useQueryClient,
+  type UseQueryResult,
+} from '@tanstack/react-query'
 
 import { api } from '@/api/client'
 import { queryRoots } from '@/api/queryKeys'
@@ -82,5 +88,25 @@ export function useUnlistedCounts(lookups: readonly KindStatusLookup[]): ExactUn
       staleTime: 30_000,
     })),
     combine: combineCounts,
+  })
+}
+
+/**
+ * `PATCH /assets/{id}` with `maintenance: true` [assets:write]: dismisses a
+ * down whose outage is expected (planned works, known flap...). The asset
+ * switches to the maintenance status, so it leaves the problems list and the
+ * status summary stops counting it as a problem; the engine keeps recomputing
+ * its real status underneath, which comes back as soon as maintenance ends.
+ */
+export function useDismissProblem() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id }: { id: string }) =>
+      api.patch<Asset>(`/assets/${id}`, { maintenance: true }),
+    onSuccess: () => {
+      for (const root of [queryRoots.overview, queryRoots.assets, queryRoots.status]) {
+        void queryClient.invalidateQueries({ queryKey: root })
+      }
+    },
   })
 }

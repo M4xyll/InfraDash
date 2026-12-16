@@ -99,7 +99,9 @@
     "empty": {
       "title": "No assets yet",
       "description": "Add your first server, or install an agent and let it register itself."
-    }
+    },
+    "dismiss": "Expected downtime — put in maintenance",
+    "dismissed": "{{name}} put in maintenance: it no longer shows up as a problem."
   },
   "bandwidth": {
     "title": "Bandwidth",
