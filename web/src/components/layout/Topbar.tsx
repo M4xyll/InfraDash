@@ -2,6 +2,7 @@ import { Menu } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { IconButton } from '@/components/ui/IconButton'
+import { UpdateBadge } from '@/features/updates/components/UpdateBadge'
 
 import { ConnectionIndicator } from './ConnectionIndicator'
 import { LanguageSwitcher } from './LanguageSwitcher'
@@ -27,6 +28,7 @@ export function Topbar({ onOpenNav }: { onOpenNav: () => void }) {
       {/* ml-auto keeps the controls right-aligned on pages without breadcrumbs (404). */}
       <div className="ml-auto flex items-center gap-1.5">
         <SearchTrigger />
+        <UpdateBadge />
         <ConnectionIndicator className="hidden sm:inline-flex" />
         <ThemeToggle />
         <LanguageSwitcher />

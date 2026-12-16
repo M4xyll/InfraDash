@@ -1,0 +1,24 @@
+{
+  "badge": {
+    "available": "{{version}} available",
+    "title": "Version {{version}} is available — open the release page",
+    "dismiss": "Hide until the next release"
+  },
+  "about": {
+    "title": "Version",
+    "description": "What this instance runs, and the latest stable release published on GitHub. Applying an update is always manual: pull the new image and restart the container.",
+    "current": "Installed version",
+    "latest": "Latest release",
+    "status": "Status",
+    "upToDate": "Up to date.",
+    "available": "Version {{version}} is available.",
+    "failed": "Check failed (GitHub unreachable or rate-limited).",
+    "checkNow": "Check now",
+    "checking": "Checking…",
+    "checkedAtPrefix": "Last checked",
+    "neverChecked": "Never checked",
+    "unknown": "unknown",
+    "manualHint": "Release notes and upgrade instructions are on the GitHub releases page:",
+    "releasesPage": "releases"
+  }
+}

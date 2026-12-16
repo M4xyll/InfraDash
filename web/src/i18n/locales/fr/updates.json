@@ -1,0 +1,24 @@
+{
+  "badge": {
+    "available": "{{version}} disponible",
+    "title": "La version {{version}} est disponible — ouvrir la release",
+    "dismiss": "Masquer jusqu’à la prochaine version"
+  },
+  "about": {
+    "title": "Version",
+    "description": "Ce que cette instance exécute, et la dernière version stable publiée sur GitHub. Appliquer une mise à jour reste manuel : récupérer la nouvelle image et redémarrer le conteneur.",
+    "current": "Version installée",
+    "latest": "Dernière version",
+    "status": "État",
+    "upToDate": "À jour.",
+    "available": "La version {{version}} est disponible.",
+    "failed": "Vérification impossible (GitHub injoignable ou limite de débit).",
+    "checkNow": "Vérifier",
+    "checking": "Vérification…",
+    "checkedAtPrefix": "Dernière vérification",
+    "neverChecked": "Jamais vérifiée",
+    "unknown": "inconnue",
+    "manualHint": "Les notes de version et les instructions de mise à jour sont sur la page GitHub :",
+    "releasesPage": "releases"
+  }
+}

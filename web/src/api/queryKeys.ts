@@ -8,6 +8,7 @@ export const queryRoots = {
   me: ['me'],
   setup: ['setup'],
   settings: ['settings'],
+  system: ['system'],
   overview: ['overview'],
   search: ['search'],
   assets: ['assets'],

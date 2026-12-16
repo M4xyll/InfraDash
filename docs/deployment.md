@@ -300,6 +300,10 @@ docker compose logs -f infradash          # "migration applied", "InfraDash serv
 
 - Migrations run at start-up, in a transaction per file; there is no automatic
   downgrade: roll back by restoring the pre-upgrade dump with the previous image.
+- The web UI checks GitHub for a newer stable release (read-only, from the browser, so
+  it also works when the server itself cannot reach api.github.com) and shows a badge
+  in the top bar plus a "Version" section in Settings. It never updates anything by
+  itself: applying the steps below stays manual.
 - The image ships the agent binaries of the same version; re-run the install command on a
   host (it keeps the enrollment) to upgrade its agent. Older agents keep reporting while the
   protocol version is supported.

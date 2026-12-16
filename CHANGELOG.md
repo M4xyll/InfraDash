@@ -11,6 +11,18 @@ application; 3.0.0 replaces them with a single Go server, Go agents and a React 
 
 ## [Unreleased]
 
+### Added
+
+- Update check: the web UI compares the running server version (`GET /api/v1/version`)
+  with the latest stable GitHub release and shows a dismissible badge in the top bar,
+  plus a "Version" section in Settings with the installed version, the latest release,
+  the time of the last check and a manual "check now". The check runs in the browser
+  (read-only calls to api.github.com, allowed by the CSP, cached for 6 h in
+  localStorage), so it also works on installs whose server cannot reach GitHub
+  directly (e.g. IPv4-only hosts). Applying an update stays a manual operator action.
+
+## [3.0.1] - 2026-12-15
+
 ### Fixed
 
 - Generic HTTP anti-DDoS providers reporting attacked hosts as single-host prefixes

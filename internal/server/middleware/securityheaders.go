@@ -13,8 +13,9 @@ import (
 
 // The Content-Security-Policy of the SPA, split around connect-src which is
 // completed per request (see connectSources). No inline scripts, no
-// third-party origins: the SPA self-hosts every asset (fonts included) so it
-// also works air-gapped.
+// third-party origins besides the read-only GitHub API used by the update
+// check: the SPA self-hosts every asset (fonts included) so it also works
+// air-gapped.
 var (
 	cspHead = strings.Join([]string{
 		"default-src 'self'",
@@ -68,11 +69,17 @@ func buildCSP(connect []string) string {
 	return cspHead + strings.Join(connect, " ") + cspTail
 }
 
-// connectSources returns 'self' plus the ws(s) origins of the request host and
-// of the public URL. The Host header only reaches the policy after strict
-// validation so it can never inject CSP syntax.
+// updateCheckSource lets the SPA ask api.github.com for the latest release of
+// the update check (CORS-enabled, unauthenticated GET). The SPA only reads the
+// release metadata; nothing else is ever sent to GitHub.
+const updateCheckSource = "https://api.github.com"
+
+// connectSources returns 'self', the GitHub origin used by the update check,
+// and the ws(s) origins of the request host and of the public URL. The Host
+// header only reaches the policy after strict validation so it can never
+// inject CSP syntax.
 func connectSources(r *http.Request, publicWS string) []string {
-	out := []string{"'self'"}
+	out := []string{"'self'", updateCheckSource}
 	if safeCSPHost(r.Host) {
 		if o, ok := normalizeOrigin(httpx.Scheme(r) + "://" + r.Host); ok {
 			out = append(out, websocketOrigin(o))

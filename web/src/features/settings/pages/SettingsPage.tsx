@@ -9,6 +9,7 @@ import { PERMISSIONS } from '@/lib/permissions'
 
 import { useSettings } from '../api'
 import { SettingsForm } from '../components/SettingsForm'
+import { AboutSection } from '@/features/updates/components/AboutSection'
 
 /** /settings: instance-wide configuration. */
 export function SettingsPage() {
@@ -32,6 +33,7 @@ export function SettingsPage() {
       {!canWrite ? (
         <p className="-mt-2 mb-4 text-sm text-fg-subtle">{t('readOnly.description')}</p>
       ) : null}
+      <AboutSection />
       {settings.data ? (
         <SettingsForm settings={settings.data} readOnly={!canWrite} />
       ) : settings.error ? (

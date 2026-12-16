@@ -38,7 +38,8 @@ func TestSecurityHeadersStatic(t *testing.T) {
 	csp := h.Get("Content-Security-Policy")
 	for _, d := range []string{
 		"default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'",
-		"img-src 'self' data: blob:", "font-src 'self' data:", "connect-src 'self' ws://dash.lan:8080",
+		"img-src 'self' data: blob:", "font-src 'self' data:",
+		"connect-src 'self' https://api.github.com ws://dash.lan:8080",
 		"worker-src 'self' blob:", "frame-ancestors 'none'", "base-uri 'self'",
 		"form-action 'self'", "object-src 'none'",
 	} {
@@ -60,7 +61,7 @@ func TestSecurityHeadersHSTSAndPublicURL(t *testing.T) {
 	if h.Get("Strict-Transport-Security") != "max-age=63072000; includeSubDomains" {
 		t.Fatalf("HSTS missing behind https proxy: %q", h.Get("Strict-Transport-Security"))
 	}
-	if csp := h.Get("Content-Security-Policy"); !strings.Contains(csp, "connect-src 'self' wss://10.0.0.5:8080 wss://dash.example.com;") {
+	if csp := h.Get("Content-Security-Policy"); !strings.Contains(csp, "connect-src 'self' https://api.github.com wss://10.0.0.5:8080 wss://dash.example.com;") {
 		t.Fatalf("unexpected connect-src in %q", csp)
 	}
 
@@ -75,7 +76,7 @@ func TestSecurityHeadersRejectsHostileHost(t *testing.T) {
 	r := httptest.NewRequest(http.MethodGet, "/", nil)
 	r.Host = "evil.test;script-src"
 	csp := serveSecurityHeaders(&config.Config{}, r).Get("Content-Security-Policy")
-	if strings.Contains(csp, "evil") || !strings.Contains(csp, "connect-src 'self';") {
+	if strings.Contains(csp, "evil") || !strings.Contains(csp, "connect-src 'self' https://api.github.com;") {
 		t.Fatalf("hostile host leaked into CSP: %q", csp)
 	}
 }
