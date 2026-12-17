@@ -49,6 +49,7 @@ describe('navigation', () => {
     ).flatMap((g) => g.items.map((i) => i.id))
     expect(ids).toContain('ddos')
     expect(ids).not.toContain('backups')
+    expect(ids).not.toContain('energy')
     expect(ids).toContain('storage')
   })
 })

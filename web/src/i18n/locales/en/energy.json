@@ -1,0 +1,444 @@
+{
+  "title": "Energy & costs",
+  "tabs": {
+    "label": "Energy & costs sections",
+    "overview": "Overview",
+    "pdus": "PDUs",
+    "tariffs": "Tariffs"
+  },
+  "overview": {
+    "description": "Live power draw of your servers, what it costs, and the forecast for the month. Months and days are UTC."
+  },
+  "units": {
+    "perKwh": "{{price}}/kWh"
+  },
+  "status": {
+    "ok": "Reporting",
+    "error": "Error",
+    "pending": "Pending",
+    "disabled": "Paused"
+  },
+  "sourceTypes": {
+    "redfish": {
+      "label": "Redfish (BMC)",
+      "short": "Redfish",
+      "description": "The server’s management controller over HTTPS (iDRAC, iLO, XClarity, OpenBMC…)."
+    },
+    "ipmi": {
+      "label": "IPMI (DCMI)",
+      "short": "IPMI",
+      "description": "DCMI power reading from the BMC over IPMI 2.0 (RMCP+)."
+    },
+    "pdu": {
+      "label": "PDU outlets",
+      "short": "PDU",
+      "description": "Metered outlets of a power distribution unit, read over SNMP. One per power supply."
+    },
+    "manual": {
+      "label": "Fixed wattage",
+      "short": "Fixed",
+      "description": "A constant draw you enter, for hardware that cannot be measured."
+    }
+  },
+  "kpi": {
+    "live": "Live power",
+    "reporting_one": "{{reporting}} of {{count}} server reporting",
+    "reporting_other": "{{reporting}} of {{count}} servers reporting",
+    "errors_one": "{{count}} source in error",
+    "errors_other": "{{count}} sources in error",
+    "perHour": "Cost per hour",
+    "perHourHint": "At the current draw",
+    "noLiveDraw": "No live reading",
+    "noTariff": "No tariff applies",
+    "monthToDate": "This month so far",
+    "elapsed": "{{pct}} of {{month}} elapsed",
+    "elapsedAria": "Share of {{month}} elapsed",
+    "forecast": "Forecast",
+    "forecastHint": "End of {{month}}",
+    "lastMonth": "Last month"
+  },
+  "uncosted": {
+    "title": "No tariff applies to {{energy}} consumed this month",
+    "description": "This energy counts in the totals but in no cost: its servers have no tariff for their location and there is no default tariff.",
+    "action": "Set up tariffs"
+  },
+  "empty": {
+    "title": "No power source yet",
+    "description": "Give each server a power source from the Energy tab of its page. InfraDash then polls it, integrates the readings into energy and prices it with your tariffs.",
+    "servers": "Go to servers"
+  },
+  "daily": {
+    "title": "Energy per day",
+    "serverTitle": "Energy per day",
+    "description": "kWh per UTC day; hover a bar for its cost.",
+    "summary": "{{energy}} in total · {{cost}}",
+    "none": "Nothing recorded this month",
+    "emptyTitle": "Nothing recorded in {{month}}",
+    "emptyDescription": "Energy appears here once a power source has reported readings.",
+    "stats": "Average {{average}} per day with readings · busiest day {{day}} ({{peak}})",
+    "energy": "Energy",
+    "cost": "Cost ({{currency}})",
+    "aria": "Energy consumed per day in {{month}}",
+    "monthPicker": "Month",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month"
+  },
+  "servers": {
+    "title": "Servers",
+    "description": "Highest live draw first. Select a server to open its Energy tab.",
+    "name": "Server",
+    "location": "Location",
+    "source": "Source",
+    "noSource": "No source",
+    "live": "Live",
+    "avg24h": "Avg 24 h",
+    "monthToDate": "This month",
+    "monthToDateCost": "Cost so far",
+    "forecast": "Forecast",
+    "coverage": "Coverage",
+    "tariff": "Tariff",
+    "noTariff": "No tariff"
+  },
+  "pdus": {
+    "title": "PDUs",
+    "description": "Power distribution units whose metered outlets feed your servers, read over SNMP. Map outlets to a server from its Energy tab.",
+    "add": "Add PDU",
+    "name": "Name",
+    "location": "Location",
+    "address": "Address",
+    "snmp": "SNMP",
+    "profile": "Profile",
+    "multiplierShort": "× {{value}}",
+    "outlets": "Outlets",
+    "noOutlets": "No outlet mapped",
+    "actionsHeader": "Actions",
+    "actions": "Actions for {{name}}",
+    "edit": "Edit",
+    "test": "Read an outlet",
+    "delete": "Delete",
+    "emptyTitle": "No PDU yet",
+    "emptyDescription": "Add a metered PDU to measure servers through their power outlets, including both feeds of a dual-PSU server."
+  },
+  "profiles": {
+    "apc": {
+      "label": "APC",
+      "description": "PowerNet MIB, rPDU2 outlet active power"
+    },
+    "raritan": {
+      "label": "Raritan",
+      "description": "PDU2 MIB, outlet active power sensor"
+    },
+    "eaton": {
+      "label": "Eaton",
+      "description": "EATON-EPDU MIB, outletWatts"
+    },
+    "custom": {
+      "label": "Custom OID",
+      "description": "Any OID that returns the outlet’s power"
+    }
+  },
+  "pduForm": {
+    "createTitle": "Add a PDU",
+    "createDescription": "InfraDash sends one SNMP request per PDU and poll, however many outlets are mapped.",
+    "editTitle": "Edit {{name}}",
+    "submitCreate": "Add PDU",
+    "created": "PDU {{name}} added",
+    "updated": "PDU {{name}} saved",
+    "nameTaken": "A PDU with this name already exists",
+    "sections": {
+      "pdu": "PDU",
+      "snmp": "SNMP access",
+      "reading": "Reading outlet power"
+    },
+    "name": "Name",
+    "location": "Location",
+    "host": "Host",
+    "hostHint": "IP address or DNS name of the PDU’s management interface.",
+    "port": "Port",
+    "notes": "Notes",
+    "snmpVersion": "SNMP version",
+    "versions": {
+      "v2c": "v2c (community)",
+      "v3": "v3 (user-based)"
+    },
+    "community": "Community",
+    "communityHint": "Read-only community is enough.",
+    "v3Username": "Username",
+    "authProtocol": "Authentication",
+    "auth": {
+      "none": "None",
+      "sha": "SHA-1",
+      "sha256": "SHA-256"
+    },
+    "privProtocol": "Privacy (encryption)",
+    "privHint": "Requires authentication.",
+    "priv": {
+      "none": "None",
+      "aes": "AES-128"
+    },
+    "authPassword": "Authentication password",
+    "privPassword": "Privacy password",
+    "passwordLength": "8 to 256 characters.",
+    "authCleared": "The stored authentication password will be removed.",
+    "privCleared": "The stored privacy password will be removed.",
+    "retargetNote": "Secrets are stored write-only. Changing the host or the port requires typing them again, so they are never sent to a new address without you.",
+    "versionSwitchNote": "Switching the SNMP version discards the stored secrets: enter the new ones.",
+    "reenterHint": "The host or port changed: type this secret again.",
+    "readingDescription": "How the power of an outlet is read. Check the mapping with “Read an outlet” once saved.",
+    "profile": "Profile",
+    "oidTemplate": "OID template",
+    "oidTemplateHint": "Numeric OID with {outlet} where the outlet number goes.",
+    "multiplier": "Multiplier",
+    "multiplierHint": "Applied to the value read, e.g. 0.1 for a PDU reporting tenths of watts."
+  },
+  "pduTest": {
+    "title": "Read an outlet of {{name}}",
+    "description": "Reads the outlet once with the saved settings; nothing is stored.",
+    "outlet": "Outlet number",
+    "outletHint": "Outlet numbering starts at 1.",
+    "outletInvalid": "Enter a whole number between 1 and 4096",
+    "mappedTo": "Feeds {{name}}.",
+    "read": "Read"
+  },
+  "pduDelete": {
+    "title": "Delete {{name}}?",
+    "description": "The PDU and its SNMP credentials are removed. Energy already measured stays in the reports.",
+    "mapped_one": "{{count}} outlet still feeds a server: remove it from that server’s power source first.",
+    "mapped_other": "{{count}} outlets still feed servers: remove them from those servers’ power sources first.",
+    "conflict": "This PDU still feeds servers.",
+    "confirm": "Delete PDU",
+    "done": "PDU {{name}} deleted"
+  },
+  "test": {
+    "ok": "Reading succeeded",
+    "failed": "Reading failed",
+    "rateLimited": "Too many tests",
+    "rateLimitedHint": "Tests are limited to 10 per minute. Wait a moment and try again."
+  },
+  "tariffs": {
+    "title": "Tariffs",
+    "description": "Price per kWh for each location, and a default tariff for servers without one. Any currency.",
+    "howItWorks": "Costs are always computed from the price history: the tariff of an hour is the location’s price in effect then, else the default tariff. Adding or editing a past price re-prices the consumption since that date.",
+    "add": "Add tariff",
+    "addPrice": "New price",
+    "addDefault": "Add a default tariff",
+    "default": {
+      "title": "Default tariff",
+      "short": "Default tariff",
+      "description": "Applies to servers whose location has no tariff."
+    },
+    "since": "Since {{from}}",
+    "range": "{{from}} – {{to}}",
+    "current": "Current",
+    "upcoming": "Upcoming",
+    "actions": "Actions for the price {{range}}",
+    "edit": "Edit",
+    "delete": "Delete",
+    "emptyTitle": "No tariff yet",
+    "emptyDescription": "Without a tariff, energy is measured but not priced. Start with a default tariff; add location prices where they differ.",
+    "noDefaultTitle": "No default tariff",
+    "noDefaultDescription": "Servers without a location tariff are not priced."
+  },
+  "tariffForm": {
+    "createTitle": "Add a price",
+    "createDescription": "A new price applies from its start date until the next price of the same scope.",
+    "editTitle": "Edit price",
+    "submitCreate": "Add price",
+    "created": "Price added",
+    "updated": "Price saved",
+    "scope": "Applies to",
+    "scopeLocation": "A location",
+    "scopeLocationHint": "Servers of that location, instead of the default tariff.",
+    "location": "Location",
+    "currency": "Currency",
+    "currencyHint": "ISO code",
+    "price": "Price per kWh",
+    "priceHint": "Up to 6 decimals.",
+    "effectiveFrom": "Effective from",
+    "effectiveFromHint": "UTC date. The price applies until the next one starts.",
+    "repricing": "Costs are recomputed from history: a start date in the past re-prices the consumption since that date.",
+    "backdated": "This date is in the past: the consumption since then will be re-priced with this price.",
+    "notes": "Notes",
+    "dateTaken": "This scope already has a price starting on that date"
+  },
+  "tariffDelete": {
+    "title": "Delete the price {{price}}?",
+    "description": "The hours it covered are re-priced with the previous price of the same scope, or the default tariff, or not at all.",
+    "confirm": "Delete price",
+    "done": "Price deleted"
+  },
+  "secret": {
+    "set": "Set",
+    "notSet": "Not set",
+    "replace": "Replace",
+    "clear": "Remove",
+    "undo": "Undo",
+    "willClear": "Will be removed on save",
+    "keepCurrent": "Keep current",
+    "newValue": "New value",
+    "replaceHint": "Leave as is with “Keep current” to keep the stored value.",
+    "reenterHint": "The destination changed: type this secret again.",
+    "reenterRequired": "Type the secret again: it is never sent to a new destination without you",
+    "replaceEmpty": "Enter the new value, or keep the current one",
+    "cannotClear": "This secret is required"
+  },
+  "assetTab": {
+    "notServerTitle": "Only servers have a power source",
+    "notServerDescription": "Virtual machines and containers draw power from their host: its energy includes theirs.",
+    "openHost": "Open the host’s energy",
+    "emptyTitle": "No power source",
+    "emptyDescription": "Read this server’s power from its BMC (Redfish or IPMI), from PDU outlets, or enter a fixed wattage. Energy and costs are then tracked from the first reading.",
+    "noSourceTitle": "No power source",
+    "noSourceDescription": "Measured energy is kept for the reports; configure a source to resume tracking.",
+    "configure": "Configure power source",
+    "askAdmin": "Ask someone with the energy write permission to configure it."
+  },
+  "sourceCard": {
+    "title": "Power source",
+    "disabledHint": "Paused: not polled and not projected in the forecast.",
+    "test": "Test",
+    "delete": "Delete power source",
+    "type": "Type",
+    "status": "Status",
+    "lastReading": "Last reading",
+    "noReading": "No reading yet",
+    "polling": "Polling",
+    "every": "Every {{interval}}",
+    "paused": "Paused",
+    "tls": "TLS",
+    "tlsVerified": "Certificate verified",
+    "tlsPinned": "Certificate pinned (SHA-256)",
+    "tlsUnverified": "Not verified",
+    "firstChassis": "First chassis reporting power",
+    "outlets_one": "Outlet",
+    "outlets_other": "Outlets ({{count}})",
+    "outlet": "outlet {{outlet}}"
+  },
+  "sourceForm": {
+    "createTitle": "Configure power source",
+    "editTitle": "Edit power source",
+    "description": "How InfraDash reads the power of {{name}}. Credentials stay on the InfraDash server.",
+    "created": "Power source of {{name}} configured",
+    "updated": "Power source of {{name}} saved",
+    "sections": {
+      "type": "Source",
+      "redfish": "Redfish BMC",
+      "ipmi": "IPMI BMC",
+      "pdu": "PDU outlets",
+      "manual": "Fixed wattage",
+      "polling": "Polling"
+    },
+    "type": "Type",
+    "typeSwitchNote": "Changing the type discards the stored credentials.",
+    "url": "BMC URL",
+    "urlHint": "https://host or https://host:port, without path.",
+    "urlRetarget": "Changing it requires typing the password again.",
+    "username": "Username",
+    "password": "Password",
+    "reenterUrl": "The URL changed: type the password again.",
+    "reenterHost": "The host or port changed: type the password again.",
+    "verifyTls": "Verify the TLS certificate",
+    "verifyTlsHint": "Turn off only for a self-signed certificate, and pin its fingerprint below.",
+    "fingerprint": "SHA-256 fingerprint",
+    "fingerprintHint": "Optional pin of the BMC certificate (64 hex digits, colons optional).",
+    "fingerprintRequired": "Required while verification is off: it pins the self-signed certificate.",
+    "chassisId": "Chassis ID",
+    "chassisIdHint": "Leave empty to use the first chassis that reports power.",
+    "host": "Host",
+    "hostRetarget": "Changing the host or port requires typing the password again.",
+    "port": "Port",
+    "ipmiUsernameHint": "At most 16 bytes.",
+    "ipmiPasswordHint": "At most 20 bytes (IPMI 2.0).",
+    "cipherSuite": "Cipher suite",
+    "cipherSuites": {
+      "0": "Automatic (17, else 3)",
+      "3": "3 (SHA-1, AES-128)",
+      "17": "17 (SHA-256, AES-128)"
+    },
+    "privilege": "Session privilege",
+    "privilegeHint": "Keep “User” unless the BMC refuses power readings to plain users.",
+    "privileges": {
+      "user": {
+        "label": "User",
+        "description": "Enough for DCMI power readings on most BMCs"
+      },
+      "operator": {
+        "label": "Operator",
+        "description": "For BMCs that refuse readings to users"
+      },
+      "administrator": {
+        "label": "Administrator",
+        "description": "Last resort: grants far more than reading power"
+      }
+    },
+    "pdu": "PDU",
+    "pduN": "PDU of outlet {{n}}",
+    "pickPdu": "Choose a PDU",
+    "outlet": "Outlet",
+    "outletN": "Outlet number {{n}}",
+    "addOutlet": "Add outlet",
+    "removeOutlet": "Remove outlet {{n}}",
+    "outletsHint": "One per power supply, up to 8. An outlet feeds one server at a time.",
+    "noPdus": "No PDU yet",
+    "noPdusHint": "Add the PDU first, then map its outlets here.",
+    "managePdus": "Manage PDUs",
+    "watts": "Power",
+    "wattsHint": "Constant draw used for every hour, up to 100,000 W.",
+    "enabled": "Poll this source",
+    "enabledHint": "When off, nothing is measured and the forecast does not project this server.",
+    "interval": "Poll interval",
+    "intervalHint": "10 to 3600 seconds. Gaps longer than 3 intervals are not bridged."
+  },
+  "sourceDelete": {
+    "title": "Delete the power source of {{name}}?",
+    "description": "Polling stops and the credentials are deleted. Energy measured so far is kept for the reports.",
+    "confirm": "Delete power source",
+    "done": "Power source of {{name}} deleted"
+  },
+  "serverMonth": {
+    "title": "This month",
+    "description": "UTC month to date, forecast and last month.",
+    "none": "No energy recorded for this server this month or last month.",
+    "live": "Live",
+    "perHour": "{{cost}} per hour",
+    "avg24h": "Average 24 h",
+    "monthToDate": "So far",
+    "forecast": "Forecast",
+    "lastMonth": "Last month",
+    "noCost": "Not priced",
+    "tariff": "Tariff",
+    "setTariff": "Set up tariffs",
+    "coverage": "Coverage",
+    "coverageHint": "Share of the tracked part of the month that has readings; the forecast fills the rest with the average power."
+  },
+  "history": {
+    "title": "Power draw",
+    "power": "Power",
+    "stats": "Average {{average}} · peak {{peak}} · low {{min}}",
+    "aria": "Power draw of the server, {{range}}",
+    "emptyTitle": "No readings in this period",
+    "emptyDescription": "Choose a longer range, or test the power source."
+  },
+  "validation": {
+    "httpsUrl": "Enter an https:// URL of the BMC (https://host or https://host:port)",
+    "urlExtra": "Only https://host[:port]: no credentials, path or query",
+    "host": "Enter a host name or an IP address",
+    "fingerprint": "Enter a SHA-256 fingerprint (64 hex digits, colons optional)",
+    "fingerprintRequired": "Required when certificate verification is off",
+    "chassisId": "1 to 128 letters, digits, dots, dashes or underscores",
+    "ipmiUsername": "At most 16 bytes",
+    "ipmiPassword": "At most 20 bytes (IPMI 2.0)",
+    "passwordTooLong": "At most 256 characters",
+    "outletCount": "List 1 to 8 outlets",
+    "outletTwice": "This outlet is listed twice",
+    "oidPlaceholder": "The OID must contain {outlet} exactly once",
+    "oid": "Enter a numeric OID such as 1.3.6.1.4.1.318.1.1.26.9.4.3.1.7.{outlet}",
+    "privNeedsAuth": "Privacy requires an authentication protocol",
+    "snmpPasswordShort": "At least 8 characters",
+    "locationRequired": "Choose a location",
+    "currency": "Enter a three-letter ISO 4217 code such as EUR or USD",
+    "priceDecimals": "At most 6 decimals",
+    "date": "Enter a valid date",
+    "dateTooOld": "The date must be in 2000 or later"
+  }
+}

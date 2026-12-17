@@ -21,6 +21,8 @@ export const PERMISSIONS = {
   integrationsRead: 'integrations:read',
   integrationsWrite: 'integrations:write',
   ddosRead: 'ddos:read',
+  energyRead: 'energy:read',
+  energyWrite: 'energy:write',
   usersRead: 'users:read',
   usersWrite: 'users:write',
   auditRead: 'audit:read',

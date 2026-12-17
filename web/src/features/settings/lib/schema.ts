@@ -17,6 +17,7 @@ export const SETTINGS_RANGES = {
   'security.session_max_hours': { min: 1, max: 2160 },
   'alerts.storage_warn_pct': { min: 50, max: 100 },
   'alerts.bandwidth_warn_pct': { min: 10, max: 100 },
+  'energy.hourly_retention_days': { min: 30, max: 3650 },
 } as const satisfies Partial<Record<keyof Settings, { min: number; max: number }>>
 
 export type RangedSetting = keyof typeof SETTINGS_RANGES
@@ -89,7 +90,8 @@ export const settingsSchema = z.object({
     storage_warn_pct: ranged('alerts.storage_warn_pct'),
     bandwidth_warn_pct: ranged('alerts.bandwidth_warn_pct'),
   }),
-  features: z.object({ backups: z.boolean(), ddos: z.boolean() }),
+  energy: z.object({ hourly_retention_days: ranged('energy.hourly_retention_days') }),
+  features: z.object({ backups: z.boolean(), ddos: z.boolean(), energy: z.boolean() }),
 })
 export type SettingsFormInput = z.input<typeof settingsSchema>
 export type SettingsFormValues = z.output<typeof settingsSchema>
@@ -115,7 +117,12 @@ export function toFormValues(s: Settings): SettingsFormInput {
       storage_warn_pct: s['alerts.storage_warn_pct'],
       bandwidth_warn_pct: s['alerts.bandwidth_warn_pct'],
     },
-    features: { backups: s['features.backups'], ddos: s['features.ddos'] },
+    energy: { hourly_retention_days: s['energy.hourly_retention_days'] },
+    features: {
+      backups: s['features.backups'],
+      ddos: s['features.ddos'],
+      energy: s['features.energy'],
+    },
   }
 }
 
@@ -135,8 +142,10 @@ export function fromFormValues(v: SettingsFormValues): Settings {
     'security.require_2fa': v.security.require_2fa,
     'alerts.storage_warn_pct': v.alerts.storage_warn_pct,
     'alerts.bandwidth_warn_pct': v.alerts.bandwidth_warn_pct,
+    'energy.hourly_retention_days': v.energy.hourly_retention_days,
     'features.backups': v.features.backups,
     'features.ddos': v.features.ddos,
+    'features.energy': v.features.energy,
   }
 }
 
@@ -164,6 +173,8 @@ export const SETTINGS_DEFAULTS: Settings = {
   'security.require_2fa': false,
   'alerts.storage_warn_pct': 85,
   'alerts.bandwidth_warn_pct': 80,
+  'energy.hourly_retention_days': 730,
   'features.backups': true,
   'features.ddos': true,
+  'features.energy': false,
 }

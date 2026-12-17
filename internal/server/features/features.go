@@ -1,6 +1,6 @@
 // Package features implements the optional feature modules an administrator
-// can switch on and off (docs/api.md §2 "Optional modules"): backups and
-// anti-DDoS. Niche features stay out of the way of instances that do not use
+// can switch on and off (docs/api.md §2 "Modules"): backups, anti-DDoS and
+// energy. Niche features stay out of the way of instances that do not use
 // them: a disabled module disappears from the UI, its API answers
 // 404 module_disabled and its background work idles. Its data is kept, so
 // switching it back on restores everything.
@@ -22,18 +22,21 @@ import (
 const (
 	Backups = "backups"
 	DDoS    = "ddos"
+	Energy  = "energy"
 )
 
 // settingKeys maps a feature to its setting.
 var settingKeys = map[string]string{
 	Backups: settings.FeatureBackups,
 	DDoS:    settings.FeatureDDoS,
+	Energy:  settings.FeatureEnergy,
 }
 
 // names are the human names used in error messages.
 var names = map[string]string{
 	Backups: "backups",
 	DDoS:    "anti-DDoS",
+	Energy:  "energy",
 }
 
 // Reader is the subset of *settings.Store the switches are read from.

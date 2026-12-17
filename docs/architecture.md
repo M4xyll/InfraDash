@@ -73,6 +73,9 @@ cmd/
 pkg/                         # importable by server AND agent
   protocol/                  # agent <-> server wire types (versioned)
   proxmox/                   # Proxmox VE API client + discovery helpers
+  redfish/                   # Redfish power reading client (BMC over HTTPS)
+  ipmi/                      # IPMI v2.0 / RMCP+ client (DCMI power reading)
+  snmp/                      # SNMP v2c / v3 (USM) Get client
 internal/
   server/
     config/                  # env-based configuration
@@ -115,6 +118,8 @@ internal/
                              #   protected IPs, POST /api/hooks/ddos/{id}
       integrations/          # integration registry + scheduler, Proxmox sync
       views/                 # topology graph + layouts, overview (dashboard/TV), search
+      energy/                # power sources (Redfish, IPMI, PDU SNMP, manual), poller, hourly
+                             #   energy, tariffs per location, costs and monthly forecast
   agent/                     # agent internals (config, collectors, transport, runner)
   installer/                 # installer internals (steps engine + TUI)
 web/                         # React + TypeScript + Vite SPA
@@ -126,11 +131,11 @@ docs/
 ```
 
 **Optional modules.** Niche features can be switched off by an administrator with the public
-`features.*` settings (`internal/server/features`): `backups` (storage module's backup routes)
-and `ddos` (ddos module + `ddos` integration types). A switched-off module keeps its data,
-answers `404 module_disabled` through `features.Gate`, and its workers idle; the SPA hides its
-pages and widgets. Add a module switch by declaring a `features.<name>` bool setting and gating
-its routes — never by deleting data.
+`features.*` settings (`internal/server/features`): `backups` (storage module's backup routes),
+`ddos` (ddos module + `ddos` integration types) and `energy`. A switched-off module keeps its
+data, answers `404 module_disabled` through `features.Gate`, and its workers idle; the SPA hides
+its pages and widgets. Add a module switch by declaring a `features.<name>` bool setting and
+gating its routes — never by deleting data.
 
 Modules are registered in `internal/server/app/modules.go`, one line each. Order matters
 in one case: a module exposing integration types (`TypeDefs()`, e.g. `ddos`) must be
@@ -220,7 +225,7 @@ another module's internals.
 | Agent tokens | Enrollment tokens `ide_…` (single/limited use, short expiry) exchanged for a per-agent secret `ida_…`; SHA-256 stored; revocable |
 | Authorization | RBAC: roles = permission sets; every route declares its permission; ownership checks on personal resources |
 | First run | `/setup` requires a one-time setup token printed in server logs (or `INFRADASH_SETUP_TOKEN`) so nobody can claim a fresh public instance |
-| Secrets at rest | Integration/notification secrets and TOTP secrets encrypted with AES-256-GCM using `INFRADASH_SECRET_KEY` (32 bytes, base64); never returned by the API |
+| Secrets at rest | Integration/notification/energy (BMC, SNMP) secrets and TOTP secrets encrypted with AES-256-GCM using `INFRADASH_SECRET_KEY` (32 bytes, base64); never returned by the API |
 | Transport | HSTS when TLS; agent refuses plain HTTP unless explicitly allowed; optional TLS fingerprint pinning (agent ↔ server, server ↔ Proxmox) |
 | Headers | Strict CSP (`script-src 'self'`), `X-Content-Type-Options`, `Referrer-Policy: no-referrer`, `frame-ancestors 'none'`, `Permissions-Policy` |
 | Outbound requests | Timeouts, response size limits, cloud-metadata addresses blocked for HTTP monitors/webhooks |
@@ -277,6 +282,7 @@ are written to `status_events` too and published as `monitor.status_changed`; on
 | integrations | `integrations` (status, `last_sync_at`, `last_error` included); **Proxmox sync** through `discovery` |
 | ddos | `ddos_events`, `ddos_protected_ips`; inbound `POST /api/hooks/ddos/{id}` |
 | views | `topology_layouts` |
+| energy | `energy_sources`, `energy_source_outlets`, `energy_pdus`, `energy_samples`, `energy_hourly`, `energy_tariffs` |
 
 Discovered rows (`source <> 'manual'`): sync overwrites runtime fields (state, sizes,
 usage) but never user fields (`description`, `tags`, `location_id`, `notes`,
@@ -298,6 +304,7 @@ and `{"type":"pong"}`.
 | `inventory` | `asset.created`, `asset.updated`, `asset.deleted` | `assets:read` |
 | `metrics` | `metrics.live` (per report), `bandwidth.total` (every 5 s) | `metrics:read`, `overview:read` |
 | `ddos` | `ddos.event_started`, `ddos.event_updated`, `ddos.event_ended` | `ddos:read`, `overview:read` |
+| `energy` | `energy.reading` (per successful poll of a power source) | `energy:read` |
 
 The hub subscribes to the event bus and fans events out to WebSocket clients
 (bounded per-client buffers; slow clients are dropped, never block publishers).

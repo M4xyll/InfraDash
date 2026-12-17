@@ -15,17 +15,22 @@ function approx(value: unknown, secondsPerUnit: number): string | undefined {
     : undefined
 }
 
-/** How long raw metrics, rollups, monitor results and audit entries are kept. */
+/**
+ * How long raw metrics, rollups, monitor results and audit entries are kept,
+ * plus hourly energy while the energy module is on.
+ */
 export function RetentionSection() {
   const { t } = useTranslation('settings')
   const { control } = useFormContext<SettingsFormInput>()
-  const [rawHours, rollupDays, monitorDays, auditDays] = useWatch({
+  const [rawHours, rollupDays, monitorDays, auditDays, energyDays, energyOn] = useWatch({
     control,
     name: [
       'metrics.raw_retention_hours',
       'metrics.rollup_retention_days',
       'monitoring.results_retention_days',
       'audit.retention_days',
+      'energy.hourly_retention_days',
+      'features.energy',
     ],
   })
   const hint = (value: string | undefined) => (value ? t('keptFor', { value }) : undefined)
@@ -61,6 +66,14 @@ export function RetentionSection() {
           unit={t('units.days')}
           hint={hint(approx(auditDays, 86_400))}
         />
+        {energyOn ? (
+          <RangedNumberField
+            setting="energy.hourly_retention_days"
+            label={t('fields.energyRetention.label')}
+            unit={t('units.days')}
+            hint={hint(approx(energyDays, 86_400))}
+          />
+        ) : null}
       </div>
       <p className="text-xs text-fg-subtle">{t('sections.retention.note')}</p>
     </SettingsSection>

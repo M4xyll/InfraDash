@@ -8,6 +8,7 @@ import (
 	"github.com/M4xyll/InfraDash/internal/server/integrationsapi"
 	"github.com/M4xyll/InfraDash/internal/server/modules/auditlog"
 	"github.com/M4xyll/InfraDash/internal/server/modules/ddos"
+	"github.com/M4xyll/InfraDash/internal/server/modules/energy"
 	"github.com/M4xyll/InfraDash/internal/server/modules/integrations"
 	"github.com/M4xyll/InfraDash/internal/server/modules/inventory"
 	"github.com/M4xyll/InfraDash/internal/server/modules/ipam"
@@ -87,6 +88,7 @@ func registry() []moduleSpec {
 		module("telemetry", telemetry.New),
 		module("monitoring", monitoring.New),
 		module("notifications", notifications.New),
+		module("energy", energy.New),
 		module("ddos", ddos.New), // integration type provider: before "integrations"
 		{name: "integrations", build: buildIntegrations},
 		module("views", views.New),

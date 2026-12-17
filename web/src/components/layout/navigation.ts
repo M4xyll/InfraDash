@@ -19,6 +19,7 @@ import {
   Tv,
   Users,
   Waypoints,
+  Zap,
   type LucideIcon,
 } from 'lucide-react'
 import { matchPath } from 'react-router'
@@ -114,6 +115,14 @@ export const NAV_GROUPS: readonly NavGroup[] = [
         labelKey: 'layout:nav.locations',
         icon: MapPin,
         permission: PERMISSIONS.assetsRead,
+      },
+      {
+        id: 'energy',
+        to: '/energy',
+        labelKey: 'layout:nav.energy',
+        icon: Zap,
+        permission: PERMISSIONS.energyRead,
+        feature: 'energy',
       },
     ],
   },

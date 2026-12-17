@@ -1,8 +1,9 @@
 /** docs/api.md §2 "Realtime" and architecture.md §7. */
 import type { DDoSEvent } from './ddos'
+import type { EnergyReading } from './energy'
 import type { AssetKind, AssetStatus, Timestamp, Uuid } from './common'
 
-export type RealtimeTopic = 'status' | 'inventory' | 'metrics' | 'ddos'
+export type RealtimeTopic = 'status' | 'inventory' | 'metrics' | 'ddos' | 'energy'
 
 /** `POST /realtime/ticket`: one-time ticket, valid 30 s. */
 export interface RealtimeTicket {
@@ -97,6 +98,7 @@ export interface RealtimeEventMap {
   'ddos.event_started': DDoSEvent
   'ddos.event_updated': DDoSEvent
   'ddos.event_ended': DDoSEvent
+  'energy.reading': EnergyReading
 }
 
 export type RealtimeEventName = keyof RealtimeEventMap
@@ -114,4 +116,5 @@ export const REALTIME_EVENT_TOPIC: Record<RealtimeEventName, RealtimeTopic> = {
   'ddos.event_started': 'ddos',
   'ddos.event_updated': 'ddos',
   'ddos.event_ended': 'ddos',
+  'energy.reading': 'energy',
 }

@@ -1,4 +1,4 @@
-import { Blocks, DatabaseBackup, ShieldCheck, type LucideIcon } from 'lucide-react'
+import { Blocks, DatabaseBackup, ShieldCheck, Zap, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useController, useFormContext } from 'react-hook-form'
 
@@ -11,6 +11,7 @@ import { SettingsSection } from './SettingsSection'
 const MODULES: { feature: Feature; icon: LucideIcon }[] = [
   { feature: 'backups', icon: DatabaseBackup },
   { feature: 'ddos', icon: ShieldCheck },
+  { feature: 'energy', icon: Zap },
 ]
 
 /**

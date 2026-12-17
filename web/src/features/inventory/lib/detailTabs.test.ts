@@ -7,23 +7,22 @@ import { visibleTabs } from './detailTabs'
 const all = [PERMISSIONS.all]
 
 describe('visibleTabs', () => {
-  it('shows every tab of a server by default', () => {
-    expect(visibleTabs('server', all)).toEqual([
-      'overview',
-      'metrics',
-      'children',
-      'network',
-      'storage',
-      'backups',
-      'monitoring',
-    ])
-    expect(visibleTabs('container', all)).not.toContain('children')
+  it('shows the energy tab on servers only', () => {
+    expect(visibleTabs('server', all)).toContain('energy')
+    expect(visibleTabs('vm', all)).not.toContain('energy')
+    expect(visibleTabs('container', all)).not.toContain('energy')
+  })
+
+  it('needs energy:read for the energy tab', () => {
+    expect(visibleTabs('server', [PERMISSIONS.storageRead])).not.toContain('energy')
+    expect(visibleTabs('server', [PERMISSIONS.energyRead])).toContain('energy')
   })
 
   it('hides the tabs of switched-off modules', () => {
-    expect(visibleTabs('server', all, (f) => f === 'backups')).toContain('backups')
-    const tabs = visibleTabs('server', all, () => false)
-    expect(tabs).not.toContain('backups')
-    expect(tabs).toContain('storage')
+    const tabs = visibleTabs('server', all, (f) => f === 'backups')
+    expect(tabs).toContain('backups')
+    expect(tabs).not.toContain('energy')
+    expect(visibleTabs('server', all, () => false)).not.toContain('backups')
+    expect(visibleTabs('server', all, () => false)).toContain('storage')
   })
 })

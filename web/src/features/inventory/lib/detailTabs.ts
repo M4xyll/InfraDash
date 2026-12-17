@@ -11,14 +11,15 @@ export const DETAIL_TABS = [
   'storage',
   'backups',
   'monitoring',
+  'energy',
 ] as const
 
 export type DetailTab = (typeof DETAIL_TABS)[number]
 
 /**
  * Tabs shown for an asset: each related tab needs the read permission of
- * the module owning its data (and the module switched on), and "children"
- * only exists for hosts.
+ * the module owning its data (and the module switched on), "children" only
+ * exists for hosts and "energy" for servers (guests draw from their host).
  */
 export function visibleTabs(
   kind: AssetKind,
@@ -42,6 +43,8 @@ export function visibleTabs(
         return can(PERMISSIONS.storageRead) && featureEnabled('backups')
       case 'monitoring':
         return can(PERMISSIONS.monitoringRead)
+      case 'energy':
+        return kind === 'server' && can(PERMISSIONS.energyRead) && featureEnabled('energy')
     }
   })
 }

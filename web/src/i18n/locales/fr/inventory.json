@@ -316,7 +316,8 @@
     "network": "Réseau",
     "storage": "Stockage",
     "backups": "Sauvegardes",
-    "monitoring": "Supervision"
+    "monitoring": "Supervision",
+    "energy": "Énergie"
   },
   "overview": {
     "live": {

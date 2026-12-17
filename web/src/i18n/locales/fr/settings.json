@@ -77,6 +77,9 @@
     "auditRetention": {
       "label": "Journal d’audit"
     },
+    "energyRetention": {
+      "label": "Énergie horaire"
+    },
     "sessionIdle": {
       "label": "Délai d’inactivité",
       "hint": "Déconnexion après {{value}} sans activité"
@@ -107,6 +110,10 @@
     "ddos": {
       "label": "Anti-DDoS",
       "hint": "Attaques signalées par vos fournisseurs de mitigation (OVHcloud, API HTTP, webhook) et IP protégées."
+    },
+    "energy": {
+      "label": "Énergie et coûts",
+      "hint": "Consommation électrique de vos serveurs (Redfish, IPMI, PDU ou valeur fixe), prix de l’électricité par site, coût mensuel et prévision."
     }
   },
   "require2fa": {

@@ -311,7 +311,8 @@
     "network": "Network",
     "storage": "Storage",
     "backups": "Backups",
-    "monitoring": "Monitoring"
+    "monitoring": "Monitoring",
+    "energy": "Energy"
   },
   "overview": {
     "live": {

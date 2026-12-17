@@ -11,6 +11,23 @@ application; 3.0.0 replaces them with a single Go server, Go agents and a React 
 
 ## [Unreleased]
 
+### Added
+
+- **Energy consumption and costs (servers).** A new optional module
+  (Settings → Modules, `features.energy`, off by default). Each server can
+  get a power source: its BMC over **Redfish** (HTTPS, certificate pinning
+  supported) or **IPMI** (RMCP+ DCMI power reading), one or more outlets of a
+  rack **PDU** read over SNMP v2c/v3 (APC, Raritan and Eaton profiles, or a
+  custom OID), or a fixed **manual** wattage. The server polls them itself —
+  credentials stay encrypted on the server — and integrates the readings
+  into hourly energy. Electricity prices are set per location (with a
+  default tariff and a history of price changes) in any currency. The new
+  Energy page shows the live draw and cost per hour, the month to date, a
+  forecast for the month, last month and a daily chart; each server's detail
+  page gets an Energy tab with its source, a test button and a power chart.
+  Migration 00017; new permissions `energy:read` (granted to the operator
+  and viewer roles) and `energy:write`; new realtime topic `energy`.
+
 ### Fixed
 
 - Assets created through the API without the `monitoring` field were

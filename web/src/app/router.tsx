@@ -8,6 +8,7 @@ import { routes as backupsRoutes } from '@/features/backups/routes'
 import { routes as bandwidthRoutes } from '@/features/bandwidth/routes'
 import { routes as dashboardRoutes } from '@/features/dashboard/routes'
 import { routes as ddosRoutes } from '@/features/ddos/routes'
+import { routes as energyRoutes } from '@/features/energy/routes'
 import { routes as integrationsRoutes } from '@/features/integrations/routes'
 import { routes as inventoryRoutes } from '@/features/inventory/routes'
 import { routes as ipamRoutes } from '@/features/ipam/routes'
@@ -35,6 +36,7 @@ const shellRoutes: RouteObject[] = [
   ...ipamRoutes,
   ...bandwidthRoutes,
   ...ddosRoutes,
+  ...energyRoutes,
   ...storageRoutes,
   ...backupsRoutes,
   ...monitoringRoutes,

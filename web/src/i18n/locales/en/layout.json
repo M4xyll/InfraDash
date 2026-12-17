@@ -21,6 +21,7 @@
     "vms": "Virtual machines",
     "containers": "Containers",
     "locations": "Locations",
+    "energy": "Energy",
     "ipam": "IP addresses",
     "bandwidth": "Bandwidth",
     "ddos": "Anti-DDoS",

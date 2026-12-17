@@ -1,0 +1,448 @@
+{
+  "title": "Énergie et coûts",
+  "tabs": {
+    "label": "Sections Énergie et coûts",
+    "overview": "Vue d’ensemble",
+    "pdus": "PDU",
+    "tariffs": "Tarifs"
+  },
+  "overview": {
+    "description": "Consommation en direct de vos serveurs, ce qu’elle coûte et la prévision du mois. Les mois et les jours sont en UTC."
+  },
+  "units": {
+    "perKwh": "{{price}}/kWh"
+  },
+  "status": {
+    "ok": "Remonte",
+    "error": "Erreur",
+    "pending": "En attente",
+    "disabled": "En pause"
+  },
+  "sourceTypes": {
+    "redfish": {
+      "label": "Redfish (BMC)",
+      "short": "Redfish",
+      "description": "Le contrôleur de gestion du serveur en HTTPS (iDRAC, iLO, XClarity, OpenBMC…)."
+    },
+    "ipmi": {
+      "label": "IPMI (DCMI)",
+      "short": "IPMI",
+      "description": "Mesure de puissance DCMI lue sur le BMC en IPMI 2.0 (RMCP+)."
+    },
+    "pdu": {
+      "label": "Prises de PDU",
+      "short": "PDU",
+      "description": "Prises mesurées d’une unité de distribution électrique, lues en SNMP. Une par alimentation."
+    },
+    "manual": {
+      "label": "Puissance fixe",
+      "short": "Fixe",
+      "description": "Une consommation constante que vous saisissez, pour le matériel impossible à mesurer."
+    }
+  },
+  "kpi": {
+    "live": "Puissance en direct",
+    "reporting_one": "{{reporting}} serveur sur {{count}} remonte",
+    "reporting_many": "{{reporting}} serveurs sur {{count}} remontent",
+    "reporting_other": "{{reporting}} serveurs sur {{count}} remontent",
+    "errors_one": "{{count}} source en erreur",
+    "errors_many": "{{count}} sources en erreur",
+    "errors_other": "{{count}} sources en erreur",
+    "perHour": "Coût par heure",
+    "perHourHint": "À la consommation actuelle",
+    "noLiveDraw": "Aucune mesure en direct",
+    "noTariff": "Aucun tarif ne s’applique",
+    "monthToDate": "Ce mois-ci",
+    "elapsed": "{{pct}} de {{month}} écoulé",
+    "elapsedAria": "Part de {{month}} écoulée",
+    "forecast": "Prévision",
+    "forecastHint": "Fin de {{month}}",
+    "lastMonth": "Mois dernier"
+  },
+  "uncosted": {
+    "title": "Aucun tarif ne s’applique à {{energy}} consommés ce mois-ci",
+    "description": "Cette énergie compte dans les totaux mais dans aucun coût : ses serveurs n’ont pas de tarif pour leur emplacement et il n’existe pas de tarif par défaut.",
+    "action": "Configurer les tarifs"
+  },
+  "empty": {
+    "title": "Aucune source d’alimentation",
+    "description": "Donnez une source d’alimentation à chaque serveur depuis l’onglet Énergie de sa page. InfraDash l’interroge ensuite, intègre les mesures en énergie et la valorise avec vos tarifs.",
+    "servers": "Aller aux serveurs"
+  },
+  "daily": {
+    "title": "Énergie par jour",
+    "serverTitle": "Énergie par jour",
+    "description": "kWh par jour UTC ; survolez une barre pour voir son coût.",
+    "summary": "{{energy}} au total · {{cost}}",
+    "none": "Rien d’enregistré ce mois-ci",
+    "emptyTitle": "Rien d’enregistré en {{month}}",
+    "emptyDescription": "L’énergie apparaît ici dès qu’une source d’alimentation a remonté des mesures.",
+    "stats": "Moyenne de {{average}} par jour avec mesures · jour le plus chargé : {{day}} ({{peak}})",
+    "energy": "Énergie",
+    "cost": "Coût ({{currency}})",
+    "aria": "Énergie consommée par jour en {{month}}",
+    "monthPicker": "Mois",
+    "previousMonth": "Mois précédent",
+    "nextMonth": "Mois suivant"
+  },
+  "servers": {
+    "title": "Serveurs",
+    "description": "La plus forte consommation en direct d’abord. Sélectionnez un serveur pour ouvrir son onglet Énergie.",
+    "name": "Serveur",
+    "location": "Emplacement",
+    "source": "Source",
+    "noSource": "Aucune source",
+    "live": "Direct",
+    "avg24h": "Moy. 24 h",
+    "monthToDate": "Ce mois-ci",
+    "monthToDateCost": "Coût à date",
+    "forecast": "Prévision",
+    "coverage": "Couverture",
+    "tariff": "Tarif",
+    "noTariff": "Aucun tarif"
+  },
+  "pdus": {
+    "title": "PDU",
+    "description": "Unités de distribution électrique dont les prises mesurées alimentent vos serveurs, lues en SNMP. Associez des prises à un serveur depuis son onglet Énergie.",
+    "add": "Ajouter un PDU",
+    "name": "Nom",
+    "location": "Emplacement",
+    "address": "Adresse",
+    "snmp": "SNMP",
+    "profile": "Profil",
+    "multiplierShort": "× {{value}}",
+    "outlets": "Prises",
+    "noOutlets": "Aucune prise associée",
+    "actionsHeader": "Actions",
+    "actions": "Actions pour {{name}}",
+    "edit": "Modifier",
+    "test": "Lire une prise",
+    "delete": "Supprimer",
+    "emptyTitle": "Aucun PDU",
+    "emptyDescription": "Ajoutez un PDU mesuré pour suivre des serveurs via leurs prises électriques, y compris les deux alimentations d’un serveur redondant."
+  },
+  "profiles": {
+    "apc": {
+      "label": "APC",
+      "description": "MIB PowerNet, puissance active de prise rPDU2"
+    },
+    "raritan": {
+      "label": "Raritan",
+      "description": "MIB PDU2, capteur de puissance active de prise"
+    },
+    "eaton": {
+      "label": "Eaton",
+      "description": "MIB EATON-EPDU, outletWatts"
+    },
+    "custom": {
+      "label": "OID personnalisé",
+      "description": "Tout OID qui renvoie la puissance de la prise"
+    }
+  },
+  "pduForm": {
+    "createTitle": "Ajouter un PDU",
+    "createDescription": "InfraDash envoie une seule requête SNMP par PDU et par relevé, quel que soit le nombre de prises associées.",
+    "editTitle": "Modifier {{name}}",
+    "submitCreate": "Ajouter le PDU",
+    "created": "PDU {{name}} ajouté",
+    "updated": "PDU {{name}} enregistré",
+    "nameTaken": "Un PDU porte déjà ce nom",
+    "sections": {
+      "pdu": "PDU",
+      "snmp": "Accès SNMP",
+      "reading": "Lecture de la puissance des prises"
+    },
+    "name": "Nom",
+    "location": "Emplacement",
+    "host": "Hôte",
+    "hostHint": "Adresse IP ou nom DNS de l’interface de gestion du PDU.",
+    "port": "Port",
+    "notes": "Notes",
+    "snmpVersion": "Version SNMP",
+    "versions": {
+      "v2c": "v2c (communauté)",
+      "v3": "v3 (par utilisateur)"
+    },
+    "community": "Communauté",
+    "communityHint": "Une communauté en lecture seule suffit.",
+    "v3Username": "Nom d’utilisateur",
+    "authProtocol": "Authentification",
+    "auth": {
+      "none": "Aucune",
+      "sha": "SHA-1",
+      "sha256": "SHA-256"
+    },
+    "privProtocol": "Confidentialité (chiffrement)",
+    "privHint": "Nécessite l’authentification.",
+    "priv": {
+      "none": "Aucune",
+      "aes": "AES-128"
+    },
+    "authPassword": "Mot de passe d’authentification",
+    "privPassword": "Mot de passe de confidentialité",
+    "passwordLength": "De 8 à 256 caractères.",
+    "authCleared": "Le mot de passe d’authentification enregistré sera supprimé.",
+    "privCleared": "Le mot de passe de confidentialité enregistré sera supprimé.",
+    "retargetNote": "Les secrets sont en écriture seule. Changer l’hôte ou le port impose de les saisir à nouveau : ils ne partent jamais vers une nouvelle adresse sans vous.",
+    "versionSwitchNote": "Changer de version SNMP supprime les secrets enregistrés : saisissez les nouveaux.",
+    "reenterHint": "L’hôte ou le port a changé : saisissez à nouveau ce secret.",
+    "readingDescription": "Comment la puissance d’une prise est lue. Vérifiez la correspondance avec « Lire une prise » une fois enregistré.",
+    "profile": "Profil",
+    "oidTemplate": "Modèle d’OID",
+    "oidTemplateHint": "OID numérique avec {outlet} à la place du numéro de prise.",
+    "multiplier": "Multiplicateur",
+    "multiplierHint": "Appliqué à la valeur lue, par ex. 0,1 pour un PDU qui remonte des dixièmes de watt."
+  },
+  "pduTest": {
+    "title": "Lire une prise de {{name}}",
+    "description": "Lit la prise une fois avec les réglages enregistrés ; rien n’est conservé.",
+    "outlet": "Numéro de prise",
+    "outletHint": "Les prises sont numérotées à partir de 1.",
+    "outletInvalid": "Saisissez un nombre entier entre 1 et 4096",
+    "mappedTo": "Alimente {{name}}.",
+    "read": "Lire"
+  },
+  "pduDelete": {
+    "title": "Supprimer {{name}} ?",
+    "description": "Le PDU et ses identifiants SNMP sont supprimés. L’énergie déjà mesurée reste dans les rapports.",
+    "mapped_one": "{{count}} prise alimente encore un serveur : retirez-la d’abord de la source d’alimentation de ce serveur.",
+    "mapped_many": "{{count}} prises alimentent encore des serveurs : retirez-les d’abord des sources d’alimentation de ces serveurs.",
+    "mapped_other": "{{count}} prises alimentent encore des serveurs : retirez-les d’abord des sources d’alimentation de ces serveurs.",
+    "conflict": "Ce PDU alimente encore des serveurs.",
+    "confirm": "Supprimer le PDU",
+    "done": "PDU {{name}} supprimé"
+  },
+  "test": {
+    "ok": "Lecture réussie",
+    "failed": "Échec de la lecture",
+    "rateLimited": "Trop de tests",
+    "rateLimitedHint": "Les tests sont limités à 10 par minute. Patientez un instant puis réessayez."
+  },
+  "tariffs": {
+    "title": "Tarifs",
+    "description": "Prix du kWh pour chaque emplacement, et un tarif par défaut pour les serveurs qui n’en ont pas. Toute devise.",
+    "howItWorks": "Les coûts sont toujours calculés à partir de l’historique des prix : le tarif d’une heure est le prix de l’emplacement en vigueur à ce moment-là, sinon le tarif par défaut. Ajouter ou modifier un prix passé revalorise la consommation depuis cette date.",
+    "add": "Ajouter un tarif",
+    "addPrice": "Nouveau prix",
+    "addDefault": "Ajouter un tarif par défaut",
+    "default": {
+      "title": "Tarif par défaut",
+      "short": "Tarif par défaut",
+      "description": "S’applique aux serveurs dont l’emplacement n’a pas de tarif."
+    },
+    "since": "Depuis le {{from}}",
+    "range": "Du {{from}} au {{to}}",
+    "current": "En vigueur",
+    "upcoming": "À venir",
+    "actions": "Actions pour le prix {{range}}",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "emptyTitle": "Aucun tarif",
+    "emptyDescription": "Sans tarif, l’énergie est mesurée mais pas valorisée. Commencez par un tarif par défaut ; ajoutez des prix par emplacement là où ils diffèrent.",
+    "noDefaultTitle": "Aucun tarif par défaut",
+    "noDefaultDescription": "Les serveurs sans tarif d’emplacement ne sont pas valorisés."
+  },
+  "tariffForm": {
+    "createTitle": "Ajouter un prix",
+    "createDescription": "Un nouveau prix s’applique de sa date de début jusqu’au prix suivant de la même portée.",
+    "editTitle": "Modifier le prix",
+    "submitCreate": "Ajouter le prix",
+    "created": "Prix ajouté",
+    "updated": "Prix enregistré",
+    "scope": "S’applique à",
+    "scopeLocation": "Un emplacement",
+    "scopeLocationHint": "Les serveurs de cet emplacement, à la place du tarif par défaut.",
+    "location": "Emplacement",
+    "currency": "Devise",
+    "currencyHint": "Code ISO",
+    "price": "Prix du kWh",
+    "priceHint": "Jusqu’à 6 décimales.",
+    "effectiveFrom": "En vigueur à partir du",
+    "effectiveFromHint": "Date UTC. Le prix s’applique jusqu’au début du suivant.",
+    "repricing": "Les coûts sont recalculés à partir de l’historique : une date de début passée revalorise la consommation depuis cette date.",
+    "backdated": "Cette date est passée : la consommation depuis cette date sera revalorisée avec ce prix.",
+    "notes": "Notes",
+    "dateTaken": "Cette portée a déjà un prix qui commence à cette date"
+  },
+  "tariffDelete": {
+    "title": "Supprimer le prix {{price}} ?",
+    "description": "Les heures qu’il couvrait sont revalorisées avec le prix précédent de la même portée, sinon le tarif par défaut, sinon pas du tout.",
+    "confirm": "Supprimer le prix",
+    "done": "Prix supprimé"
+  },
+  "secret": {
+    "set": "Défini",
+    "notSet": "Non défini",
+    "replace": "Remplacer",
+    "clear": "Supprimer",
+    "undo": "Annuler",
+    "willClear": "Sera supprimé à l’enregistrement",
+    "keepCurrent": "Conserver l’actuel",
+    "newValue": "Nouvelle valeur",
+    "replaceHint": "Choisissez « Conserver l’actuel » pour garder la valeur enregistrée.",
+    "reenterHint": "La destination a changé : saisissez à nouveau ce secret.",
+    "reenterRequired": "Saisissez à nouveau le secret : il n’est jamais envoyé vers une nouvelle destination sans vous",
+    "replaceEmpty": "Saisissez la nouvelle valeur, ou conservez l’actuelle",
+    "cannotClear": "Ce secret est obligatoire"
+  },
+  "assetTab": {
+    "notServerTitle": "Seuls les serveurs ont une source d’alimentation",
+    "notServerDescription": "Les machines virtuelles et les conteneurs consomment l’énergie de leur hôte : la sienne inclut la leur.",
+    "openHost": "Ouvrir l’énergie de l’hôte",
+    "emptyTitle": "Aucune source d’alimentation",
+    "emptyDescription": "Lisez la puissance de ce serveur sur son BMC (Redfish ou IPMI), sur des prises de PDU, ou saisissez une puissance fixe. L’énergie et les coûts sont ensuite suivis dès la première mesure.",
+    "noSourceTitle": "Aucune source d’alimentation",
+    "noSourceDescription": "L’énergie mesurée est conservée pour les rapports ; configurez une source pour reprendre le suivi.",
+    "configure": "Configurer la source d’alimentation",
+    "askAdmin": "Demandez à une personne disposant de la permission d’écriture sur l’énergie de la configurer."
+  },
+  "sourceCard": {
+    "title": "Source d’alimentation",
+    "disabledHint": "En pause : ni interrogée ni projetée dans la prévision.",
+    "test": "Tester",
+    "delete": "Supprimer la source d’alimentation",
+    "type": "Type",
+    "status": "État",
+    "lastReading": "Dernière mesure",
+    "noReading": "Aucune mesure pour l’instant",
+    "polling": "Relevé",
+    "every": "Intervalle de {{interval}}",
+    "paused": "En pause",
+    "tls": "TLS",
+    "tlsVerified": "Certificat vérifié",
+    "tlsPinned": "Certificat épinglé (SHA-256)",
+    "tlsUnverified": "Non vérifié",
+    "firstChassis": "Premier châssis qui remonte la puissance",
+    "outlets_one": "Prise",
+    "outlets_many": "Prises ({{count}})",
+    "outlets_other": "Prises ({{count}})",
+    "outlet": "prise {{outlet}}"
+  },
+  "sourceForm": {
+    "createTitle": "Configurer la source d’alimentation",
+    "editTitle": "Modifier la source d’alimentation",
+    "description": "Comment InfraDash lit la puissance de {{name}}. Les identifiants restent sur le serveur InfraDash.",
+    "created": "Source d’alimentation de {{name}} configurée",
+    "updated": "Source d’alimentation de {{name}} enregistrée",
+    "sections": {
+      "type": "Source",
+      "redfish": "BMC Redfish",
+      "ipmi": "BMC IPMI",
+      "pdu": "Prises de PDU",
+      "manual": "Puissance fixe",
+      "polling": "Relevé"
+    },
+    "type": "Type",
+    "typeSwitchNote": "Changer de type supprime les identifiants enregistrés.",
+    "url": "URL du BMC",
+    "urlHint": "https://hôte ou https://hôte:port, sans chemin.",
+    "urlRetarget": "La modifier impose de saisir à nouveau le mot de passe.",
+    "username": "Nom d’utilisateur",
+    "password": "Mot de passe",
+    "reenterUrl": "L’URL a changé : saisissez à nouveau le mot de passe.",
+    "reenterHost": "L’hôte ou le port a changé : saisissez à nouveau le mot de passe.",
+    "verifyTls": "Vérifier le certificat TLS",
+    "verifyTlsHint": "Désactivez uniquement pour un certificat autosigné, et épinglez son empreinte ci-dessous.",
+    "fingerprint": "Empreinte SHA-256",
+    "fingerprintHint": "Épinglage facultatif du certificat du BMC (64 chiffres hexadécimaux, deux-points facultatifs).",
+    "fingerprintRequired": "Obligatoire tant que la vérification est désactivée : elle épingle le certificat autosigné.",
+    "chassisId": "Identifiant du châssis",
+    "chassisIdHint": "Laissez vide pour utiliser le premier châssis qui remonte la puissance.",
+    "host": "Hôte",
+    "hostRetarget": "Changer l’hôte ou le port impose de saisir à nouveau le mot de passe.",
+    "port": "Port",
+    "ipmiUsernameHint": "16 octets au maximum.",
+    "ipmiPasswordHint": "20 octets au maximum (IPMI 2.0).",
+    "cipherSuite": "Suite de chiffrement",
+    "cipherSuites": {
+      "0": "Automatique (17, sinon 3)",
+      "3": "3 (SHA-1, AES-128)",
+      "17": "17 (SHA-256, AES-128)"
+    },
+    "privilege": "Privilège de session",
+    "privilegeHint": "Gardez « Utilisateur » sauf si le BMC refuse les mesures de puissance aux simples utilisateurs.",
+    "privileges": {
+      "user": {
+        "label": "Utilisateur",
+        "description": "Suffit pour les mesures DCMI sur la plupart des BMC"
+      },
+      "operator": {
+        "label": "Opérateur",
+        "description": "Pour les BMC qui refusent les mesures aux utilisateurs"
+      },
+      "administrator": {
+        "label": "Administrateur",
+        "description": "En dernier recours : accorde bien plus que la lecture de la puissance"
+      }
+    },
+    "pdu": "PDU",
+    "pduN": "PDU de la prise {{n}}",
+    "pickPdu": "Choisir un PDU",
+    "outlet": "Prise",
+    "outletN": "Numéro de la prise {{n}}",
+    "addOutlet": "Ajouter une prise",
+    "removeOutlet": "Retirer la prise {{n}}",
+    "outletsHint": "Une par alimentation, jusqu’à 8. Une prise n’alimente qu’un serveur à la fois.",
+    "noPdus": "Aucun PDU",
+    "noPdusHint": "Ajoutez d’abord le PDU, puis associez ses prises ici.",
+    "managePdus": "Gérer les PDU",
+    "watts": "Puissance",
+    "wattsHint": "Consommation constante utilisée pour chaque heure, jusqu’à 100 000 W.",
+    "enabled": "Interroger cette source",
+    "enabledHint": "Désactivée, rien n’est mesuré et la prévision ne projette pas ce serveur.",
+    "interval": "Intervalle de relevé",
+    "intervalHint": "De 10 à 3600 secondes. Les trous de plus de 3 intervalles ne sont pas comblés."
+  },
+  "sourceDelete": {
+    "title": "Supprimer la source d’alimentation de {{name}} ?",
+    "description": "Le relevé s’arrête et les identifiants sont supprimés. L’énergie mesurée jusqu’ici est conservée pour les rapports.",
+    "confirm": "Supprimer la source d’alimentation",
+    "done": "Source d’alimentation de {{name}} supprimée"
+  },
+  "serverMonth": {
+    "title": "Ce mois-ci",
+    "description": "Mois UTC à date, prévision et mois dernier.",
+    "none": "Aucune énergie enregistrée pour ce serveur ce mois-ci ni le mois dernier.",
+    "live": "Direct",
+    "perHour": "{{cost}} par heure",
+    "avg24h": "Moyenne 24 h",
+    "monthToDate": "À date",
+    "forecast": "Prévision",
+    "lastMonth": "Mois dernier",
+    "noCost": "Non valorisé",
+    "tariff": "Tarif",
+    "setTariff": "Configurer les tarifs",
+    "coverage": "Couverture",
+    "coverageHint": "Part de la période suivie du mois qui a des mesures ; la prévision complète le reste avec la puissance moyenne."
+  },
+  "history": {
+    "title": "Puissance consommée",
+    "power": "Puissance",
+    "stats": "Moyenne {{average}} · pic {{peak}} · creux {{min}}",
+    "aria": "Puissance consommée par le serveur, {{range}}",
+    "emptyTitle": "Aucune mesure sur cette période",
+    "emptyDescription": "Choisissez une période plus longue, ou testez la source d’alimentation."
+  },
+  "validation": {
+    "httpsUrl": "Saisissez une URL https:// du BMC (https://hôte ou https://hôte:port)",
+    "urlExtra": "Uniquement https://hôte[:port] : ni identifiants, ni chemin, ni paramètres",
+    "host": "Saisissez un nom d’hôte ou une adresse IP",
+    "fingerprint": "Saisissez une empreinte SHA-256 (64 chiffres hexadécimaux, deux-points facultatifs)",
+    "fingerprintRequired": "Obligatoire quand la vérification du certificat est désactivée",
+    "chassisId": "De 1 à 128 lettres, chiffres, points, tirets ou tirets bas",
+    "ipmiUsername": "16 octets au maximum",
+    "ipmiPassword": "20 octets au maximum (IPMI 2.0)",
+    "passwordTooLong": "256 caractères au maximum",
+    "outletCount": "Indiquez de 1 à 8 prises",
+    "outletTwice": "Cette prise figure deux fois",
+    "oidPlaceholder": "L’OID doit contenir {outlet} exactement une fois",
+    "oid": "Saisissez un OID numérique comme 1.3.6.1.4.1.318.1.1.26.9.4.3.1.7.{outlet}",
+    "privNeedsAuth": "La confidentialité nécessite un protocole d’authentification",
+    "snmpPasswordShort": "8 caractères au minimum",
+    "locationRequired": "Choisissez un emplacement",
+    "currency": "Saisissez un code ISO 4217 à trois lettres, comme EUR ou USD",
+    "priceDecimals": "6 décimales au maximum",
+    "date": "Saisissez une date valide",
+    "dateTooOld": "La date doit être en 2000 ou après"
+  }
+}

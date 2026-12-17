@@ -24,6 +24,7 @@ export const queryRoots = {
   notifications: ['notifications'],
   integrations: ['integrations'],
   ddos: ['ddos'],
+  energy: ['energy'],
   topology: ['topology'],
   users: ['users'],
   roles: ['roles'],

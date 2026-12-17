@@ -212,12 +212,14 @@ interface Settings {
   'security.require_2fa': boolean;             // default false
   'alerts.storage_warn_pct': number;           // default 85 (50..100)
   'alerts.bandwidth_warn_pct': number;         // default 80 (10..100)
+  'energy.hourly_retention_days': number;      // default 730 (30..3650), hourly energy rows (§11)
   'features.backups': boolean;                 // default true  — optional modules, see below
   'features.ddos': boolean;                    // default true
+  'features.energy': boolean;                  // default false
 }
 ```
 * `GET /api/v1/settings` [settings:read] → `Settings`
-* `GET /api/v1/settings/public` [authenticated] → `{ 'instance.name': string; 'realtime.update_ms': number; 'alerts.storage_warn_pct': number; 'alerts.bandwidth_warn_pct': number; 'features.backups': boolean; 'features.ddos': boolean }`
+* `GET /api/v1/settings/public` [authenticated] → `{ 'instance.name': string; 'realtime.update_ms': number; 'alerts.storage_warn_pct': number; 'alerts.bandwidth_warn_pct': number; 'features.backups': boolean; 'features.ddos': boolean; 'features.energy': boolean }`
 * `PATCH /api/v1/settings` [settings:write] body `Partial<Settings>` → `Settings` (unknown key / out of range → 422;
   `instance.public_url` must be an absolute http(s) URL or `""`, ≤ 512 characters)
 
@@ -230,6 +232,7 @@ without deleting anything; switching it back on restores its data and configurat
 |---|---|---|
 | `features.backups` | Backup targets & jobs (§5) | `/backups/*` → `404 module_disabled`; backup targets leave the topology graph and the search results, and raise no capacity warnings |
 | `features.ddos` | Anti-DDoS (§8) | `/ddos/*` and `POST /api/hooks/ddos/{id}` → `404 module_disabled`; `ddos` integration types are hidden from `/integrations/types` and `/integrations`, their integrations answer `404 not_found` and are not synced |
+| `features.energy` | Energy & costs (§11) | `/energy/*` → `404 module_disabled`; power sources are not polled |
 
 `GET /overview` keeps its `backup` and `ddos` blocks whatever the switches: clients hide them.
 
@@ -243,7 +246,7 @@ without deleting anything; switching it back on restores its data and configurat
   55–65 min (and on shutdown) so permission changes apply: clients reconnect with a new ticket.
 
 ```ts
-interface RealtimeMessage<T = unknown> { type: 'event'; topic: 'status'|'inventory'|'metrics'|'ddos'; event: string; data: T; at: ts }
+interface RealtimeMessage<T = unknown> { type: 'event'; topic: 'status'|'inventory'|'metrics'|'ddos'|'energy'; event: string; data: T; at: ts }
 // payloads
 interface AssetStatusChanged { asset_id: uuid; kind: AssetKind; name: string; from: AssetStatus; to: AssetStatus; reason: string }
 interface MonitorStatusChanged { monitor_id: uuid; asset_id: uuid?; name: string; from: string; to: string; error: string }
@@ -252,6 +255,7 @@ interface InventoryChanged { asset_id: uuid; kind: AssetKind }
 interface LiveMetrics { asset_id: uuid; ts: ts; cpu_pct: number?; mem_used: number?; mem_total: number?; disk_used: number?; disk_total: number?; net_rx_bps: number?; net_tx_bps: number?; load1: number? }
 interface BandwidthTotal { ts: ts; rx_bps: number; tx_bps: number; capacity_mbps: number; usage_pct: number }
 // ddos.* → DDoSEvent
+interface EnergyReading { asset_id: uuid; ts: ts; watts: number }   // energy.reading, one per successful poll (§11)
 ```
 
 The cadence of the periodic `bandwidth.total` pushes is the `realtime.update_ms`
@@ -800,6 +804,7 @@ interface SearchResult { type: 'asset'|'location'|'subnet'|'ip'|'backup_target'|
 | `/ddos` | Anti-DDoS |
 | `/storage`, `/storage/pools/:id` | Storage |
 | `/backups` | Backup targets & jobs |
+| `/energy`, `/energy/pdus`, `/energy/tariffs` | Energy & costs (overview, PDUs, tariffs) |
 | `/monitoring`, `/monitoring/:id`, `/monitoring/events` | Monitors, monitor detail, status history |
 | `/agents` | Agents & enrollment |
 | `/integrations` | Integrations |
@@ -807,3 +812,156 @@ interface SearchResult { type: 'asset'|'location'|'subnet'|'ip'|'backup_target'|
 | `/admin/users`, `/admin/roles`, `/admin/tokens`, `/admin/audit` | Access management |
 | `/settings` | Instance settings |
 | `/profile` | Own profile, password, 2FA, sessions, personal tokens |
+
+## 11. Energy & costs
+
+Optional module (`features.energy`, off by default, §2): every route below answers
+`404 module_disabled` while it is off. Only **servers** have power sources (VMs and containers
+draw from their host). The server polls the sources itself — credentials never leave it — and
+integrates the readings into hourly energy; costs are never stored but computed from the hourly
+energy and the tariff in effect at each hour, so a corrected or back-dated tariff re-prices history.
+Months and days are **UTC**.
+
+```ts
+type EnergySourceType = 'redfish' | 'ipmi' | 'pdu' | 'manual';
+type EnergySourceStatus = 'pending' | 'ok' | 'error' | 'disabled';
+// config per type — every key is present in responses (defaults applied)
+interface RedfishConfig { url: string /* https://host[:port] */; username: string; verify_tls: boolean /* default true */;
+  tls_fingerprint_sha256: string /* "" or AA:BB:… */; chassis_id: string /* "" = first chassis reporting power */ }
+interface IpmiConfig { host: string; port: number /* default 623 */; username: string /* ≤ 16 bytes */;
+  cipher_suite: 0 | 3 | 17 /* 0 = automatic: 17, else 3 */; privilege: 'user' | 'operator' | 'administrator' /* default user */ }
+interface ManualConfig { watts: number /* constant draw, 0 < watts ≤ 100000 */ }
+// 'pdu' sources have an empty config: their outlets are listed in `outlets`
+interface EnergySource {
+  asset: AssetRef; type: EnergySourceType; enabled: boolean; poll_interval_seconds: number;
+  config: RedfishConfig | IpmiConfig | ManualConfig | Record<string, never>;
+  secret_fields_set: string[];                       // 'password' for redfish/ipmi
+  outlets: { pdu: { id: uuid; name: string }; outlet: number }[];   // pdu sources only, else []
+  status: EnergySourceStatus; last_error: string; last_reading_at: ts?; last_watts: number?;
+  created_at: ts; updated_at: ts;
+}
+type PduProfile = 'apc' | 'raritan' | 'eaton' | 'custom';
+interface EnergyPDU {
+  id: uuid; name: string; location: { id: uuid; name: string }?; host: string; port: number;
+  snmp_version: 'v2c' | 'v3'; v3_username: string; v3_auth_protocol: '' | 'sha' | 'sha256'; v3_priv_protocol: '' | 'aes';
+  profile: PduProfile; oid_template: string /* custom only, else "" */; multiplier: number;
+  secret_fields_set: string[];                       // community | auth_password, priv_password
+  outlets: { outlet: number; asset: AssetRef }[];    // mapped outlets, by outlet number
+  notes: string; created_at: ts; updated_at: ts;
+}
+interface EnergyTariff {
+  id: uuid; location: { id: uuid; name: string }?;   // null = default tariff (servers without a location tariff)
+  currency: string /* ISO 4217, e.g. EUR */; price_per_kwh: number;
+  effective_from: string /* YYYY-MM-DD, UTC */; effective_to: string? /* next tariff's start, exclusive */;
+  current: boolean; notes: string; created_at: ts; updated_at: ts;
+}
+interface EnergyTestResult { ok: boolean; message: string; watts: number? }
+interface Money { currency: string; amount: number }
+interface EnergyServer {
+  asset: AssetRef; location: { id: uuid; name: string }?;
+  source: { type: EnergySourceType; enabled: boolean; status: EnergySourceStatus; last_error: string;
+            last_reading_at: ts?; poll_interval_seconds: number }?;   // null: no source (past consumption only)
+  watts: number?;                 // live draw (last reading, if recent)
+  avg_watts_24h: number?;
+  month_to_date_kwh: number; forecast_kwh: number; last_month_kwh: number;
+  coverage_pct: number?;          // share of the tracked part of the month that has readings
+  tariff: { id: uuid; currency: string; price_per_kwh: number; location: { id: uuid; name: string }? }?;  // in effect today
+  cost_per_hour: Money?;
+  month_to_date_cost: Money[]; forecast_cost: Money[]; last_month_cost: Money[];
+}
+interface EnergySummary {
+  generated_at: ts;
+  month: { start: ts; end: ts /* exclusive */; elapsed_pct: number };
+  live: { watts: number; servers_reporting: number; servers_configured: number; errors: number };
+  energy: { month_to_date_kwh: number; forecast_kwh: number; last_month_kwh: number;
+            uncosted_month_to_date_kwh: number };   // consumed while no tariff applied
+  costs: { currency: string; cost_per_hour: number; month_to_date: number; forecast: number; last_month: number }[];
+  servers: EnergyServer[];        // highest live draw first, then servers without live reading, by name
+}
+interface EnergyHistory { asset_id: uuid; range: '1h'|'6h'|'24h'|'7d'|'30d'; step_seconds: number; points: { ts: ts; watts: number }[] }
+interface EnergyDaily { month: string /* YYYY-MM */; asset_id: uuid?; days: { day: string; kwh: number; costs: Money[] }[];
+  total_kwh: number; costs: Money[] }
+```
+
+Rounding: watts 1 decimal, kWh 3, money 4, percentages 2. Every list of `Money` is sorted by
+currency and holds one entry per currency that applied (a location whose tariff changes currency
+mid-month shows both).
+
+**Sources**
+* `GET /api/v1/energy/servers/{id}` [energy:read] → `EnergySource` (`404` when the server has none)
+* `PUT /api/v1/energy/servers/{id}` [energy:write] `{ type; enabled?: boolean /* default true */;
+  poll_interval_seconds?: number /* 10..3600, default 60 */; config?: object; secrets?: Record<string,string>;
+  outlets?: { pdu_id: uuid; outlet: number }[] }` → `EnergySource` (full replace: creates or updates)
+  * The asset must be a server (`422` on `asset_id` otherwise).
+  * `config` is validated strictly per type (unknown keys → `422` `config`). Redfish: `url` must be
+    `https://host[:port]` without credentials, path or query; `verify_tls: false` needs
+    `tls_fingerprint_sha256`. IPMI: `privilege` above `user` only for BMCs that refuse DCMI power readings
+    to plain users.
+  * `secrets`: `password` (redfish ≤ 256 bytes, ipmi ≤ 20 bytes), required. While the type is
+    unchanged they merge with the stored ones (provided keys replaced, `""` clears, missing kept); a new
+    type starts from none. Changing where the credentials are sent (redfish `url`, ipmi `host`/`port`)
+    requires sending every stored secret again, as for integrations (§8).
+  * `outlets` (`pdu` sources only, 1–8, numbers 1..4096, e.g. both feeds of a dual-PSU server): an outlet
+    belongs to one server at a time (`409`); an unknown PDU → `422`.
+  * Saving resets `status` to `pending` until the next poll. Audit `energy.source.create` / `.update`
+    (`metadata.secret_fields_changed`, never values).
+* `DELETE /api/v1/energy/servers/{id}` [energy:write] → `204` (measured energy is kept for the reports)
+* `POST /api/v1/energy/servers/{id}/test` [energy:write] → `EnergyTestResult` — reads the saved source
+  once (also when disabled) without storing the reading. Failures are `200` with `ok: false`.
+  Shares a budget of 10 tests/min per user with the PDU test (`429` + `Retry-After`).
+* `GET /api/v1/energy/servers/{id}/history?range=1h|6h|24h|7d|30d` (default `24h`) [energy:read] →
+  `EnergyHistory` — average power per step (1h → 60 s, 6h → 5 min, 24h → 15 min from raw readings;
+  7d → 1 h, 30d → 3 h from hourly energy). Steps without readings are absent (gaps).
+
+Polling: every source is read at its interval (16 at a time, at most 25 s per reading); each successful
+reading publishes `energy.reading` on topic `energy`. Energy between two readings is the trapezoid
+of their power, split over UTC hours; a gap above `3 × interval + 30 s` is not bridged (the server
+was unreachable or off). Raw readings follow `metrics.raw_retention_hours`; hourly energy follows
+`energy.hourly_retention_days`. Outbound connections refuse link-local, multicast, unspecified,
+broadcast and cloud-metadata addresses; private and loopback addresses are allowed.
+
+**PDUs** (SNMP; one request per PDU and poll whatever the number of mapped outlets)
+* `GET /api/v1/energy/pdus` [energy:read] → `{ items: EnergyPDU[] }` (by name)
+* `POST /api/v1/energy/pdus` [energy:write] `{ name; location_id?; host; port? /* 161 */; snmp_version;
+  v3_username?; v3_auth_protocol?; v3_priv_protocol?; profile; oid_template?; multiplier? /* 1 */; notes?;
+  secrets?: { community? } | { auth_password?; priv_password? } }` → `EnergyPDU`
+  * v2c requires `community`; v3 requires `v3_username` (≤ 32), passwords of 8–256 characters for the
+    protocols set (`priv` requires `auth`), and refuses a password whose protocol is not set.
+  * Profiles read the outlet's active power in watts: `apc` (PowerNet `rPDU2OutletMeteredStatusActivePower`),
+    `raritan` (PDU2 `measurementsOutletSensorValue`, active power), `eaton` (`outletWatts`). `custom` takes an
+    `oid_template` containing `{outlet}` (e.g. `1.3.6.1.4.1.x.y.{outlet}`). The value read is multiplied by
+    `multiplier` (e.g. `0.1` for a PDU reporting tenths of watts). Check the mapping with the test route.
+* `GET|PATCH|DELETE /api/v1/energy/pdus/{id}` (PATCH: every field optional; `secrets` merge as for sources;
+  switching `snmp_version` drops the stored secrets; changing `host`/`port` requires sending them again).
+  Delete → `409` while an outlet is mapped to a server.
+* `POST /api/v1/energy/pdus/{id}/test` [energy:write] `{ outlet: number }` → `EnergyTestResult`
+
+**Tariffs** (price per kWh per location, with history)
+* `GET /api/v1/energy/tariffs?location_id` (`none` = default tariffs only) [energy:read] → `{ items: EnergyTariff[] }`
+  (default tariffs first, then by location name, newest `effective_from` first)
+* `POST /api/v1/energy/tariffs` [energy:write] `{ location_id?: uuid /* null = default */; currency; price_per_kwh /* 0..1000, ≤ 6 decimals */;
+  effective_from: string /* YYYY-MM-DD ≥ 2000-01-01 */; notes? }` → `EnergyTariff`
+  (`409` when the location already has a tariff starting that day)
+* `PATCH /api/v1/energy/tariffs/{id}` [energy:write] `{ currency?; price_per_kwh?; effective_from?; notes? }` → `EnergyTariff`
+  (`location_id` is fixed at creation: `422`)
+* `DELETE /api/v1/energy/tariffs/{id}` [energy:write] → `204`
+
+The tariff of an hour is the location's tariff in effect at that hour (latest `effective_from` ≤ hour),
+else the default tariff in effect, else none: the energy counts in `uncosted_month_to_date_kwh` and in
+no currency. A server's location is the one it has when the hour is recorded.
+
+**Reports**
+* `GET /api/v1/energy/summary` [energy:read] → `EnergySummary`
+  * `live.servers_configured` counts enabled sources, `errors` those in `error`, `servers_reporting` those
+    with a live reading. `servers` lists every server with a source or with energy this month or last month.
+  * **Forecast** for the month = energy measured so far + average power × the tracked seconds left without
+    readings (the rest of the month and the gaps since tracking started — the earlier of the source's
+    creation and its first reading of the month). Average power: last 7 days of readings (at least 15 min),
+    else the live reading. The projected part is priced at today's tariff. Disabled sources are not
+    projected. `coverage_pct` = covered / tracked seconds so far.
+* `GET /api/v1/energy/daily?month=YYYY-MM&asset_id` (default: current month; all servers) [energy:read] →
+  `EnergyDaily` (every day of the month listed, `kwh: 0` and `costs: []` without data)
+
+Audit actions: `energy.source.create|update|delete|test`, `energy.pdu.create|update|delete|test`,
+`energy.tariff.create|update|delete`. Permissions: `energy:read` (granted to the `operator` and `viewer`
+system roles), `energy:write`.

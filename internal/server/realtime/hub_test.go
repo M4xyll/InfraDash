@@ -36,11 +36,12 @@ func TestAllowedTopics(t *testing.T) {
 		want  []string
 	}{
 		{nil, nil},
-		{[]string{identity.PermAll}, []string{"status", "inventory", "metrics", "ddos"}},
+		{[]string{identity.PermAll}, []string{"status", "inventory", "metrics", "ddos", "energy"}},
 		{[]string{identity.PermAssetsRead}, []string{"status", "inventory"}},
 		{[]string{identity.PermOverviewRead}, []string{"status", "metrics", "ddos"}}, // kiosk
 		{[]string{identity.PermMetricsRead}, []string{"metrics"}},
 		{[]string{identity.PermDDoSRead, identity.PermIPAMRead}, []string{"ddos"}},
+		{[]string{identity.PermEnergyRead}, []string{"energy"}},
 	}
 	for _, tt := range tests {
 		got := allowedTopics(&identity.Principal{Permissions: tt.perms})

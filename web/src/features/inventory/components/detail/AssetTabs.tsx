@@ -6,12 +6,14 @@ import {
   LayoutDashboard,
   Network,
   Radar,
+  Zap,
   type LucideIcon,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import type { AssetDetail, TimeRange } from '@/api/types'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs'
+import { AssetEnergyTab } from '@/features/energy/components/AssetEnergyTab'
 
 import type { DetailTab } from '../../lib/detailTabs'
 
@@ -31,6 +33,7 @@ const ICONS: Record<DetailTab, LucideIcon> = {
   storage: Database,
   backups: Archive,
   monitoring: Radar,
+  energy: Zap,
 }
 
 export interface AssetTabsProps {
@@ -111,6 +114,11 @@ export function AssetTabs({
       {tabs.includes('monitoring') ? (
         <TabsContent value="monitoring">
           <MonitoringTab asset={asset} />
+        </TabsContent>
+      ) : null}
+      {tabs.includes('energy') ? (
+        <TabsContent value="energy">
+          <AssetEnergyTab asset={asset} />
         </TabsContent>
       ) : null}
     </Tabs>

@@ -22,22 +22,25 @@ func TestEnabled(t *testing.T) {
 	if Enabled(s, DDoS) {
 		t.Error("ddos should be disabled")
 	}
+	if Enabled(s, Energy) {
+		t.Error("energy should be disabled (unset)")
+	}
 	if !Enabled(s, "ipam") {
 		t.Error("unknown features cannot be switched off")
 	}
-	if !Enabled(nil, DDoS) {
+	if !Enabled(nil, Energy) {
 		t.Error("a nil reader enables everything")
 	}
 }
 
 func TestGate(t *testing.T) {
-	s := fakeSettings{settings.FeatureDDoS: false}
-	h := Gate(s, DDoS)(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+	s := fakeSettings{settings.FeatureEnergy: false}
+	h := Gate(s, Energy)(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(http.StatusTeapot)
 	}))
 
 	rec := httptest.NewRecorder()
-	h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/api/v1/ddos/summary", nil))
+	h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/api/v1/energy/summary", nil))
 	if rec.Code != http.StatusNotFound {
 		t.Fatalf("disabled: status %d, want 404", rec.Code)
 	}
@@ -47,14 +50,14 @@ func TestGate(t *testing.T) {
 	if err := json.Unmarshal(rec.Body.Bytes(), &body); err != nil {
 		t.Fatal(err)
 	}
-	if body.Error.Code != "module_disabled" || body.Error.Message != "The anti-DDoS module is disabled" {
+	if body.Error.Code != "module_disabled" || body.Error.Message != "The energy module is disabled" {
 		t.Fatalf("unexpected error %+v", body.Error)
 	}
 
 	// The switch is read per request: enabling applies immediately.
-	s[settings.FeatureDDoS] = true
+	s[settings.FeatureEnergy] = true
 	rec = httptest.NewRecorder()
-	h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/api/v1/ddos/summary", nil))
+	h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/api/v1/energy/summary", nil))
 	if rec.Code != http.StatusTeapot {
 		t.Fatalf("enabled: status %d, want the handler's", rec.Code)
 	}

@@ -22,6 +22,8 @@ const (
 	PermIntegrationsRead  = "integrations:read"
 	PermIntegrationsWrite = "integrations:write"
 	PermDDoSRead          = "ddos:read"
+	PermEnergyRead        = "energy:read"
+	PermEnergyWrite       = "energy:write"
 	PermUsersRead         = "users:read"
 	PermUsersWrite        = "users:write"
 	PermAuditRead         = "audit:read"
@@ -51,6 +53,8 @@ var Catalog = []PermissionInfo{
 	{PermMonitoringWrite, "monitoring", "Manage monitors and notification channels"},
 	{PermTopologyRead, "topology", "View the topology graph"},
 	{PermTopologyWrite, "topology", "Save topology layouts"},
+	{PermEnergyRead, "energy", "View power consumption and electricity costs"},
+	{PermEnergyWrite, "energy", "Configure power sources (BMC and PDU credentials) and tariffs"},
 	{PermAgentsRead, "agents", "View agents and enrollment tokens"},
 	{PermAgentsWrite, "agents", "Enroll, configure and revoke agents"},
 	{PermIntegrationsRead, "integrations", "View integrations"},

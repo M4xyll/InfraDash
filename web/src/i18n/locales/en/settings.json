@@ -77,6 +77,9 @@
     "auditRetention": {
       "label": "Audit log"
     },
+    "energyRetention": {
+      "label": "Hourly energy"
+    },
     "sessionIdle": {
       "label": "Idle timeout",
       "hint": "Signed out after {{value}} without activity"
@@ -107,6 +110,10 @@
     "ddos": {
       "label": "Anti-DDoS",
       "hint": "Attacks reported by your mitigation providers (OVHcloud, HTTP API, webhook) and protected IPs."
+    },
+    "energy": {
+      "label": "Energy & costs",
+      "hint": "Power draw of your servers (Redfish, IPMI, PDU or a fixed value), electricity prices per location, monthly cost and forecast."
     }
   },
   "require2fa": {
