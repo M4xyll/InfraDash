@@ -16,6 +16,8 @@ application; 3.0.0 replaces them with a single Go server, Go agents and a React 
 - Assets created through the API without the `monitoring` field were
   created with monitoring off; the field now defaults to `true` as
   documented (the web form always sent it).
+- Charts now draw a dot for a lone value between two gaps (a sample right
+  after an outage, the first reading of a new source), which was invisible.
 
 ## [3.7.0] - 2026-12-17
 

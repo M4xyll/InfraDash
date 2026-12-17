@@ -17,6 +17,7 @@ import { cn } from '@/lib/cn'
 import { ChartLegend } from './ChartLegend'
 import { chartAxis, chartGrid, seriesColor, timeTick } from './chartTheme'
 import { ChartTooltipCard } from './ChartTooltip'
+import { isIsolatedPoint } from './isolatedPoints'
 import { tooltipTitle } from './tooltipTitle'
 
 export interface ChartSeries<T> {
@@ -88,6 +89,18 @@ export function TimeSeriesChart<T extends object>({
   // Recharts' generic data keys do not accept `keyof T & string` directly.
   const xDataKey: string = xKey
   const seriesKey = (s: ChartSeries<T>): string => s.key
+  // A dot only where a value has no neighbour to draw a line to (see isolatedPoints).
+  const isolatedDot =
+    (s: ChartSeries<T>, color: string | undefined) =>
+    ({ cx, cy, index }: { cx?: number; cy?: number; index?: number }) =>
+      cx !== undefined &&
+      cy !== undefined &&
+      index !== undefined &&
+      isIsolatedPoint(data, seriesKey(s), index) ? (
+        <circle key={`${s.key}-${index}`} cx={cx} cy={cy} r={2.5} fill={color} />
+      ) : (
+        <g key={`${s.key}-${index ?? 'none'}`} />
+      )
 
   return (
     <figure className={cn('flex min-w-0 flex-col gap-3', className)} aria-label={ariaLabel}>
@@ -178,7 +191,7 @@ export function TimeSeriesChart<T extends object>({
               stackId={stacked ? 'stack' : undefined}
               connectNulls={false}
               isAnimationActive={false}
-              dot={false}
+              dot={isolatedDot(s, colors[i])}
               activeDot={{ r: 4, strokeWidth: 2, stroke: 'var(--c-surface-1)' }}
             />
           ) : (
@@ -191,7 +204,7 @@ export function TimeSeriesChart<T extends object>({
               strokeWidth={2}
               connectNulls={false}
               isAnimationActive={false}
-              dot={false}
+              dot={isolatedDot(s, colors[i])}
               activeDot={{ r: 4, strokeWidth: 2, stroke: 'var(--c-surface-1)' }}
             />
           ),
