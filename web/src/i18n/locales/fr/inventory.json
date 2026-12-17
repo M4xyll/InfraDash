@@ -447,6 +447,12 @@
   "monitoring": {
     "monitors": "Sondes",
     "description": "Vérifications effectuées par InfraDash sur cet équipement.",
+    "automatic": "Statut automatique",
+    "automaticDescription": "Ce qu’InfraDash déduit tout seul : rapports de l’agent et état de découverte. Aucune sonde requise.",
+    "statusLabel": "Statut",
+    "agentLabel": "Agent",
+    "discoveryLabel": "Découverte",
+    "monitoringOffNote": "Le monitoring est désactivé : le statut reste neutre et aucune alerte n’est levée.",
     "monitor": "Sonde",
     "type": "Type",
     "uptime24h": "Dispo. 24 h",

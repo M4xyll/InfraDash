@@ -6,6 +6,7 @@ import { usePermission } from '@/lib/hooks/usePermission'
 import { PERMISSIONS } from '@/lib/permissions'
 
 import { useAssetMonitors, useAssetStatusEvents } from '../../../relatedApi'
+import { AutomaticStatusCard } from '../monitoring/AutomaticStatusCard'
 import { MaintenanceWindows } from '../monitoring/MaintenanceWindows'
 import { MonitorsTable } from '../monitoring/MonitorsTable'
 import { QuickMonitorForm } from '../monitoring/QuickMonitorForm'
@@ -15,7 +16,20 @@ import { StatusEventsList } from '../monitoring/StatusEventsList'
 export function MonitoringTab({
   asset,
 }: {
-  asset: Pick<Asset, 'id' | 'name' | 'primary_ip' | 'hostname'>
+  asset: Pick<
+    Asset,
+    | 'id'
+    | 'name'
+    | 'primary_ip'
+    | 'hostname'
+    | 'status'
+    | 'status_reason'
+    | 'status_changed_at'
+    | 'monitoring'
+    | 'source'
+    | 'discovered_state'
+    | 'agent'
+  >
 }) {
   const { t } = useTranslation('inventory')
   const canWrite = usePermission(PERMISSIONS.monitoringWrite)
@@ -34,6 +48,7 @@ export function MonitoringTab({
         />
       </section>
       <div className="grid min-w-0 grid-cols-1 items-start gap-4 lg:grid-cols-2 2xl:flex 2xl:flex-col">
+        <AutomaticStatusCard asset={asset} />
         {canWrite ? <QuickMonitorForm asset={asset} /> : null}
         <StatusEventsList
           events={events.data?.items}

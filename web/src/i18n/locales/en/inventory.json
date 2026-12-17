@@ -440,6 +440,12 @@
   "monitoring": {
     "monitors": "Monitors",
     "description": "Checks run by InfraDash against this asset.",
+    "automatic": "Automatic status",
+    "automaticDescription": "What InfraDash derives on its own: agent reports and discovery state. No monitor needed.",
+    "statusLabel": "Status",
+    "agentLabel": "Agent",
+    "discoveryLabel": "Discovery",
+    "monitoringOffNote": "Monitoring is disabled: the status stays neutral and no alerts are raised.",
     "monitor": "Monitor",
     "type": "Type",
     "uptime24h": "Uptime 24 h",
