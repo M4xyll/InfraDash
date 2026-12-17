@@ -9,7 +9,7 @@ upgrade notes.
 InfraDash 3.x is a complete rewrite. Versions 1.x and 2.x were a Next.js/Express
 application; 3.0.0 replaces them with a single Go server, Go agents and a React SPA.
 
-## [Unreleased]
+## [3.7.0] - 2026-12-17
 
 ### Added
 
@@ -516,7 +516,8 @@ First public release, under the GPL 3.0 license.
   Query for data fetching.
 - **Stack**: Next.js 14, TypeScript, Prisma, PostgreSQL 16, Express backend.
 
-[Unreleased]: https://github.com/M4xyll/InfraDash/compare/v3.6.0...HEAD
+[Unreleased]: https://github.com/M4xyll/InfraDash/compare/v3.7.0...HEAD
+[3.7.0]: https://github.com/M4xyll/InfraDash/compare/v3.6.0...v3.7.0
 [3.6.0]: https://github.com/M4xyll/InfraDash/compare/v3.5.0...v3.6.0
 [3.5.0]: https://github.com/M4xyll/InfraDash/compare/v3.4.4...v3.5.0
 [3.4.4]: https://github.com/M4xyll/InfraDash/compare/v3.4.3...v3.4.4
