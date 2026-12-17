@@ -9,6 +9,14 @@ upgrade notes.
 InfraDash 3.x is a complete rewrite. Versions 1.x and 2.x were a Next.js/Express
 application; 3.0.0 replaces them with a single Go server, Go agents and a React SPA.
 
+## [Unreleased]
+
+### Fixed
+
+- Assets created through the API without the `monitoring` field were
+  created with monitoring off; the field now defaults to `true` as
+  documented (the web form always sent it).
+
 ## [3.7.0] - 2026-12-17
 
 ### Added

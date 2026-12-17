@@ -129,29 +129,31 @@ type TagCount struct {
 
 // createAssetRequest is the body of POST /assets.
 type createAssetRequest struct {
-	Kind                  string            `json:"kind"`
-	Subtype               string            `json:"subtype"`
-	ParentID              *string           `json:"parent_id"`
-	LocationID            *string           `json:"location_id"`
-	Name                  string            `json:"name"`
-	Hostname              string            `json:"hostname"`
-	Description           string            `json:"description"`
-	Tags                  []string          `json:"tags"`
-	Provider              string            `json:"provider"`
-	OS                    string            `json:"os"`
-	CPUModel              string            `json:"cpu_model"`
-	CPUCores              *int64            `json:"cpu_cores"`
-	MemoryBytes           *int64            `json:"memory_bytes"`
-	DiskBytes             *int64            `json:"disk_bytes"`
-	BandwidthCapacityMbps *int64            `json:"bandwidth_capacity_mbps"`
-	Hypervisor            string            `json:"hypervisor"`
-	Image                 string            `json:"image"`
-	Maintenance           bool              `json:"maintenance"`
-	Monitoring            bool              `json:"monitoring"`
-	MonthlyCostCents      *int64            `json:"monthly_cost_cents"`
-	Currency              string            `json:"currency"`
-	ManagementURL         string            `json:"management_url"`
-	Attributes            map[string]string `json:"attributes"`
+	Kind                  string   `json:"kind"`
+	Subtype               string   `json:"subtype"`
+	ParentID              *string  `json:"parent_id"`
+	LocationID            *string  `json:"location_id"`
+	Name                  string   `json:"name"`
+	Hostname              string   `json:"hostname"`
+	Description           string   `json:"description"`
+	Tags                  []string `json:"tags"`
+	Provider              string   `json:"provider"`
+	OS                    string   `json:"os"`
+	CPUModel              string   `json:"cpu_model"`
+	CPUCores              *int64   `json:"cpu_cores"`
+	MemoryBytes           *int64   `json:"memory_bytes"`
+	DiskBytes             *int64   `json:"disk_bytes"`
+	BandwidthCapacityMbps *int64   `json:"bandwidth_capacity_mbps"`
+	Hypervisor            string   `json:"hypervisor"`
+	Image                 string   `json:"image"`
+	Maintenance           bool     `json:"maintenance"`
+	// Monitoring is optional and defaults to true like the column: an API
+	// client that predates the field must not create unmonitored assets.
+	Monitoring       *bool             `json:"monitoring"`
+	MonthlyCostCents *int64            `json:"monthly_cost_cents"`
+	Currency         string            `json:"currency"`
+	ManagementURL    string            `json:"management_url"`
+	Attributes       map[string]string `json:"attributes"`
 }
 
 // updateAssetRequest is the body of PATCH /assets/{id}. Non-nullable fields

@@ -107,6 +107,14 @@ func TestFieldsFromCreate(t *testing.T) {
 	if f.Kind != kindServer || f.Name != "a" || f.Currency != "CHF" || f.Tags == nil || f.Attributes == nil {
 		t.Fatalf("unexpected %+v", f)
 	}
+	// An omitted monitoring flag means monitored (the column default).
+	if !f.Monitoring {
+		t.Fatal("monitoring must default to true when omitted")
+	}
+	off := false
+	if f := fieldsFromCreate(httpx.NewValidator(), &createAssetRequest{Kind: "server", Name: "b", Monitoring: &off}); f.Monitoring {
+		t.Fatal("an explicit monitoring: false must be kept")
+	}
 	v = httpx.NewValidator()
 	fieldsFromCreate(v, &createAssetRequest{Name: "a"})
 	if e, _ := httpx.AsError(v.Err()); e == nil || e.Details["kind"] != "is required" {

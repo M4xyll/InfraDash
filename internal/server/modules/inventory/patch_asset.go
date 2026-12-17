@@ -36,7 +36,7 @@ func fieldsFromCreate(v *httpx.Validator, in *createAssetRequest) assetFields {
 		Hypervisor:            strings.TrimSpace(in.Hypervisor),
 		Image:                 strings.TrimSpace(in.Image),
 		Maintenance:           in.Maintenance,
-		Monitoring:            in.Monitoring,
+		Monitoring:            in.Monitoring == nil || *in.Monitoring,
 		MonthlyCostCents:      in.MonthlyCostCents,
 		Currency:              normalizeCurrency(in.Currency),
 		ManagementURL:         strings.TrimSpace(in.ManagementURL),
