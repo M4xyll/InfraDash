@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/Badge'
 import { Card, CardBody, CardHeader } from '@/components/ui/Card'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { formatNumber } from '@/lib/format'
+import { useFeatures } from '@/lib/hooks/useFeatures'
 import { PERMISSIONS } from '@/lib/permissions'
 
 import { useLinkIf } from '../hooks/useLinkIf'
@@ -17,7 +18,7 @@ import { CapacitySection } from './CapacitySection'
 const DEFAULT_STORAGE_WARN = 85
 const formatCount = (v: number | null | undefined) => formatNumber(v)
 
-/** Storage, backup and IPv4 usage against their totals. */
+/** Storage, backup (while the module is on) and IPv4 usage against their totals. */
 export function CapacityPanel({
   overview: o,
   className,
@@ -27,6 +28,7 @@ export function CapacityPanel({
 }) {
   const { t } = useTranslation('dashboard')
   const { data: settings } = usePublicSettings()
+  const backups = useFeatures().enabled('backups')
   const warn = settings?.['alerts.storage_warn_pct'] ?? DEFAULT_STORAGE_WARN
   const links = {
     storage: useLinkIf(PERMISSIONS.storageRead, '/storage'),
@@ -45,7 +47,7 @@ export function CapacityPanel({
       />
       <CardBody className="flex flex-col gap-6">
         {!o ? (
-          [0, 1, 2].map((i) => (
+          (backups ? [0, 1, 2] : [0, 1]).map((i) => (
             <div key={i} className="flex flex-col gap-2.5" aria-busy>
               <Skeleton className="h-4 w-24" />
               <Skeleton className="h-2 w-full rounded-full" />
@@ -66,32 +68,34 @@ export function CapacityPanel({
                 <p className="text-sm text-fg-faint">{t('capacity.noStorage')}</p>
               )}
             </CapacitySection>
-            <CapacitySection
-              icon={<DatabaseBackup />}
-              title={t('capacity.backup')}
-              to={links.backups}
-              meta={
-                <>
-                  <span>{t('capacity.targets', { count: o.backup.targets })}</span>
-                  {o.backup.failed_jobs > 0 ? (
-                    <Badge tone="down" dot>
-                      {t('capacity.failedJobs', { count: o.backup.failed_jobs })}
-                    </Badge>
-                  ) : null}
-                </>
-              }
-            >
-              {o.backup.total_bytes > 0 ? (
-                <UsageBar
-                  used={o.backup.used_bytes}
-                  total={o.backup.total_bytes}
-                  warnAt={warn}
-                  label={t('capacity.backupUsed')}
-                />
-              ) : (
-                <p className="text-sm text-fg-faint">{t('capacity.noBackup')}</p>
-              )}
-            </CapacitySection>
+            {backups ? (
+              <CapacitySection
+                icon={<DatabaseBackup />}
+                title={t('capacity.backup')}
+                to={links.backups}
+                meta={
+                  <>
+                    <span>{t('capacity.targets', { count: o.backup.targets })}</span>
+                    {o.backup.failed_jobs > 0 ? (
+                      <Badge tone="down" dot>
+                        {t('capacity.failedJobs', { count: o.backup.failed_jobs })}
+                      </Badge>
+                    ) : null}
+                  </>
+                }
+              >
+                {o.backup.total_bytes > 0 ? (
+                  <UsageBar
+                    used={o.backup.used_bytes}
+                    total={o.backup.total_bytes}
+                    warnAt={warn}
+                    label={t('capacity.backupUsed')}
+                  />
+                ) : (
+                  <p className="text-sm text-fg-faint">{t('capacity.noBackup')}</p>
+                )}
+              </CapacitySection>
+            ) : null}
             <CapacitySection
               icon={<Network />}
               title={t('capacity.ipam')}

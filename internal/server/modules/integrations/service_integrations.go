@@ -60,6 +60,9 @@ func (m *Module) list(ctx context.Context, base string) ([]Integration, error) {
 	}
 	out := make([]Integration, 0, len(rows))
 	for _, x := range rows {
+		if m.reg.hidden(x.Type) {
+			continue
+		}
 		out = append(out, m.toAPI(x, nil, base))
 	}
 	return out, nil
@@ -69,6 +72,9 @@ func (m *Module) get(ctx context.Context, id, base string) (Integration, error) 
 	x, err := getIntegration(ctx, m.pool, id, false)
 	if err != nil {
 		return Integration{}, err
+	}
+	if m.reg.hidden(x.Type) {
+		return Integration{}, errIntegrationNotFound()
 	}
 	return m.toAPI(x, nil, base), nil
 }
@@ -134,6 +140,9 @@ func (m *Module) update(ctx context.Context, id string, in *updateRequest, base 
 		cur, err := getIntegration(ctx, tx, id, true)
 		if err != nil {
 			return err
+		}
+		if m.reg.hidden(cur.Type) {
+			return errIntegrationNotFound()
 		}
 		row, changed = cur, []string{}
 		v := httpx.NewValidator()

@@ -29,6 +29,7 @@ type auditLogger interface {
 type settingsReader interface {
 	String(key string) string
 	Int(key string) int64
+	Bool(key string) bool
 }
 
 // liveReader is the subset of *livecache.Cache used by this module.

@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router'
 import { useOverview } from '@/api/hooks/useOverview'
 import { Tooltip } from '@/components/ui/Tooltip'
 import { cn } from '@/lib/cn'
+import { useFeatures } from '@/lib/hooks/useFeatures'
 import { usePermissions } from '@/lib/hooks/usePermission'
 import { hasPermission } from '@/lib/permissions'
 
@@ -20,7 +21,8 @@ export function SidebarNav({ collapsed = false, onNavigate }: SidebarNavProps) {
   const { t } = useTranslation()
   const { pathname } = useLocation()
   const permissions = usePermissions()
-  const groups = visibleNavGroups((perm) => hasPermission(permissions, perm))
+  const { enabled } = useFeatures()
+  const groups = visibleNavGroups((perm) => hasPermission(permissions, perm), enabled)
   const { data: overview } = useOverview()
   const badges: Record<NonNullable<NavItem['badge']>, number> = {
     downAssets: overview?.assets.by_status.down ?? 0,

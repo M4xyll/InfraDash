@@ -18,6 +18,11 @@
       "title": "General",
       "description": "How this instance introduces itself, and the address people and agents use to reach it."
     },
+    "modules": {
+      "title": "Modules",
+      "description": "Optional features you can switch on or off for everyone. A module that is off disappears from the menus, the dashboard and the API.",
+      "note": "Switching a module off deletes nothing: its data and configuration come back as they were when you switch it on again."
+    },
     "bandwidth": {
       "title": "Bandwidth",
       "description": "Total uplink capacity, the 100% mark of the fleet bandwidth gauge."
@@ -92,6 +97,16 @@
     "bandwidthWarn": {
       "label": "Bandwidth warning",
       "hint": "Links above this share of their capacity are flagged."
+    }
+  },
+  "modules": {
+    "backups": {
+      "label": "Backups",
+      "hint": "Backup targets and jobs, their capacity and the reports of your backup scripts."
+    },
+    "ddos": {
+      "label": "Anti-DDoS",
+      "hint": "Attacks reported by your mitigation providers (OVHcloud, HTTP API, webhook) and protected IPs."
     }
   },
   "require2fa": {

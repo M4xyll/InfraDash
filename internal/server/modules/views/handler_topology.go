@@ -3,6 +3,7 @@ package views
 import (
 	"net/http"
 
+	"github.com/M4xyll/InfraDash/internal/server/features"
 	"github.com/M4xyll/InfraDash/internal/server/httpx"
 	"github.com/M4xyll/InfraDash/internal/server/identity"
 )
@@ -10,6 +11,8 @@ import (
 // handleGraph serves GET /topology/graph.
 func (m *Module) handleGraph(w http.ResponseWriter, r *http.Request) error {
 	opts, err := parseGraphOptions(r.URL.Query())
+	// Backup targets are not drawn while the backups module is off.
+	opts.Backups = opts.Backups && features.Enabled(m.settings, features.Backups)
 	if err != nil {
 		return err
 	}

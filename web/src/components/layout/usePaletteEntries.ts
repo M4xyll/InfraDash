@@ -18,6 +18,7 @@ import { useNavigate } from 'react-router'
 
 import { useLogout } from '@/features/auth/api'
 import { toSupportedLanguage } from '@/i18n/resources'
+import { useFeatures } from '@/lib/hooks/useFeatures'
 import { usePermissions } from '@/lib/hooks/usePermission'
 import { hasPermission, PERMISSIONS } from '@/lib/permissions'
 import { useTheme } from '@/lib/theme/useTheme'
@@ -112,6 +113,7 @@ export function usePaletteEntries(): PaletteEntries {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const permissions = usePermissions()
+  const { enabled } = useFeatures()
   const contextCommands = useContextCommands()
   const { resolved, setPreference } = useTheme()
   const logout = useLogout()
@@ -128,7 +130,7 @@ export function usePaletteEntries(): PaletteEntries {
     run: c.onSelect,
   }))
 
-  const navigation = visibleNavGroups(can).flatMap((group) =>
+  const navigation = visibleNavGroups(can, enabled).flatMap((group) =>
     group.items.map<PaletteEntry>((item) => ({
       id: `nav:${item.id}`,
       label: t(item.labelKey),

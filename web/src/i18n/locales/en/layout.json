@@ -133,6 +133,12 @@
     "description": "Your role does not include the permission this page needs. Ask an administrator if you should have it.",
     "back": "Back to the dashboard"
   },
+  "moduleDisabled": {
+    "title": "This module is switched off",
+    "description": "An administrator has switched this module off for the instance. Its data is kept and comes back when it is switched on again.",
+    "descriptionAdmin": "This module is switched off for the instance. Its data is kept: switch it back on in Settings → Modules.",
+    "settings": "Open module settings"
+  },
   "notFound": {
     "title": "This page does not exist",
     "description": "The link may be outdated, or the item was deleted.",

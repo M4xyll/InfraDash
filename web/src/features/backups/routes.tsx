@@ -10,6 +10,7 @@ export const routes: RouteObject[] = [
     handle: {
       crumb: 'backups:backups.title',
       permission: PERMISSIONS.storageRead,
+      feature: 'backups',
     } satisfies RouteHandle,
     lazy: async () => ({ Component: (await import('./pages/BackupsPage')).BackupsPage }),
   },

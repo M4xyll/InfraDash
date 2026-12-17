@@ -1,3 +1,4 @@
+import type { Feature } from '@/lib/features'
 import type { PermissionRequirement } from '@/lib/permissions'
 
 /**
@@ -14,6 +15,8 @@ export interface RouteHandle {
   permission?: PermissionRequirement
   /** With a list: require 'all' (default) or 'any' of them. */
   permissionMode?: 'all' | 'any'
+  /** Optional module of the route: a "module disabled" page while it is switched off. */
+  feature?: Feature
   /** Page spans the whole content area (no max width / padding), e.g. the topology canvas. */
   fullBleed?: boolean
 }

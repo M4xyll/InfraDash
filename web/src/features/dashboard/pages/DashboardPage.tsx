@@ -4,6 +4,7 @@ import { useOverview } from '@/api/hooks/useOverview'
 import { Card } from '@/components/ui/Card'
 import { ErrorState } from '@/components/ui/ErrorState'
 import { useDocumentTitle } from '@/lib/hooks/useDocumentTitle'
+import { useFeatures } from '@/lib/hooks/useFeatures'
 
 import { BandwidthPanel } from '../components/BandwidthPanel'
 import { CapacityPanel } from '../components/CapacityPanel'
@@ -30,6 +31,7 @@ export function DashboardPage() {
   const fleet = useFleetSummary(data)
   const staleSince = data && overview.isError ? overview.dataUpdatedAt : null
   const quickActions = useQuickActions()
+  const ddos = useFeatures().enabled('ddos')
 
   return (
     <div className="flex flex-col gap-5 lg:gap-6">
@@ -55,10 +57,16 @@ export function DashboardPage() {
             <ProblemsPanel problems={data?.problems} fleet={fleet} className="xl:col-span-5" />
             <BandwidthPanel overview={data} className="xl:col-span-7" />
           </div>
-          <div className="grid gap-4 md:grid-cols-2 lg:gap-5 xl:grid-cols-3">
+          <div
+            className={
+              ddos
+                ? 'grid gap-4 md:grid-cols-2 lg:gap-5 xl:grid-cols-3'
+                : 'grid gap-4 md:grid-cols-2 lg:gap-5'
+            }
+          >
             <CompositionPanel overview={data} />
             <CapacityPanel overview={data} />
-            <DdosPanel overview={data} className="md:col-span-2 xl:col-span-1" />
+            {ddos ? <DdosPanel overview={data} className="md:col-span-2 xl:col-span-1" /> : null}
           </div>
           <div className="grid gap-4 lg:gap-5 xl:grid-cols-12">
             <RecentEventsPanel

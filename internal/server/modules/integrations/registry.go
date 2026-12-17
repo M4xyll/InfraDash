@@ -31,6 +31,9 @@ type typeEntry struct {
 type registry struct {
 	order  []*typeEntry
 	byType map[string]*typeEntry
+	// available reports whether the types of a category may be used (their
+	// feature module is on, see package features); nil = always.
+	available func(category string) bool
 }
 
 func newRegistry(builtin []typeEntry, extra []integrationsapi.TypeDef) (*registry, error) {
@@ -61,10 +64,26 @@ func newRegistry(builtin []typeEntry, extra []integrationsapi.TypeDef) (*registr
 	return r, nil
 }
 
-// get returns the entry of an integration type.
+// get returns the entry of an integration type. The types of a switched-off
+// module are reported missing, so they are neither offered, created, tested
+// nor synced (their rows are kept, see hidden).
 func (r *registry) get(typ string) (*typeEntry, bool) {
 	e, ok := r.byType[typ]
-	return e, ok
+	if !ok || !r.categoryAvailable(e.def.Category) {
+		return nil, false
+	}
+	return e, true
+}
+
+// hidden reports a registered type whose module is switched off: its
+// integrations disappear from the API until the module is back on.
+func (r *registry) hidden(typ string) bool {
+	e, ok := r.byType[typ]
+	return ok && !r.categoryAvailable(e.def.Category)
+}
+
+func (r *registry) categoryAvailable(category string) bool {
+	return r.available == nil || r.available(category)
 }
 
 // defs returns the type definitions in display order (copies: callers cannot
@@ -72,6 +91,9 @@ func (r *registry) get(typ string) (*typeEntry, bool) {
 func (r *registry) defs() []integrationsapi.TypeDef {
 	out := make([]integrationsapi.TypeDef, 0, len(r.order))
 	for _, e := range r.order {
+		if !r.categoryAvailable(e.def.Category) {
+			continue
+		}
 		d := e.def
 		d.Fields = slices.Clone(e.def.Fields)
 		out = append(out, d)

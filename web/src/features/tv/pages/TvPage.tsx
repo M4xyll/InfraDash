@@ -17,6 +17,7 @@ import { ASSET_KINDS } from '@/features/dashboard/lib/composition'
 import { cn } from '@/lib/cn'
 import { useDocumentTitle } from '@/lib/hooks/useDocumentTitle'
 import { useInstanceName } from '@/lib/hooks/useInstanceName'
+import { useFeatures } from '@/lib/hooks/useFeatures'
 
 import { BandwidthBoard } from '../components/BandwidthBoard'
 import { CapacityBars } from '../components/CapacityBars'
@@ -68,6 +69,8 @@ export function TvPage() {
   const shift = usePixelShift()
   const sound = useOutageChime(data?.problems, params.get('sound') === '1')
   const connection = useTvConnection(overview.error)
+  const { enabled } = useFeatures()
+  const ddos = enabled('ddos')
   const activeAttacks = Math.max(data?.ddos.active ?? 0, data?.ddos.active_events.length ?? 0)
 
   return (
@@ -117,12 +120,13 @@ export function TvPage() {
                 {data ? (
                   <CapacityBars
                     overview={data}
+                    backups={enabled('backups')}
                     storageWarn={settings?.['alerts.storage_warn_pct'] ?? DEFAULT_STORAGE_WARN}
                   />
                 ) : null}
               </div>
               <div className="flex min-w-0 flex-col gap-[1.25rem] lg:min-h-0">
-                {data && activeAttacks > 0 ? (
+                {!ddos ? null : data && activeAttacks > 0 ? (
                   <DdosAlert active={activeAttacks} events={data.ddos.active_events} />
                 ) : data ? (
                   <DdosCalm last24h={data.ddos.last_24h} />

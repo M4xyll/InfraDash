@@ -16,7 +16,8 @@ nested values such as `config.chat_id` or `secrets.url`, to a human-readable Eng
 ```ts
 type ErrorCode = 'bad_request' | 'validation_failed' | 'unauthorized' | 'mfa_required'
   | 'forbidden' | 'not_found' | 'conflict' | 'rate_limited' | 'payload_too_large'
-  | 'setup_required' | 'setup_completed' | 'invalid_token' | 'unsupported_protocol' | 'internal';
+  | 'setup_required' | 'setup_completed' | 'invalid_token' | 'unsupported_protocol' | 'module_disabled'
+  | 'internal';
 ```
 
 Authentication: session cookie `infradash_session` (+ `X-CSRF-Token` header on
@@ -31,6 +32,7 @@ POST/PUT/PATCH/DELETE) **or** `Authorization: Bearer idt_…` (API/kiosk token, 
 | `403` | `forbidden` | Missing permission; cross-origin request (`Origin` / `Sec-Fetch-Site` check, message "Cross-origin request blocked"); API token on a session-only route ("This action requires an interactive session"); privilege-escalation guard (§2) |
 | `403` | `mfa_required` | 2FA pending, or 2FA mandatory and not yet enrolled (§1) |
 | `404` | `not_found` | Unknown resource, malformed path UUID, **or unknown route** under `/api` (always JSON, never the SPA) |
+| `404` | `module_disabled` | Route of an optional module that is switched off ("The <name> module is disabled", see *Optional modules* in §2); checked after authentication, before the permission |
 | `405` | `bad_request` | Known route, wrong method; `Allow` lists the routed methods |
 | `409` | `conflict` | Uniqueness, state or concurrency conflicts |
 | `413` | `payload_too_large` | Body above the limit: 1 MiB by default, 2 MiB for topology layouts, 256 KiB for the DDoS webhook, 4 MiB decompressed for agent reports |
@@ -210,12 +212,26 @@ interface Settings {
   'security.require_2fa': boolean;             // default false
   'alerts.storage_warn_pct': number;           // default 85 (50..100)
   'alerts.bandwidth_warn_pct': number;         // default 80 (10..100)
+  'features.backups': boolean;                 // default true  — optional modules, see below
+  'features.ddos': boolean;                    // default true
 }
 ```
 * `GET /api/v1/settings` [settings:read] → `Settings`
-* `GET /api/v1/settings/public` [authenticated] → `{ 'instance.name': string; 'realtime.update_ms': number; 'alerts.storage_warn_pct': number; 'alerts.bandwidth_warn_pct': number }`
+* `GET /api/v1/settings/public` [authenticated] → `{ 'instance.name': string; 'realtime.update_ms': number; 'alerts.storage_warn_pct': number; 'alerts.bandwidth_warn_pct': number; 'features.backups': boolean; 'features.ddos': boolean }`
 * `PATCH /api/v1/settings` [settings:write] body `Partial<Settings>` → `Settings` (unknown key / out of range → 422;
   `instance.public_url` must be an absolute http(s) URL or `""`, ≤ 512 characters)
+
+#### Optional modules
+Niche features are modules an administrator switches on or off with the `features.*` settings
+(`settings:write`; public, so every client knows what to show). Switching a module off hides it
+without deleting anything; switching it back on restores its data and configuration.
+
+| Setting | Module | While off |
+|---|---|---|
+| `features.backups` | Backup targets & jobs (§5) | `/backups/*` → `404 module_disabled`; backup targets leave the topology graph and the search results, and raise no capacity warnings |
+| `features.ddos` | Anti-DDoS (§8) | `/ddos/*` and `POST /api/hooks/ddos/{id}` → `404 module_disabled`; `ddos` integration types are hidden from `/integrations/types` and `/integrations`, their integrations answer `404 not_found` and are not synced |
+
+`GET /overview` keeps its `backup` and `ddos` blocks whatever the switches: clients hide them.
 
 ### Realtime
 * `POST /api/v1/realtime/ticket` [authenticated] → `{ ticket: string; expires_at: ts }`  (single use, valid 30 s; 30 tickets/min per user → `429`)
@@ -448,6 +464,8 @@ interface BackupJob {
 * `GET /api/v1/storage/allocations?pool_id&asset_id&limit&offset` [storage:read] → `List<StorageAllocation>`
 * `POST /api/v1/storage/allocations` [storage:write] `{ pool_id; asset_id?; name?; size_bytes; notes? }` (`size_bytes` required)
 * `PATCH|DELETE /api/v1/storage/allocations/{id}` (manual only)
+Every `/backups/*` route answers `404 module_disabled` while `features.backups` is off (§2).
+
 * `GET /api/v1/backups/targets?q&type&sort&limit&offset` [storage:read] → `List<BackupTarget>` (`sort` as for pools)
 * `POST /api/v1/backups/targets` [storage:write] `{ name; type; asset_id?; location_id?; provider?; endpoint?; capacity_source; mountpoint?; total_bytes?; used_bytes?; warn_threshold_pct?; notes? }`
   (`capacity_source` required, no default; manual targets need `used ≤ total`; an `endpoint` URL containing a password → 422)
@@ -693,6 +711,8 @@ interface DDoSSummary {
   Each accepted delivery sets the (enabled) integration's `status` to `ok`, clears `last_error` and sets
   `last_sync_at` to the delivery time (`updated_at` unchanged: it versions the configuration), so a webhook
   integration does not stay `pending` until someone runs a test.
+* While `features.ddos` is off (§2), `/ddos/*` and the webhook answer `404 module_disabled` and the `ddos`
+  integration types disappear from the integration routes (`not_found` on their integrations).
 * `GET /api/v1/ddos/summary` [ddos:read] → `DDoSSummary`
   `protected_ips` = distinct IPs over all integrations; `ips_under_attack` = distinct IPs with an active event;
   `attacks_24h`, `attacks_30d`, `max_peak_bps_30d` use rolling windows on `started_at`; `timeline` covers

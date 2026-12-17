@@ -1,4 +1,5 @@
 import type { AssetKind } from '@/api/types'
+import type { Feature } from '@/lib/features'
 import { hasPermission, PERMISSIONS } from '@/lib/permissions'
 
 /** Tabs of the asset detail page, in display order. */
@@ -16,9 +17,14 @@ export type DetailTab = (typeof DETAIL_TABS)[number]
 
 /**
  * Tabs shown for an asset: each related tab needs the read permission of
- * the module owning its data, and "children" only exists for hosts.
+ * the module owning its data (and the module switched on), and "children"
+ * only exists for hosts.
  */
-export function visibleTabs(kind: AssetKind, granted: readonly string[]): DetailTab[] {
+export function visibleTabs(
+  kind: AssetKind,
+  granted: readonly string[],
+  featureEnabled: (feature: Feature) => boolean = () => true,
+): DetailTab[] {
   const can = (perm: string) => hasPermission(granted, perm)
   return DETAIL_TABS.filter((tab) => {
     switch (tab) {
@@ -31,8 +37,9 @@ export function visibleTabs(kind: AssetKind, granted: readonly string[]): Detail
       case 'network':
         return can(PERMISSIONS.ipamRead) || can(PERMISSIONS.metricsRead)
       case 'storage':
-      case 'backups':
         return can(PERMISSIONS.storageRead)
+      case 'backups':
+        return can(PERMISSIONS.storageRead) && featureEnabled('backups')
       case 'monitoring':
         return can(PERMISSIONS.monitoringRead)
     }

@@ -10,6 +10,7 @@ import { useMe } from '@/features/auth/api'
 import { formatTime } from '@/lib/format'
 import { useInstanceName } from '@/lib/hooks/useInstanceName'
 import { useNow } from '@/lib/hooks/useNow'
+import { useFeatures } from '@/lib/hooks/useFeatures'
 
 import { healthTone, type FleetSummary } from '../lib/fleet'
 import { dayPart, greetingName } from '../lib/greeting'
@@ -41,7 +42,8 @@ export function DashboardHeader({
   const instance = overview?.instance_name.trim() || fallbackName
   const greeting = t(`header.greeting.${dayPart(new Date(minute).getHours())}`)
   const name = greetingName(me?.user)
-  const attacks = overview?.ddos.active ?? 0
+  const ddos = useFeatures().enabled('ddos')
+  const attacks = ddos ? (overview?.ddos.active ?? 0) : 0
 
   return (
     <header className="flex flex-col gap-4 pb-1 sm:flex-row sm:items-end sm:justify-between">

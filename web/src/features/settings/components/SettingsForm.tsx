@@ -15,6 +15,7 @@ import { AlertsSection } from './AlertsSection'
 import { BandwidthSection } from './BandwidthSection'
 import { GeneralSection } from './GeneralSection'
 import { LeaveGuard } from './LeaveGuard'
+import { ModulesSection } from './ModulesSection'
 import { RealtimeSection } from './RealtimeSection'
 import { RetentionSection } from './RetentionSection'
 import { SecuritySection } from './SecuritySection'
@@ -68,6 +69,7 @@ export function SettingsForm({ settings, readOnly }: SettingsFormProps) {
       <fieldset disabled={readOnly} className="min-w-0">
         <legend className="sr-only">{t('title')}</legend>
         <GeneralSection readOnly={readOnly} />
+        <ModulesSection readOnly={readOnly} />
         <BandwidthSection />
         <RealtimeSection />
         <RetentionSection />

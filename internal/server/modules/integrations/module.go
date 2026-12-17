@@ -25,6 +25,7 @@ import (
 	"github.com/M4xyll/InfraDash/internal/server/config"
 	"github.com/M4xyll/InfraDash/internal/server/core"
 	"github.com/M4xyll/InfraDash/internal/server/discovery"
+	"github.com/M4xyll/InfraDash/internal/server/features"
 	"github.com/M4xyll/InfraDash/internal/server/integrationsapi"
 	"github.com/M4xyll/InfraDash/internal/server/secrets"
 	"github.com/M4xyll/InfraDash/internal/server/settings"
@@ -87,6 +88,9 @@ func New(d *core.Deps, extra ...integrationsapi.TypeDef) (*Module, error) {
 	reg, err := newRegistry([]typeEntry{proxmoxTypeEntry(m.pve)}, extra)
 	if err != nil {
 		return nil, err
+	}
+	reg.available = func(category string) bool {
+		return features.IntegrationCategoryEnabled(d.Settings, category)
 	}
 	m.reg = reg
 	m.sched = newScheduler(m.loadSchedule, m.triggerSync, log)

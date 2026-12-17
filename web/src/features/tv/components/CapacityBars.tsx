@@ -9,18 +9,26 @@ import { TvMeter } from './TvMeter'
 
 const IPAM_WARN = 80
 
-/** IPv4, storage and backup usage, side by side. */
+/** IPv4, storage and backup usage (while the module is on), side by side. */
 export function CapacityBars({
   overview: o,
   storageWarn,
+  backups = true,
 }: {
   overview: Overview
   storageWarn: number
+  backups?: boolean
 }) {
   const { t } = useTranslation('tv')
   const ipSize = parseCount(o.ipam.v4_size)
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-[1.25rem] md:grid-cols-3">
+    <div
+      className={
+        backups
+          ? 'grid grid-cols-[minmax(0,1fr)] gap-[1.25rem] md:grid-cols-3'
+          : 'grid grid-cols-[minmax(0,1fr)] gap-[1.25rem] md:grid-cols-2'
+      }
+    >
       <TvMeter
         icon={<Network aria-hidden />}
         label={t('capacity.ipam')}
@@ -49,23 +57,25 @@ export function CapacityBars({
             : t('capacity.none')
         }
       />
-      <TvMeter
-        icon={<DatabaseBackup aria-hidden />}
-        label={t('capacity.backup')}
-        pct={o.backup.total_bytes > 0 ? o.backup.usage_pct : null}
-        warnAt={storageWarn}
-        detail={
-          o.backup.total_bytes > 0
-            ? t('capacity.of', {
-                used: formatBytes(o.backup.used_bytes),
-                total: formatBytes(o.backup.total_bytes),
-              })
-            : t('capacity.none')
-        }
-        alert={
-          o.backup.failed_jobs > 0 ? t('capacity.failed', { count: o.backup.failed_jobs }) : null
-        }
-      />
+      {backups ? (
+        <TvMeter
+          icon={<DatabaseBackup aria-hidden />}
+          label={t('capacity.backup')}
+          pct={o.backup.total_bytes > 0 ? o.backup.usage_pct : null}
+          warnAt={storageWarn}
+          detail={
+            o.backup.total_bytes > 0
+              ? t('capacity.of', {
+                  used: formatBytes(o.backup.used_bytes),
+                  total: formatBytes(o.backup.total_bytes),
+                })
+              : t('capacity.none')
+          }
+          alert={
+            o.backup.failed_jobs > 0 ? t('capacity.failed', { count: o.backup.failed_jobs }) : null
+          }
+        />
+      ) : null}
     </div>
   )
 }

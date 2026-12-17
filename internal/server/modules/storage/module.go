@@ -38,6 +38,7 @@ type publisher interface {
 // settingsReader is the subset of *settings.Store used by this module.
 type settingsReader interface {
 	Int(key string) int64
+	Bool(key string) bool
 }
 
 // Module is the storage module (core.Module, core.Starter).

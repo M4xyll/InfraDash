@@ -94,6 +94,7 @@ internal/
     middleware/              # security headers, logging, recovery, real IP, body limits
     realtime/                # WebSocket hub + tickets
     settings/                # typed settings store (+ HTTP module)
+    features/                # optional module switches (features.* settings, Gate middleware)
     core/                    # Module interface + Deps container
     app/                     # wiring: builds deps, mounts modules, runs workers
     webui/                   # embedded SPA (web/dist) + SPA fallback handler
@@ -123,6 +124,13 @@ Dockerfile                   # multi-stage image build (web → Go → distroles
 scripts/e2e/                 # end-to-end scenarios against a running server
 docs/
 ```
+
+**Optional modules.** Niche features can be switched off by an administrator with the public
+`features.*` settings (`internal/server/features`): `backups` (storage module's backup routes)
+and `ddos` (ddos module + `ddos` integration types). A switched-off module keeps its data,
+answers `404 module_disabled` through `features.Gate`, and its workers idle; the SPA hides its
+pages and widgets. Add a module switch by declaring a `features.<name>` bool setting and gating
+its routes — never by deleting data.
 
 Modules are registered in `internal/server/app/modules.go`, one line each. Order matters
 in one case: a module exposing integration types (`TypeDefs()`, e.g. `ddos`) must be

@@ -89,6 +89,7 @@ export const settingsSchema = z.object({
     storage_warn_pct: ranged('alerts.storage_warn_pct'),
     bandwidth_warn_pct: ranged('alerts.bandwidth_warn_pct'),
   }),
+  features: z.object({ backups: z.boolean(), ddos: z.boolean() }),
 })
 export type SettingsFormInput = z.input<typeof settingsSchema>
 export type SettingsFormValues = z.output<typeof settingsSchema>
@@ -114,6 +115,7 @@ export function toFormValues(s: Settings): SettingsFormInput {
       storage_warn_pct: s['alerts.storage_warn_pct'],
       bandwidth_warn_pct: s['alerts.bandwidth_warn_pct'],
     },
+    features: { backups: s['features.backups'], ddos: s['features.ddos'] },
   }
 }
 
@@ -133,6 +135,8 @@ export function fromFormValues(v: SettingsFormValues): Settings {
     'security.require_2fa': v.security.require_2fa,
     'alerts.storage_warn_pct': v.alerts.storage_warn_pct,
     'alerts.bandwidth_warn_pct': v.alerts.bandwidth_warn_pct,
+    'features.backups': v.features.backups,
+    'features.ddos': v.features.ddos,
   }
 }
 
@@ -160,4 +164,6 @@ export const SETTINGS_DEFAULTS: Settings = {
   'security.require_2fa': false,
   'alerts.storage_warn_pct': 85,
   'alerts.bandwidth_warn_pct': 80,
+  'features.backups': true,
+  'features.ddos': true,
 }

@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { usePermission } from '@/lib/hooks/usePermission'
 import { PERMISSIONS } from '@/lib/permissions'
+import { useFeature } from '@/lib/hooks/useFeatures'
 
 import { useStorageSummary } from '../api'
 import { BackupCapacityCard } from '../components/BackupCapacityCard'
@@ -22,6 +23,7 @@ export function StoragePage() {
   const { t } = useTranslation('storage')
   const canWrite = usePermission(PERMISSIONS.storageWrite)
   const summary = useStorageSummary()
+  const backups = useFeature('backups')
   const [createRequested, clearCreate] = useCreateParam()
   const [sheet, setSheet] = useState<{ open: boolean; pool: StoragePool | null }>({
     open: false,
@@ -55,9 +57,11 @@ export function StoragePage() {
           <TypeBreakdown
             byType={summary.data?.by_type}
             loading={summary.isPending}
-            className="lg:col-span-2"
+            className={backups ? 'lg:col-span-2' : 'lg:col-span-3'}
           />
-          <BackupCapacityCard backup={summary.data?.backup} loading={summary.isPending} />
+          {backups ? (
+            <BackupCapacityCard backup={summary.data?.backup} loading={summary.isPending} />
+          ) : null}
         </div>
         <PoolsSection canWrite={canWrite} onCreate={openCreate} onEdit={openEdit} />
       </div>

@@ -53,6 +53,7 @@ export type ErrorCode =
   | 'setup_completed'
   | 'invalid_token'
   | 'unsupported_protocol'
+  | 'module_disabled'
   | 'internal'
 
 /** Error response body. `details` maps field names to messages (422). */

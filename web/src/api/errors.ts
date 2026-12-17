@@ -93,6 +93,7 @@ const KNOWN_CODES: ReadonlySet<string> = new Set<ApiErrorCode>([
   'setup_completed',
   'invalid_token',
   'unsupported_protocol',
+  'module_disabled',
   'internal',
 ])
 

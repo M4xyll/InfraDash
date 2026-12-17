@@ -17,6 +17,8 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/DropdownMenu'
 
+import { useFeature } from '@/lib/hooks/useFeatures'
+
 import { INCLUDE_KEYS } from '../../lib/constants'
 
 /** Sentinel radio value for "all locations". */
@@ -44,7 +46,10 @@ export function FiltersMenu({
   onLocationChange,
 }: FiltersMenuProps) {
   const { t } = useTranslation('topology')
-  const hiddenLayers = INCLUDE_KEYS.filter((key) => !include[key]).length
+  // The server drops backup targets while the backups module is off: no toggle then.
+  const backups = useFeature('backups')
+  const layers = backups ? INCLUDE_KEYS : INCLUDE_KEYS.filter((key) => key !== 'backups')
+  const hiddenLayers = layers.filter((key) => !include[key]).length
   const active = hiddenLayers + (locationId ? 1 : 0)
   const locationName = locations.find((l) => l.id === locationId)?.name
 
@@ -66,7 +71,7 @@ export function FiltersMenu({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64">
         <DropdownMenuLabel>{t('filters.layers')}</DropdownMenuLabel>
-        {INCLUDE_KEYS.map((key) => (
+        {layers.map((key) => (
           <DropdownMenuCheckboxItem
             key={key}
             checked={include[key]}

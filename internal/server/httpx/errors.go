@@ -25,6 +25,7 @@ const (
 	CodeSetupCompleted      = "setup_completed"
 	CodeInvalidToken        = "invalid_token"
 	CodeUnsupportedProtocol = "unsupported_protocol"
+	CodeModuleDisabled      = "module_disabled"
 	CodeInternal            = "internal"
 )
 

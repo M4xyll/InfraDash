@@ -11,6 +11,17 @@ application; 3.0.0 replaces them with a single Go server, Go agents and a React 
 
 ## [Unreleased]
 
+### Added
+
+- **Optional modules.** Backups and anti-DDoS can now be switched on or off
+  for the whole instance in Settings → Modules (`features.backups`,
+  `features.ddos`). A module that is off disappears from the navigation, the
+  command palette, the dashboard, the TV view, the asset tabs, the search and
+  the topology; its API answers `404 module_disabled`, anti-DDoS integration
+  types are hidden and no longer synced, and backup targets raise no capacity
+  alerts. Nothing is deleted: switching a module back on restores its data
+  and configuration. Both modules stay on after the upgrade.
+
 ### Fixed
 
 - The fleet strip at the top of the sidebar no longer counts assets whose

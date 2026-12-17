@@ -50,6 +50,9 @@ func (m *Module) loadTarget(ctx context.Context, id string) (*runTarget, error) 
 	if err != nil {
 		return nil, err
 	}
+	if m.reg.hidden(row.Type) {
+		return nil, errIntegrationNotFound()
+	}
 	e, ok := m.reg.get(row.Type)
 	if !ok {
 		return nil, errTypeUnavailable()
@@ -89,6 +92,9 @@ func (m *Module) syncNow(ctx context.Context, id string) (apitypes.OKMessage, er
 	row, err := getIntegration(ctx, m.pool, id, false)
 	if err != nil {
 		return apitypes.OKMessage{}, err
+	}
+	if m.reg.hidden(row.Type) {
+		return apitypes.OKMessage{}, errIntegrationNotFound()
 	}
 	e, ok := m.reg.get(row.Type)
 	switch {

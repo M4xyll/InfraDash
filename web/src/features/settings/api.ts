@@ -20,8 +20,10 @@ export function useSettings() {
 
 /**
  * `PATCH /settings` [settings:write]. The response is the full settings
- * object; the public subset (instance name, thresholds) and Me (2FA
- * enforcement) are refreshed too.
+ * object; the public subset (instance name, thresholds, modules) and Me
+ * (2FA enforcement) are refreshed too. Switching a module changes what many
+ * endpoints return (integration types, topology, search…): everything is
+ * refetched then.
  */
 export function useUpdateSettings() {
   const queryClient = useQueryClient()
@@ -33,6 +35,11 @@ export function useUpdateSettings() {
       void queryClient.invalidateQueries({ queryKey: queryKeys.publicSettings })
       if ('security.require_2fa' in patch) {
         void queryClient.invalidateQueries({ queryKey: queryKeys.me })
+      }
+      if (Object.keys(patch).some((key) => key.startsWith('features.'))) {
+        void queryClient.invalidateQueries({
+          predicate: (query) => query.queryKey[0] !== settingsKeys.full()[0],
+        })
       }
     },
   })

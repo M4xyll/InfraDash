@@ -140,6 +140,12 @@
     "description": "Votre rôle n’inclut pas la permission nécessaire. Demandez à un administrateur si vous devriez l’avoir.",
     "back": "Retour au tableau de bord"
   },
+  "moduleDisabled": {
+    "title": "Ce module est désactivé",
+    "description": "Un administrateur a désactivé ce module pour l’instance. Ses données sont conservées et reviennent dès qu’il est réactivé.",
+    "descriptionAdmin": "Ce module est désactivé pour l’instance. Ses données sont conservées : réactivez-le dans Paramètres → Modules.",
+    "settings": "Ouvrir les réglages des modules"
+  },
   "notFound": {
     "title": "Cette page n’existe pas",
     "description": "Le lien est peut-être obsolète, ou l’élément a été supprimé.",

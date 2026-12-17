@@ -13,6 +13,7 @@ import { usePublicSettings } from '@/api/hooks/usePublicSettings'
 import type { Overview } from '@/api/types'
 import { StatTile } from '@/components/data/StatTile'
 import { formatBytes, formatNumber, formatPercent } from '@/lib/format'
+import { useFeatures } from '@/lib/hooks/useFeatures'
 import { PERMISSIONS } from '@/lib/permissions'
 
 import { useLinkIf } from '../hooks/useLinkIf'
@@ -31,9 +32,13 @@ export interface KpiRowProps {
   fleet: FleetSummary | null
 }
 
-/** The eight headline numbers, each linking to its page when permitted. */
+/**
+ * The headline numbers (eight with every module on), each linking to its
+ * page when permitted. Switched-off modules drop their tile.
+ */
 export function KpiRow({ overview: o, fleet }: KpiRowProps) {
   const { t } = useTranslation('dashboard')
+  const { enabled } = useFeatures()
   const { data: settings } = usePublicSettings()
   const storageWarn = settings?.['alerts.storage_warn_pct'] ?? DEFAULT_STORAGE_WARN
   const bandwidthWarn = settings?.['alerts.bandwidth_warn_pct'] ?? DEFAULT_BANDWIDTH_WARN
@@ -101,15 +106,17 @@ export function KpiRow({ overview: o, fleet }: KpiRowProps) {
                 : t('kpi.agents.allOnline')
         }
       />
-      <StatTile
-        label={t('kpi.ddos.label')}
-        icon={o && o.ddos.active > 0 ? <ShieldAlert /> : <ShieldCheck />}
-        tone={o && o.ddos.active > 0 ? 'down' : 'neutral'}
-        to={links.ddos}
-        loading={loading}
-        value={formatNumber(o?.ddos.active)}
-        hint={o ? t('kpi.ddos.hint', { count: o.ddos.last_24h }) : null}
-      />
+      {enabled('ddos') ? (
+        <StatTile
+          label={t('kpi.ddos.label')}
+          icon={o && o.ddos.active > 0 ? <ShieldAlert /> : <ShieldCheck />}
+          tone={o && o.ddos.active > 0 ? 'down' : 'neutral'}
+          to={links.ddos}
+          loading={loading}
+          value={formatNumber(o?.ddos.active)}
+          hint={o ? t('kpi.ddos.hint', { count: o.ddos.last_24h }) : null}
+        />
+      ) : null}
       <StatTile
         label={t('kpi.ipam.label')}
         icon={<Network />}
@@ -156,37 +163,39 @@ export function KpiRow({ overview: o, fleet }: KpiRowProps) {
               : t('kpi.storage.none')
         }
       />
-      <StatTile
-        className="max-sm:col-span-full"
-        label={t('kpi.backup.label')}
-        icon={<DatabaseBackup />}
-        tone={
-          o && o.backup.failed_jobs > 0
-            ? 'down'
-            : o && o.backup.total_bytes > 0
-              ? thresholdTone(o.backup.usage_pct, storageWarn)
-              : 'neutral'
-        }
-        to={links.backups}
-        loading={loading}
-        value={
-          o && o.backup.total_bytes > 0
-            ? formatPercent(o.backup.usage_pct, { decimals: 0 })
-            : formatNumber(null)
-        }
-        hint={
-          !o
-            ? null
-            : o.backup.failed_jobs > 0
-              ? t('kpi.backup.failed', { count: o.backup.failed_jobs })
-              : o.backup.total_bytes > 0
-                ? t('kpi.ofTotal', {
-                    used: formatBytes(o.backup.used_bytes),
-                    total: formatBytes(o.backup.total_bytes),
-                  })
-                : t('kpi.backup.none')
-        }
-      />
+      {enabled('backups') ? (
+        <StatTile
+          className="max-sm:col-span-full"
+          label={t('kpi.backup.label')}
+          icon={<DatabaseBackup />}
+          tone={
+            o && o.backup.failed_jobs > 0
+              ? 'down'
+              : o && o.backup.total_bytes > 0
+                ? thresholdTone(o.backup.usage_pct, storageWarn)
+                : 'neutral'
+          }
+          to={links.backups}
+          loading={loading}
+          value={
+            o && o.backup.total_bytes > 0
+              ? formatPercent(o.backup.usage_pct, { decimals: 0 })
+              : formatNumber(null)
+          }
+          hint={
+            !o
+              ? null
+              : o.backup.failed_jobs > 0
+                ? t('kpi.backup.failed', { count: o.backup.failed_jobs })
+                : o.backup.total_bytes > 0
+                  ? t('kpi.ofTotal', {
+                      used: formatBytes(o.backup.used_bytes),
+                      total: formatBytes(o.backup.total_bytes),
+                    })
+                  : t('kpi.backup.none')
+          }
+        />
+      ) : null}
     </section>
   )
 }

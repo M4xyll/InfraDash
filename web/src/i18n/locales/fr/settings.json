@@ -18,6 +18,11 @@
       "title": "Général",
       "description": "Comment l’instance se présente, et l’adresse que les personnes et les agents utilisent pour la joindre."
     },
+    "modules": {
+      "title": "Modules",
+      "description": "Fonctionnalités optionnelles à activer ou désactiver pour tout le monde. Un module désactivé disparaît des menus, du tableau de bord et de l’API.",
+      "note": "Désactiver un module ne supprime rien : ses données et sa configuration reviennent telles quelles à sa réactivation."
+    },
     "bandwidth": {
       "title": "Bande passante",
       "description": "Capacité totale des liens montants : le 100 % de la jauge de bande passante du parc."
@@ -92,6 +97,16 @@
     "bandwidthWarn": {
       "label": "Alerte de bande passante",
       "hint": "Les liens au-delà de cette part de leur capacité sont signalés."
+    }
+  },
+  "modules": {
+    "backups": {
+      "label": "Sauvegardes",
+      "hint": "Cibles et tâches de sauvegarde, leur capacité et les rapports de vos scripts de sauvegarde."
+    },
+    "ddos": {
+      "label": "Anti-DDoS",
+      "hint": "Attaques signalées par vos fournisseurs de mitigation (OVHcloud, API HTTP, webhook) et IP protégées."
     }
   },
   "require2fa": {

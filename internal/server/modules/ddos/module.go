@@ -21,6 +21,7 @@ import (
 
 	"github.com/M4xyll/InfraDash/internal/server/audit"
 	"github.com/M4xyll/InfraDash/internal/server/core"
+	"github.com/M4xyll/InfraDash/internal/server/features"
 	"github.com/M4xyll/InfraDash/internal/server/integrationsapi"
 	"github.com/M4xyll/InfraDash/internal/server/ratelimit"
 	"github.com/M4xyll/InfraDash/internal/server/secrets"
@@ -50,10 +51,12 @@ type Module struct {
 	secrets *secrets.Box
 	audit   auditLogger
 	log     *slog.Logger
-	store   *Store
-	hooks   *ratelimit.Limiter
-	now     func() time.Time
-	ovh     *ovhState
+	// settings holds the module switch (features.DDoS).
+	settings features.Reader
+	store    *Store
+	hooks    *ratelimit.Limiter
+	now      func() time.Time
+	ovh      *ovhState
 	// genericHTTP reaches user-configured URLs (no proxy, dial checks);
 	// ovhHTTP reaches the fixed OVH endpoints (environment proxy allowed).
 	genericHTTP *http.Client
@@ -71,8 +74,8 @@ var (
 
 // New creates the module.
 func New(d *core.Deps) (*Module, error) {
-	if d == nil || d.DB == nil || d.Audit == nil || d.Secrets == nil || d.Bus == nil {
-		return nil, errors.New("ddos: missing dependencies (DB, Audit, Secrets and Bus are required)")
+	if d == nil || d.DB == nil || d.Audit == nil || d.Secrets == nil || d.Bus == nil || d.Settings == nil {
+		return nil, errors.New("ddos: missing dependencies (DB, Audit, Secrets, Bus and Settings are required)")
 	}
 	log := d.Log
 	if log == nil {
@@ -83,6 +86,7 @@ func New(d *core.Deps) (*Module, error) {
 		secrets:     d.Secrets,
 		audit:       d.Audit,
 		log:         log,
+		settings:    d.Settings,
 		hooks:       ratelimit.PerMinute(webhookRatePerMinute),
 		now:         time.Now,
 		ovh:         newOVHState(),

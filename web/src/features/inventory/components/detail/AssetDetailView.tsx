@@ -4,6 +4,7 @@ import type { AssetDetail } from '@/api/types'
 import { usePermission, usePermissions } from '@/lib/hooks/usePermission'
 import { PERMISSIONS } from '@/lib/permissions'
 import { parseTimeRange } from '@/lib/timeRange'
+import { useFeatures } from '@/lib/hooks/useFeatures'
 
 import { useUrlParam } from '../../hooks/useUrlParam'
 import { parseTab, visibleTabs } from '../../lib/detailTabs'
@@ -21,7 +22,11 @@ export function AssetDetailView({ asset }: { asset: AssetDetail }) {
   const granted = usePermissions()
   const canWrite = usePermission(PERMISSIONS.assetsWrite)
   const canEnroll = usePermission(PERMISSIONS.agentsWrite)
-  const tabs = useMemo(() => visibleTabs(asset.kind, granted), [asset.kind, granted])
+  const { enabled: featureEnabled } = useFeatures()
+  const tabs = useMemo(
+    () => visibleTabs(asset.kind, granted, featureEnabled),
+    [asset.kind, granted, featureEnabled],
+  )
   const [tab, setTab] = useUrlParam('tab', (raw) => parseTab(raw, tabs), 'overview')
   const [range, setRange] = useUrlParam('range', (raw) => parseTimeRange(raw, '24h'), '24h')
   const [editOpen, setEditOpen] = useState(false)

@@ -41,4 +41,14 @@ describe('navigation', () => {
       NAV_GROUPS.flatMap((g) => g.items).length,
     )
   })
+
+  it('hides the items of switched-off modules', () => {
+    const ids = visibleNavGroups(
+      () => true,
+      (f) => f === 'ddos',
+    ).flatMap((g) => g.items.map((i) => i.id))
+    expect(ids).toContain('ddos')
+    expect(ids).not.toContain('backups')
+    expect(ids).toContain('storage')
+  })
 })

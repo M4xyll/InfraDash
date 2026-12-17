@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/M4xyll/InfraDash/internal/server/events"
+	"github.com/M4xyll/InfraDash/internal/server/features"
 	"github.com/M4xyll/InfraDash/internal/server/settings"
 )
 
@@ -53,9 +54,12 @@ func (m *Module) checkThresholds(ctx context.Context) error {
 	if err != nil {
 		return fmt.Errorf("load pools: %w", err)
 	}
-	targets, err := listTargetCapacities(ctx, m.pool)
-	if err != nil {
-		return fmt.Errorf("load backup targets: %w", err)
+	// Backup targets only raise alerts while the backups module is on.
+	var targets []targetCapacity
+	if features.Enabled(m.settings, features.Backups) {
+		if targets, err = listTargetCapacities(ctx, m.pool); err != nil {
+			return fmt.Errorf("load backup targets: %w", err)
+		}
 	}
 	warnPct := float64(m.settings.Int(settings.AlertsStorageWarnPct))
 	for _, ev := range m.thresholds.evaluate(pools, targets, warnPct) {

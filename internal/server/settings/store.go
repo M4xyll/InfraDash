@@ -31,6 +31,11 @@ const (
 	Require2FA                = "security.require_2fa"
 	AlertsStorageWarnPct      = "alerts.storage_warn_pct"
 	AlertsBandwidthWarnPct    = "alerts.bandwidth_warn_pct"
+
+	// Optional feature modules (package features): public so every client
+	// knows which parts of the UI to show.
+	FeatureBackups = "features.backups"
+	FeatureDDoS    = "features.ddos"
 )
 
 type kind int
@@ -64,6 +69,10 @@ var definitions = map[string]definition{
 	Require2FA:                {kind: kindBool, def: false},
 	AlertsStorageWarnPct:      {kind: kindInt, def: int64(85), min: 50, max: 100, public: true},
 	AlertsBandwidthWarnPct:    {kind: kindInt, def: int64(80), min: 10, max: 100, public: true},
+	// Backups and anti-DDoS existed before modules could be switched off:
+	// they default to on so an upgrade hides nothing.
+	FeatureBackups: {kind: kindBool, def: true, public: true},
+	FeatureDDoS:    {kind: kindBool, def: true, public: true},
 }
 
 // Store caches settings in memory; reads never hit the database.

@@ -25,6 +25,8 @@ const defaults: Settings = {
   'security.require_2fa': false,
   'alerts.storage_warn_pct': 85,
   'alerts.bandwidth_warn_pct': 80,
+  'features.backups': true,
+  'features.ddos': true,
 }
 
 /** Form values with one wire key replaced. */

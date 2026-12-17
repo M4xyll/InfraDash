@@ -1,6 +1,7 @@
 import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query'
 
-import { isApiError } from './errors'
+import { hasCode, isApiError } from './errors'
+import { queryKeys } from './queryKeys'
 
 /** Per-query/mutation options understood by the foundation. */
 interface InfraDashMeta extends Record<string, unknown> {
@@ -29,8 +30,16 @@ export interface CreateQueryClientOptions {
 
 /** Builds the app QueryClient with InfraDash defaults. */
 export function createQueryClient(options: CreateQueryClientOptions = {}): QueryClient {
-  return new QueryClient({
-    queryCache: new QueryCache(),
+  const client: QueryClient = new QueryClient({
+    queryCache: new QueryCache({
+      // Another administrator switched a module off: reload the switches so
+      // the module's pages and widgets disappear instead of erroring.
+      onError: (error) => {
+        if (hasCode(error, 'module_disabled')) {
+          void client.invalidateQueries({ queryKey: queryKeys.publicSettings })
+        }
+      },
+    }),
     mutationCache: new MutationCache({
       onError: (error, _variables, _context, mutation) => {
         if (mutation.meta?.errorToast === false) return
@@ -50,4 +59,5 @@ export function createQueryClient(options: CreateQueryClientOptions = {}): Query
       },
     },
   })
+  return client
 }

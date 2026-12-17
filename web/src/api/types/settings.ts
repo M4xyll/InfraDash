@@ -27,6 +27,10 @@ export interface Settings {
   'alerts.storage_warn_pct': number
   /** default 80 (10..100) */
   'alerts.bandwidth_warn_pct': number
+  /** default true — optional modules (docs/api.md §2 "Optional modules") */
+  'features.backups': boolean
+  /** default true */
+  'features.ddos': boolean
 }
 
 export type SettingKey = keyof Settings
@@ -40,4 +44,6 @@ export interface PublicSettings {
   'realtime.update_ms': number
   'alerts.storage_warn_pct': number
   'alerts.bandwidth_warn_pct': number
+  'features.backups': boolean
+  'features.ddos': boolean
 }

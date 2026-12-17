@@ -23,6 +23,7 @@ import {
 } from 'lucide-react'
 import { matchPath } from 'react-router'
 
+import type { Feature } from '@/lib/features'
 import { PERMISSIONS } from '@/lib/permissions'
 
 export interface NavItem {
@@ -33,6 +34,8 @@ export interface NavItem {
   icon: LucideIcon
   /** Read permission needed to see the item. */
   permission: string
+  /** Optional module the item belongs to: hidden while it is switched off. */
+  feature?: Feature
   /** Path patterns that mark the item active (default: `to` and its sub-paths). */
   activePatterns?: readonly string[]
   /** Path patterns that must NOT mark it active (more specific siblings). */
@@ -47,7 +50,10 @@ export interface NavGroup {
   items: readonly NavItem[]
 }
 
-/** Sidebar structure. Items are hidden when the user lacks `permission`. */
+/**
+ * Sidebar structure. Items are hidden when the user lacks `permission` or
+ * when their optional module (`feature`) is switched off.
+ */
 export const NAV_GROUPS: readonly NavGroup[] = [
   {
     id: 'overview',
@@ -135,6 +141,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
         labelKey: 'layout:nav.ddos',
         icon: ShieldCheck,
         permission: PERMISSIONS.ddosRead,
+        feature: 'ddos',
       },
     ],
   },
@@ -155,6 +162,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
         labelKey: 'layout:nav.backups',
         icon: DatabaseBackup,
         permission: PERMISSIONS.storageRead,
+        feature: 'backups',
       },
     ],
   },
@@ -238,9 +246,15 @@ export function isNavItemActive(item: NavItem, pathname: string): boolean {
   return patterns.some((p) => matchPath({ path: p, end: p === '/' }, pathname) !== null)
 }
 
-/** Groups filtered by permission; empty groups are dropped. */
-export function visibleNavGroups(can: (perm: string) => boolean): NavGroup[] {
-  return NAV_GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => can(i.permission)) })).filter(
-    (g) => g.items.length > 0,
-  )
+/** Groups filtered by permission and module switches; empty groups are dropped. */
+export function visibleNavGroups(
+  can: (perm: string) => boolean,
+  featureEnabled: (feature: Feature) => boolean = () => true,
+): NavGroup[] {
+  return NAV_GROUPS.map((g) => ({
+    ...g,
+    items: g.items.filter(
+      (i) => can(i.permission) && (i.feature === undefined || featureEnabled(i.feature)),
+    ),
+  })).filter((g) => g.items.length > 0)
 }

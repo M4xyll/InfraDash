@@ -7,7 +7,11 @@ import type { RouteHandle } from '@/lib/routing'
 export const routes: RouteObject[] = [
   {
     path: 'ddos',
-    handle: { crumb: 'ddos:ddos.title', permission: PERMISSIONS.ddosRead } satisfies RouteHandle,
+    handle: {
+      crumb: 'ddos:ddos.title',
+      permission: PERMISSIONS.ddosRead,
+      feature: 'ddos',
+    } satisfies RouteHandle,
     lazy: async () => ({ Component: (await import('./pages/DdosPage')).DdosPage }),
   },
 ]

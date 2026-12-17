@@ -3,6 +3,7 @@ package storage
 import (
 	"github.com/go-chi/chi/v5"
 
+	"github.com/M4xyll/InfraDash/internal/server/features"
 	"github.com/M4xyll/InfraDash/internal/server/httpx"
 	"github.com/M4xyll/InfraDash/internal/server/identity"
 )
@@ -30,6 +31,9 @@ import (
 //	PATCH  /backups/jobs/{id}            storage:write
 //	DELETE /backups/jobs/{id}            storage:write
 //	POST   /backups/jobs/{id}/report     storage:write
+//
+// The /backups routes answer 404 module_disabled while the backups module is
+// switched off; storage pools and allocations are always available.
 func (m *Module) RegisterRoutes(r chi.Router) {
 	read := identity.Require(identity.PermStorageRead)
 	write := identity.Require(identity.PermStorageWrite)
@@ -50,17 +54,28 @@ func (m *Module) RegisterRoutes(r chi.Router) {
 		r.With(write).Patch("/storage/allocations/{id}", httpx.H(m.handleUpdateAllocation))
 		r.With(write).Delete("/storage/allocations/{id}", httpx.H(m.handleDeleteAllocation))
 
-		r.With(read).Get("/backups/targets", httpx.H(m.handleListTargets))
-		r.With(write).Post("/backups/targets", httpx.H(m.handleCreateTarget))
-		r.With(read).Get("/backups/targets/{id}", httpx.H(m.handleGetTarget))
-		r.With(write).Patch("/backups/targets/{id}", httpx.H(m.handleUpdateTarget))
-		r.With(write).Delete("/backups/targets/{id}", httpx.H(m.handleDeleteTarget))
-
-		r.With(read).Get("/backups/jobs", httpx.H(m.handleListJobs))
-		r.With(write).Post("/backups/jobs", httpx.H(m.handleCreateJob))
-		r.With(read).Get("/backups/jobs/{id}", httpx.H(m.handleGetJob))
-		r.With(write).Patch("/backups/jobs/{id}", httpx.H(m.handleUpdateJob))
-		r.With(write).Delete("/backups/jobs/{id}", httpx.H(m.handleDeleteJob))
-		r.With(write).Post("/backups/jobs/{id}/report", httpx.H(m.handleReportJob))
+		r.Group(func(r chi.Router) {
+			r.Use(features.Gate(m.settings, features.Backups))
+			m.registerBackupRoutes(r)
+		})
 	})
+}
+
+// registerBackupRoutes mounts the backup targets and jobs routes.
+func (m *Module) registerBackupRoutes(r chi.Router) {
+	read := identity.Require(identity.PermStorageRead)
+	write := identity.Require(identity.PermStorageWrite)
+
+	r.With(read).Get("/backups/targets", httpx.H(m.handleListTargets))
+	r.With(write).Post("/backups/targets", httpx.H(m.handleCreateTarget))
+	r.With(read).Get("/backups/targets/{id}", httpx.H(m.handleGetTarget))
+	r.With(write).Patch("/backups/targets/{id}", httpx.H(m.handleUpdateTarget))
+	r.With(write).Delete("/backups/targets/{id}", httpx.H(m.handleDeleteTarget))
+
+	r.With(read).Get("/backups/jobs", httpx.H(m.handleListJobs))
+	r.With(write).Post("/backups/jobs", httpx.H(m.handleCreateJob))
+	r.With(read).Get("/backups/jobs/{id}", httpx.H(m.handleGetJob))
+	r.With(write).Patch("/backups/jobs/{id}", httpx.H(m.handleUpdateJob))
+	r.With(write).Delete("/backups/jobs/{id}", httpx.H(m.handleDeleteJob))
+	r.With(write).Post("/backups/jobs/{id}/report", httpx.H(m.handleReportJob))
 }
