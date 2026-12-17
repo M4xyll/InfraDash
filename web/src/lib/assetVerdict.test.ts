@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { assetVerdict } from './assetVerdict'
+import { assetVerdict, monitoredOnly } from './assetVerdict'
 
 describe('assetVerdict', () => {
   it('is all-clear only when every asset is up', () => {
@@ -60,5 +60,29 @@ describe('assetVerdict', () => {
     expect(assetVerdict({ up: 5 }, 5, { exact: true }).kind).toBe('allUp')
     // Problems found in estimated counts are still listed.
     expect(assetVerdict({ up: 4, unknown: 1 }, 5, { exact: false }).kind).toBe('notAllUp')
+  })
+})
+
+describe('monitoredOnly', () => {
+  it('leaves unmonitored assets out of the counts and the total', () => {
+    const m = monitoredOnly({ up: 15, monitoring_off: 5 }, 20)
+    expect(m).toEqual({ counts: { up: 15, monitoring_off: 0 }, total: 15, unmonitored: 5 })
+    // An all-up monitored fleet stays all up whatever is unmonitored.
+    expect(assetVerdict(m.counts, m.total)).toEqual({ kind: 'allUp', total: 15 })
+  })
+
+  it('keeps the real problems of the monitored assets', () => {
+    const m = monitoredOnly({ up: 3, down: 1, monitoring_off: 2 }, 6)
+    const v = assetVerdict(m.counts, m.total)
+    expect(v.kind === 'notAllUp' && v.parts).toEqual([{ status: 'down', count: 1 }])
+  })
+
+  it('leaves nothing out when no asset is monitored', () => {
+    expect(monitoredOnly({ monitoring_off: 4 }, 4)).toEqual({
+      counts: { monitoring_off: 4 },
+      total: 4,
+      unmonitored: 0,
+    })
+    expect(monitoredOnly({}, 0).total).toBe(0)
   })
 })

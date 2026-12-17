@@ -1,5 +1,5 @@
 import type { AssetStatus, OverviewProblem } from '@/api/types'
-import { assetVerdict, type NotUpPart, type NotUpStatus } from '@/lib/assetVerdict'
+import { assetVerdict, monitoredOnly, type NotUpPart, type NotUpStatus } from '@/lib/assetVerdict'
 import { toDate } from '@/lib/format'
 import { ASSET_STATUS_SEVERITY, type StatusTone } from '@/lib/status'
 
@@ -20,7 +20,10 @@ export interface FleetSummary {
   /** Includes assets the per-status counts do not account for. */
   unknown: number
   maintenance: number
+  /** Always 0: unmonitored assets are left out of the summary (see `unmonitored`). */
   monitoring_off: number
+  /** Assets whose monitoring is off, excluded from every count above. */
+  unmonitored: number
   /** Assets that need attention (down + degraded). */
   problems: number
   /** Non-up statuses present, worst first (empty when every asset is up). */
@@ -37,16 +40,18 @@ const HEALTH_OF_WORST: Record<NotUpStatus, FleetHealth> = {
 }
 
 /**
- * Summarises `overview.assets`. Down wins over degraded; an empty fleet is
- * its own state so the UI can invite the user to add assets instead of
- * claiming that everything is fine, and the fleet is `operational` only when
- * every asset is up (see assetVerdict).
+ * Summarises `overview.assets` over the monitored assets only (monitoredOnly).
+ * Down wins over degraded; an empty fleet is its own state so the UI can
+ * invite the user to add assets instead of claiming that everything is fine,
+ * and the fleet is `operational` only when every monitored asset is up (see
+ * assetVerdict).
  */
 export function summarizeFleet(
   byStatus: Partial<Record<AssetStatus, number>>,
   total: number,
 ): FleetSummary {
-  const verdict = assetVerdict(byStatus, total)
+  const monitored = monitoredOnly(byStatus, total)
+  const verdict = assetVerdict(monitored.counts, monitored.total)
   const notUp = verdict.kind === 'notAllUp' ? verdict.parts : []
   const of = (status: NotUpStatus) => notUp.find((p) => p.status === status)?.count ?? 0
   const down = of('down')
@@ -59,7 +64,8 @@ export function summarizeFleet(
     degraded,
     unknown: of('unknown'),
     maintenance: of('maintenance'),
-    monitoring_off: of('monitoring_off'),
+    monitoring_off: 0,
+    unmonitored: monitored.unmonitored,
     problems: down + degraded,
     notUp,
     health:

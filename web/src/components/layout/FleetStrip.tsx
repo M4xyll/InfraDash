@@ -5,7 +5,7 @@ import { useOverview } from '@/api/hooks/useOverview'
 import type { AssetStatus } from '@/api/types'
 import { StatusDot } from '@/components/data/StatusDot'
 import { Tooltip } from '@/components/ui/Tooltip'
-import { assetVerdict } from '@/lib/assetVerdict'
+import { assetVerdict, monitoredOnly } from '@/lib/assetVerdict'
 import { cn } from '@/lib/cn'
 import { formatNumber } from '@/lib/format'
 import { statusTone, TONE_CLASSES } from '@/lib/status'
@@ -22,15 +22,18 @@ const ORDER: readonly AssetStatus[] = [
 /**
  * The fleet strip: a one-glance health bar under the logo, proportional to
  * the number of assets per status (overview query, refreshed live). The
- * headline names the worst non-up status; "all up" only when every asset is.
+ * headline names the worst non-up status; "all up" only when every monitored
+ * asset is. Assets whose monitoring is off are left out of the headline, the
+ * count and the bar (monitoredOnly); the tooltip still lists them.
  */
 export function FleetStrip({ collapsed }: { collapsed: boolean }) {
   const { t } = useTranslation()
   const { data } = useOverview()
   if (!data) return null
-  const byStatus = data.assets.by_status
-  const total = data.assets.total
-  const verdict = assetVerdict(byStatus, total)
+  const allByStatus = data.assets.by_status
+  const { counts, total } = monitoredOnly(allByStatus, data.assets.total)
+  const byStatus = (s: AssetStatus) => counts[s] ?? 0
+  const verdict = assetVerdict(counts, total)
   const worst = verdict.kind === 'notAllUp' ? verdict.worst : null
   const summary = worst
     ? t(`layout:fleet.${worst.status}`, { count: worst.count })
@@ -46,7 +49,7 @@ export function FleetStrip({ collapsed }: { collapsed: boolean }) {
             <StatusDot status={s} size="sm" pulse={false} />
             {t(`common:status.asset.${s}`)}
           </span>
-          <span className="numeric">{formatNumber(byStatus[s])}</span>
+          <span className="numeric">{formatNumber(allByStatus[s])}</span>
         </li>
       ))}
     </ul>
@@ -90,14 +93,14 @@ export function FleetStrip({ collapsed }: { collapsed: boolean }) {
           aria-hidden
         >
           {total > 0
-            ? ORDER.filter((s) => byStatus[s] > 0).map((s) => (
+            ? ORDER.filter((s) => byStatus(s) > 0).map((s) => (
                 <span
                   key={s}
                   className={cn(
                     'h-full transition-[flex-grow] duration-700 ease-out',
                     TONE_CLASSES[statusTone('asset', s)].solid,
                   )}
-                  style={{ flexGrow: byStatus[s] }}
+                  style={{ flexGrow: byStatus(s) }}
                 />
               ))
             : null}

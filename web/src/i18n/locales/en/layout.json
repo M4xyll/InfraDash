@@ -52,6 +52,8 @@
     "unknown_other": "{{count}} unknown",
     "maintenance_one": "{{count}} in maintenance",
     "maintenance_other": "{{count}} in maintenance",
+    "monitoring_off_one": "{{count}} with monitoring off",
+    "monitoring_off_other": "{{count}} with monitoring off",
     "assets_one": "{{formatted}} asset",
     "assets_other": "{{formatted}} assets"
   },

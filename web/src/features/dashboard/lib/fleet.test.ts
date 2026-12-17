@@ -52,6 +52,18 @@ describe('summarizeFleet', () => {
   })
 })
 
+describe('summarizeFleet without unmonitored assets', () => {
+  it('does not let unmonitored assets turn an up fleet partial', () => {
+    const f = summarizeFleet({ up: 15, monitoring_off: 5 }, 20)
+    expect(f.health).toBe('operational')
+    expect(f.total).toBe(15)
+    expect(f.up).toBe(15)
+    expect(f.unmonitored).toBe(5)
+    expect(f.monitoring_off).toBe(0)
+    expect(f.notUp).toEqual([])
+  })
+})
+
 describe('healthTone', () => {
   it('maps health to status tones', () => {
     expect(healthTone('down')).toBe('down')

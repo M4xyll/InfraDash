@@ -57,6 +57,9 @@
     "maintenance_one": "{{count}} en maintenance",
     "maintenance_many": "{{count}} en maintenance",
     "maintenance_other": "{{count}} en maintenance",
+    "monitoring_off_one": "{{count}} sans surveillance",
+    "monitoring_off_many": "{{count}} sans surveillance",
+    "monitoring_off_other": "{{count}} sans surveillance",
     "assets_one": "{{formatted}} équipement",
     "assets_many": "{{formatted}} équipements",
     "assets_other": "{{formatted}} équipements"

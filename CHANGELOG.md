@@ -9,6 +9,14 @@ upgrade notes.
 InfraDash 3.x is a complete rewrite. Versions 1.x and 2.x were a Next.js/Express
 application; 3.0.0 replaces them with a single Go server, Go agents and a React SPA.
 
+## [Unreleased]
+
+### Fixed
+
+- The fleet strip at the top of the sidebar no longer counts assets whose
+  monitoring is off: its health verdict and bar cover monitored assets only,
+  and the tooltip says how many are not monitored.
+
 ## [3.6.0] - 2026-12-17
 
 ### Added

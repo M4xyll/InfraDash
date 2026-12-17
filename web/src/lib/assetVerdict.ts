@@ -35,6 +35,34 @@ export type AssetVerdict =
 const clean = (value: number | undefined): number =>
   typeof value === 'number' && Number.isFinite(value) && value > 0 ? Math.floor(value) : 0
 
+/** Counts and total restricted to the assets whose monitoring is on. */
+export interface MonitoredCounts {
+  counts: Partial<Record<AssetStatus, number>>
+  total: number
+  /** Assets left out because their monitoring is off. */
+  unmonitored: number
+}
+
+/**
+ * Leaves out the assets whose monitoring is off. They never go up or down, so
+ * a fleet health headline must neither count nor name them: listed as "not
+ * up", they turned an all-up fleet into a partial one. When no asset is
+ * monitored at all, nothing is left out: the headline then says monitoring
+ * is off instead of claiming there are no assets.
+ */
+export function monitoredOnly(
+  counts: Partial<Record<AssetStatus, number>>,
+  total: number,
+): MonitoredCounts {
+  const unmonitored = clean(counts.monitoring_off)
+  if (unmonitored >= clean(total)) return { counts, total, unmonitored: 0 }
+  return {
+    counts: { ...counts, monitoring_off: 0 },
+    total: Math.max(0, clean(total) - unmonitored),
+    unmonitored,
+  }
+}
+
 /**
  * Decides between all-clear and the list of non-up statuses. Only
  * `up === total` is all-clear: down and degraded are not the only reasons a
