@@ -25,6 +25,8 @@
     "unknown_other": "{{formatted}} unknown",
     "maintenance_one": "{{formatted}} in maintenance",
     "maintenance_other": "{{formatted}} in maintenance",
+    "monitoring_off_one": "{{formatted}} with monitoring off",
+    "monitoring_off_other": "{{formatted}} with monitoring off",
     "alsoDegraded_one": "+ {{formatted}} degraded",
     "alsoDegraded_other": "+ {{formatted}} degraded",
     "alsoMaintenance_one": "+ {{formatted}} in maintenance",
@@ -55,7 +57,9 @@
     "unknown_one": "{{formatted}} unknown",
     "unknown_other": "{{formatted}} unknown",
     "maintenance_one": "{{formatted}} in maintenance",
-    "maintenance_other": "{{formatted}} in maintenance"
+    "maintenance_other": "{{formatted}} in maintenance",
+    "monitoring_off_one": "{{formatted}} with monitoring off",
+    "monitoring_off_other": "{{formatted}} with monitoring off"
   },
   "bandwidth": {
     "title": "Bandwidth",

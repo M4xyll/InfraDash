@@ -52,6 +52,14 @@ export const STATUS_STYLES: Record<
     soft: 'bg-maintenance-soft',
     fill: 'var(--c-maintenance-solid)',
   },
+  monitoring_off: {
+    ring: 'ring-line-strong',
+    border: 'border-line',
+    text: 'text-fg-muted',
+    solid: 'bg-fg-faint',
+    soft: 'bg-surface-2',
+    fill: 'var(--c-line-strong)',
+  },
   none: {
     ring: 'ring-line-strong',
     border: 'border-line',

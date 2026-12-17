@@ -58,7 +58,7 @@ Common enums:
 
 ```ts
 type AssetKind = 'server' | 'vm' | 'container';
-type AssetStatus = 'up' | 'down' | 'degraded' | 'unknown' | 'maintenance';
+type AssetStatus = 'up' | 'down' | 'degraded' | 'unknown' | 'maintenance' | 'monitoring_off';
 type Source = 'manual' | 'agent' | 'proxmox';
 type TimeRange = '1h' | '6h' | '24h' | '7d' | '30d';
 ```
@@ -262,6 +262,7 @@ interface Asset {
   source: Source; external_ref: string?;   // discovery reference (agent-protocol.md §5); host-local ones (containers, ZFS) are "agent:<host asset id>:<ref>"
   discovered_state: string;
   status: AssetStatus; status_reason: string; status_changed_at: ts?; maintenance: boolean;
+  monitoring: boolean;       // false → neutral 'monitoring_off' status, never down/up, no alerts
   monthly_cost_cents: number?; currency: string; management_url: string;
   attributes: Record<string, string>;
   primary_ip: ip?;            // from ip_addresses with status 'assigned': IPv4 first, then is_primary, then lowest address
@@ -293,11 +294,11 @@ interface TreeNode { id: uuid; kind: AssetKind; subtype: string; name: string; s
 * `GET|PATCH|DELETE /api/v1/locations/{id}` [assets:read | assets:write] (delete: assets keep `location_id=null`)
 * `GET /api/v1/assets?kind&subtype&parent_id&location_id&status&tag&source&q&sort&limit&offset` [assets:read] → `List<Asset>`
   `sort` ∈ `name,-name,status,-status,created_at,-created_at,kind` (default `name`); `status` sorts by
-  severity (down, degraded, unknown, maintenance, up) and `kind` by hierarchy (server, vm, container),
+  severity (down, degraded, unknown, maintenance, monitoring_off, up) and `kind` by hierarchy (server, vm, container),
   both then by name. `parent_id=none` → roots only; `location_id=none` → assets without location.
   `q` matches name/hostname/primary IP/tags. Unknown `sort` or malformed filters → `422`.
 * `POST /api/v1/assets` [assets:write] body = editable fields:
-  `{ kind; subtype?; parent_id?; location_id?; name; hostname?; description?; tags?; provider?; os?; cpu_model?; cpu_cores?; memory_bytes?; disk_bytes?; bandwidth_capacity_mbps?; hypervisor?; image?; maintenance?; monthly_cost_cents?; currency?; management_url?; attributes? }`
+  `{ kind; subtype?; parent_id?; location_id?; name; hostname?; description?; tags?; provider?; os?; cpu_model?; cpu_cores?; memory_bytes?; disk_bytes?; bandwidth_capacity_mbps?; hypervisor?; image?; maintenance?; monitoring?; monthly_cost_cents?; currency?; management_url?; attributes? }`
   Rules: server ⇒ no parent; vm ⇒ parent is a server, or no parent (standalone
   VM such as an external VPS, which then owns its `location_id`); container ⇒ parent is
   server|vm (required); children with a parent always inherit `location_id` from their
@@ -306,6 +307,10 @@ interface TreeNode { id: uuid; kind: AssetKind; subtype: string; name: string; s
   `management_url` must be http(s). → `201 AssetDetail`.
 * `GET /api/v1/assets/{id}` [assets:read] → `AssetDetail`
 * `PATCH /api/v1/assets/{id}` [assets:write] same fields (all optional; `kind` immutable; re-parent validated, no cycles) → `AssetDetail`.
+  `maintenance: true` dismisses a down whose outage is expected; `monitoring: false` disables
+  monitoring altogether: the status engine pins the asset to the neutral `monitoring_off` status
+  (before maintenance, which it outranks), it never transitions down/up and raises no alerts until
+  monitoring is re-enabled. `monitoring` defaults to `true`.
   Discovered assets (`source ≠ 'manual'`): fields owned by discovery (`os`, `cpu_*`, `memory_bytes`,
   `disk_bytes`, `hypervisor`, `image`, and `subtype`/`parent_id` of discovered guests and containers)
   are read-only → `422` "is managed by discovery"; `hostname` may be filled while empty. A write that

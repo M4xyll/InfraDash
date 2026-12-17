@@ -20,7 +20,7 @@ var problemsSelect = `
 SELECT a.id, a.kind, a.subtype, a.parent_id, a.location_id, a.name, a.hostname, a.description, a.tags,
        a.provider, a.os, a.cpu_model, a.cpu_cores, a.memory_bytes, a.disk_bytes, a.bandwidth_capacity_mbps,
        a.hypervisor, a.image, a.source, a.external_ref, a.discovered_state,
-       a.status, a.status_reason, a.status_changed_at, a.maintenance,
+       a.status, a.status_reason, a.status_changed_at, a.maintenance, a.monitoring,
        a.monthly_cost_cents, a.currency, a.management_url, a.attributes,
        (SELECT host(ip.address) FROM ip_addresses ip
          WHERE ip.asset_id = a.id AND ip.status = 'assigned'
@@ -56,7 +56,7 @@ func listProblems(ctx context.Context, q db.Querier) ([]ProblemAsset, error) {
 		err := r.Scan(&a.ID, &a.Kind, &a.Subtype, &a.ParentID, &a.LocationID, &a.Name, &a.Hostname,
 			&a.Description, &a.Tags, &a.Provider, &a.OS, &a.CPUModel, &a.CPUCores, &a.MemoryBytes,
 			&a.DiskBytes, &a.BandwidthCapacityMbps, &a.Hypervisor, &a.Image, &a.Source, &a.ExternalRef,
-			&a.DiscoveredState, &a.Status, &a.StatusReason, &a.StatusChangedAt, &a.Maintenance,
+			&a.DiscoveredState, &a.Status, &a.StatusReason, &a.StatusChangedAt, &a.Maintenance, &a.Monitoring,
 			&a.MonthlyCostCents, &a.Currency, &a.ManagementURL, &a.Attributes,
 			&a.PrimaryIP,
 			&agID, &agStatus, &agOnline, &agVersion, &agSeen,

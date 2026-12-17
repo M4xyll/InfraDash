@@ -224,6 +224,8 @@
     "description": "Description",
     "maintenance": "Maintenance mode",
     "maintenanceHint": "Pauses alerts and shows the asset as under maintenance.",
+    "monitoring": "Monitoring",
+    "monitoringHint": "When off, the asset stays inventoried but its status is neutral and it never raises alerts.",
     "placeholders": {
       "name": {
         "server": "pve-par-01",
@@ -258,7 +260,9 @@
     "updated": "{{name}} saved",
     "deleted": "{{name}} deleted",
     "maintenanceOn": "{{name}} is now in maintenance",
-    "maintenanceOff": "{{name}} is out of maintenance"
+    "maintenanceOff": "{{name}} is out of maintenance",
+    "monitoringOn": "Monitoring re-enabled for {{name}}",
+    "monitoringOff": "Monitoring disabled for {{name}}"
   },
   "header": {
     "statusSince": "changed <ago></ago>",
@@ -272,7 +276,9 @@
     "openManagement": "Open console",
     "installAgent": "Install agent",
     "startMaintenance": "Start maintenance",
-    "endMaintenance": "End maintenance"
+    "endMaintenance": "End maintenance",
+    "disableMonitoring": "Disable monitoring",
+    "enableMonitoring": "Enable monitoring"
   },
   "delete": {
     "description": "This cannot be undone.",

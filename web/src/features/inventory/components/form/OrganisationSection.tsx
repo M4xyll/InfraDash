@@ -45,6 +45,12 @@ export function OrganisationSection() {
         description={t('form.maintenanceHint')}
         className="sm:col-span-2"
       />
+      <FormSwitchField<AssetFormInput>
+        name="monitoring"
+        label={t('form.monitoring')}
+        description={t('form.monitoringHint')}
+        className="sm:col-span-2"
+      />
     </FormSection>
   )
 }

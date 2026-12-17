@@ -40,7 +40,7 @@ func TestCountAssetsHasEveryKey(t *testing.T) {
 	if got.Total != 6 || got.ByKind["server"] != 4 || got.ByKind["container"] != 0 || got.ByStatus["down"] != 3 {
 		t.Fatalf("counts %+v", got)
 	}
-	if len(got.ByKind) != 3 || len(got.ByStatus) != 5 {
+	if len(got.ByKind) != 3 || len(got.ByStatus) != 6 {
 		t.Fatalf("missing keys %+v", got)
 	}
 }

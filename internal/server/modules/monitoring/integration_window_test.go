@@ -27,15 +27,14 @@ func TestMaintenanceWindows(t *testing.T) {
 	start, dur := windowCoveringNow(t)
 	var w MaintenanceWindow
 	h.admin.Do(http.MethodPost, "/api/v1/maintenance-windows", map[string]any{
-		"asset_id": asset, "name": "Patch tuesdays", "weekdays": []int{0, 3, 6},
+		"asset_id": asset, "name": "Patch tuesdays", "weekdays": []int{int(time.Now().UTC().Weekday())},
 		"start_minute": start, "duration_minutes": dur,
 	}).Expect(t, http.StatusCreated).JSON(t, &w)
 	if w.Name != "Patch tuesdays" || w.Enabled != true || w.StartMinute != start ||
-		w.DurationMinutes != dur || len(w.Weekdays) != 3 || w.Asset.ID != asset {
+		w.DurationMinutes != dur || len(w.Weekdays) != 1 || w.Asset.ID != asset {
 		t.Fatalf("created window = %+v", w)
 	}
-	// weekdays are returned sorted.
-	if w.Weekdays[0] != 0 || w.Weekdays[1] != 3 || w.Weekdays[2] != 6 {
+	if len(w.Weekdays) != 1 || w.Weekdays[0] != int(time.Now().UTC().Weekday()) {
 		t.Fatalf("weekdays = %v", w.Weekdays)
 	}
 

@@ -13,6 +13,17 @@ application; 3.0.0 replaces them with a single Go server, Go agents and a React 
 
 ### Added
 
+- **Per-asset monitoring toggle.** Every asset (server, VM, container) can now
+  have its monitoring disabled from the asset detail page ("More actions" →
+  "Disable monitoring") or from the edit form. A monitored-off asset stays
+  fully inventoried and its agent keeps reporting metrics, but the status
+  engine pins it to a new neutral `monitoring_off` status: it never shows as
+  down or up, it leaves the problems list and it raises no alerts
+  (migration 00016, new `assets.monitoring` column, default `true`). The
+  dashboard, TV mode and fleet strip treat it like maintenance: present, but
+  never read as an incident. Re-enabling monitoring lets the engine recompute
+  the real status immediately.
+
 - **Deleted discovered assets stay deleted.** Deleting a container or a VM/LXC
   guest from the inventory UI (or a discovered storage pool from the storage
   UI) records a tombstone (`deleted_discovered_assets`, migration 00015): the

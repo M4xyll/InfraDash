@@ -28,6 +28,7 @@ export function makeAsset(overrides: Partial<Asset> = {}): Asset {
     status_reason: '',
     status_changed_at: null,
     maintenance: false,
+    monitoring: true,
     monthly_cost_cents: null,
     currency: '',
     management_url: '',

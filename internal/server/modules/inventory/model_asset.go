@@ -18,7 +18,7 @@ const (
 
 var (
 	assetKinds    = []string{kindServer, kindVM, kindContainer}
-	assetStatuses = []string{"up", "down", "degraded", "unknown", "maintenance"}
+	assetStatuses = []string{"up", "down", "degraded", "unknown", "maintenance", "monitoring_off"}
 	assetSources  = []string{sourceManual, "agent", "proxmox"}
 )
 
@@ -49,6 +49,7 @@ type Asset struct {
 	StatusReason          string               `json:"status_reason"`
 	StatusChangedAt       *time.Time           `json:"status_changed_at"`
 	Maintenance           bool                 `json:"maintenance"`
+	Monitoring            bool                 `json:"monitoring"`
 	MonthlyCostCents      *int64               `json:"monthly_cost_cents"`
 	Currency              string               `json:"currency"`
 	ManagementURL         string               `json:"management_url"`
@@ -146,6 +147,7 @@ type createAssetRequest struct {
 	Hypervisor            string            `json:"hypervisor"`
 	Image                 string            `json:"image"`
 	Maintenance           bool              `json:"maintenance"`
+	Monitoring            bool              `json:"monitoring"`
 	MonthlyCostCents      *int64            `json:"monthly_cost_cents"`
 	Currency              string            `json:"currency"`
 	ManagementURL         string            `json:"management_url"`
@@ -174,6 +176,7 @@ type updateAssetRequest struct {
 	Hypervisor            *string            `json:"hypervisor"`
 	Image                 *string            `json:"image"`
 	Maintenance           *bool              `json:"maintenance"`
+	Monitoring            *bool              `json:"monitoring"`
 	MonthlyCostCents      nullable[int64]    `json:"monthly_cost_cents"`
 	Currency              *string            `json:"currency"`
 	ManagementURL         *string            `json:"management_url"`
@@ -201,6 +204,7 @@ type assetFields struct {
 	Hypervisor            string
 	Image                 string
 	Maintenance           bool
+	Monitoring            bool
 	MonthlyCostCents      *int64
 	Currency              string
 	ManagementURL         string

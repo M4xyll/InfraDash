@@ -146,5 +146,5 @@ const (
 
 var (
 	assetKinds    = []string{"server", "vm", "container"}
-	assetStatuses = []string{"up", "down", "degraded", "unknown", "maintenance"}
+	assetStatuses = []string{"up", "down", "degraded", "unknown", "maintenance", "monitoring_off"}
 )

@@ -8,9 +8,16 @@ import { Tooltip } from '@/components/ui/Tooltip'
 import { assetVerdict } from '@/lib/assetVerdict'
 import { cn } from '@/lib/cn'
 import { formatNumber } from '@/lib/format'
-import { TONE_CLASSES } from '@/lib/status'
+import { statusTone, TONE_CLASSES } from '@/lib/status'
 
-const ORDER: readonly AssetStatus[] = ['down', 'degraded', 'maintenance', 'unknown', 'up']
+const ORDER: readonly AssetStatus[] = [
+  'down',
+  'degraded',
+  'maintenance',
+  'monitoring_off',
+  'unknown',
+  'up',
+]
 
 /**
  * The fleet strip: a one-glance health bar under the logo, proportional to
@@ -67,7 +74,10 @@ export function FleetStrip({ collapsed }: { collapsed: boolean }) {
       >
         <span className="flex items-baseline justify-between text-2xs">
           <span
-            className={cn('font-medium', worst ? TONE_CLASSES[worst.status].text : 'text-fg-muted')}
+            className={cn(
+              'font-medium',
+              worst ? TONE_CLASSES[statusTone('asset', worst.status)].text : 'text-fg-muted',
+            )}
           >
             {summary}
           </span>
@@ -85,7 +95,7 @@ export function FleetStrip({ collapsed }: { collapsed: boolean }) {
                   key={s}
                   className={cn(
                     'h-full transition-[flex-grow] duration-700 ease-out',
-                    TONE_CLASSES[s].solid,
+                    TONE_CLASSES[statusTone('asset', s)].solid,
                   )}
                   style={{ flexGrow: byStatus[s] }}
                 />

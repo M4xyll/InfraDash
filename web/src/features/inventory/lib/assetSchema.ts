@@ -42,6 +42,7 @@ export const assetFormSchema = z
     currency: z.string(),
     description: zs.optionalString(4000),
     maintenance: z.boolean(),
+    monitoring: z.boolean(),
   })
   .superRefine((v, ctx) => {
     if (v.kind === 'server') {
@@ -142,6 +143,7 @@ export function emptyAssetForm(
     currency: '',
     description: '',
     maintenance: false,
+    monitoring: true,
   }
 }
 
@@ -171,6 +173,7 @@ export function assetToForm(asset: Asset): AssetFormInput {
     currency: asset.currency,
     description: asset.description,
     maintenance: asset.maintenance,
+    monitoring: asset.monitoring,
   }
 }
 
@@ -195,6 +198,7 @@ export function toCreateRequest(v: AssetFormValues): CreateAssetRequest {
     currency: v.monthly_cost === null ? v.currency : v.currency.toUpperCase(),
     description: v.description,
     maintenance: v.maintenance,
+    monitoring: v.monitoring,
   }
   if (v.kind === 'server') {
     body.location_id = v.location_id

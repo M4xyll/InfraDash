@@ -36,6 +36,7 @@ func fieldsFromCreate(v *httpx.Validator, in *createAssetRequest) assetFields {
 		Hypervisor:            strings.TrimSpace(in.Hypervisor),
 		Image:                 strings.TrimSpace(in.Image),
 		Maintenance:           in.Maintenance,
+		Monitoring:            in.Monitoring,
 		MonthlyCostCents:      in.MonthlyCostCents,
 		Currency:              normalizeCurrency(in.Currency),
 		ManagementURL:         strings.TrimSpace(in.ManagementURL),
@@ -232,6 +233,10 @@ func applyAssetPatch(v *httpx.Validator, cur assetFields, in *updateAssetRequest
 	if in.Maintenance != nil {
 		mark("maintenance", *in.Maintenance != cur.Maintenance)
 		n.Maintenance = *in.Maintenance
+	}
+	if in.Monitoring != nil {
+		mark("monitoring", *in.Monitoring != cur.Monitoring)
+		n.Monitoring = *in.Monitoring
 	}
 	num("monthly_cost_cents", &n.MonthlyCostCents, in.MonthlyCostCents)
 	str("currency", &n.Currency, in.Currency, normalizeCurrency)

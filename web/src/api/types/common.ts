@@ -65,7 +65,7 @@ export interface ApiErrorBody {
 }
 
 export type AssetKind = 'server' | 'vm' | 'container'
-export type AssetStatus = 'up' | 'down' | 'degraded' | 'unknown' | 'maintenance'
+export type AssetStatus = 'up' | 'down' | 'degraded' | 'unknown' | 'maintenance' | 'monitoring_off'
 export type Source = 'manual' | 'agent' | 'proxmox'
 export type TimeRange = '1h' | '6h' | '24h' | '7d' | '30d'
 

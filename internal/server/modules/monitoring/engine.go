@@ -7,7 +7,11 @@ import (
 
 // assetSignals are the inputs of the status of one asset (architecture.md §5).
 type assetSignals struct {
-	Maintenance bool
+	// MonitoringDisabled: the user turned the monitoring of the asset off
+	// (a disabled asset keeps its inventory and metrics but is evaluated
+	// as "monitoring_off" and never raises up/down alerts).
+	MonitoringDisabled bool
+	Maintenance        bool
 	// InWindow: an enabled maintenance window covers now (UTC).
 	InWindow bool
 	// HasAgent: an active (non-revoked) agent is attached.
@@ -49,6 +53,9 @@ var discoveryReasons = map[string]string{
 // unknown; all up → up; all down → down; mixed → degraded. The discovery
 // signal only counts for assets with neither an agent nor an enabled monitor.
 func computeAssetStatus(s assetSignals) (status, reason string, ok bool) {
+	if s.MonitoringDisabled {
+		return assetMonitoringOff, "monitoring disabled", true
+	}
 	if s.Maintenance {
 		return assetMaintenance, "maintenance mode", true
 	}

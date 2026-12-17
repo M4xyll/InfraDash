@@ -1,4 +1,14 @@
-import { Bot, Copy, ExternalLink, MoreHorizontal, Pencil, Trash2, Wrench } from 'lucide-react'
+import {
+  Bot,
+  Copy,
+  ExternalLink,
+  Eye,
+  EyeOff,
+  MoreHorizontal,
+  Pencil,
+  Trash2,
+  Wrench,
+} from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import type { AssetDetail } from '@/api/types'
@@ -16,7 +26,7 @@ import { useCopyToClipboard } from '@/lib/hooks/useCopyToClipboard'
 import { usePermission } from '@/lib/hooks/usePermission'
 import { PERMISSIONS } from '@/lib/permissions'
 
-import { useSetMaintenance } from '../../api'
+import { useSetMaintenance, useSetMonitoring } from '../../api'
 import { safeManagementUrl } from '../../lib/format'
 import { canHaveAgent } from '../../lib/kinds'
 
@@ -33,6 +43,7 @@ export function AssetActions({ asset, onEdit, onDelete, onInstallAgent }: AssetA
   const canWrite = usePermission(PERMISSIONS.assetsWrite)
   const canEnroll = usePermission(PERMISSIONS.agentsWrite)
   const maintenance = useSetMaintenance()
+  const monitoring = useSetMonitoring()
   const { copy } = useCopyToClipboard()
   const url = safeManagementUrl(asset.management_url)
   const offerAgent = canEnroll && canHaveAgent(asset.kind) && !asset.agent
@@ -45,6 +56,19 @@ export function AssetActions({ asset, onEdit, onDelete, onInstallAgent }: AssetA
         onSuccess: () =>
           notify.success(
             t(next ? 'toast.maintenanceOn' : 'toast.maintenanceOff', { name: asset.name }),
+          ),
+      },
+    )
+  }
+
+  const toggleMonitoring = () => {
+    const next = !asset.monitoring
+    monitoring.mutate(
+      { id: asset.id, monitoring: next },
+      {
+        onSuccess: () =>
+          notify.success(
+            t(next ? 'toast.monitoringOn' : 'toast.monitoringOff', { name: asset.name }),
           ),
       },
     )
@@ -92,6 +116,12 @@ export function AssetActions({ asset, onEdit, onDelete, onInstallAgent }: AssetA
           </DropdownMenuItem>
           {canWrite ? (
             <>
+              <DropdownMenuItem
+                icon={asset.monitoring ? <EyeOff /> : <Eye />}
+                onSelect={toggleMonitoring}
+              >
+                {asset.monitoring ? t('actions.disableMonitoring') : t('actions.enableMonitoring')}
+              </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem icon={<Trash2 />} tone="danger" onSelect={onDelete}>
                 {t('actions.delete')}

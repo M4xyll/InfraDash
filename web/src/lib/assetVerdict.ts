@@ -6,6 +6,7 @@ export const NOT_UP_STATUSES = [
   'degraded',
   'unknown',
   'maintenance',
+  'monitoring_off',
 ] as const satisfies readonly AssetStatus[]
 
 export type NotUpStatus = (typeof NOT_UP_STATUSES)[number]

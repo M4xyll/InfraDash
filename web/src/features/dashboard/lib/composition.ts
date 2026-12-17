@@ -4,8 +4,8 @@ import type { AssetKind, AssetStatus, Overview, OverviewProblem } from '@/api/ty
 export const ASSET_KINDS: readonly AssetKind[] = ['server', 'vm', 'container']
 
 /** Statuses that `overview.problems` does not list per kind. */
-export type UnlistedStatus = 'unknown' | 'maintenance'
-const UNLISTED: readonly UnlistedStatus[] = ['unknown', 'maintenance']
+export type UnlistedStatus = 'unknown' | 'maintenance' | 'monitoring_off'
+const UNLISTED: readonly UnlistedStatus[] = ['unknown', 'maintenance', 'monitoring_off']
 
 /** Exact per-kind counts of the unlisted statuses, when fetched. */
 export type ExactUnlistedCounts = Partial<
@@ -107,7 +107,7 @@ export function composeByKind(
 ): KindComposition[] {
   const base = baseline(assets, problems)
   const remaining = base.map((b) => b.residual)
-  const unlisted = base.map(() => ({ unknown: 0, maintenance: 0 }))
+  const unlisted = base.map(() => ({ unknown: 0, maintenance: 0, monitoring_off: 0 }))
   const inexact = new Set<AssetKind>()
   const holders = base.filter((b) => b.residual > 0)
 
@@ -140,6 +140,7 @@ export function composeByKind(
       degraded: b.degraded,
       unknown: unlisted[i]!.unknown,
       maintenance: unlisted[i]!.maintenance,
+      monitoring_off: unlisted[i]!.monitoring_off,
       up: Math.max(0, remaining[i] ?? 0),
     },
   }))

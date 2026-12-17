@@ -62,6 +62,8 @@ export interface Asset {
   status_reason: string
   status_changed_at: Timestamp | null
   maintenance: boolean
+  /** False when the user disabled monitoring: neutral status, no alerts. */
+  monitoring: boolean
   monthly_cost_cents: number | null
   currency: string
   management_url: string
@@ -191,6 +193,7 @@ export interface AssetWriteFields {
   hypervisor?: string
   image?: string
   maintenance?: boolean
+  monitoring?: boolean
   monthly_cost_cents?: number | null
   currency?: string
   management_url?: string

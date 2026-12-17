@@ -29,7 +29,8 @@
       "down": "Down",
       "degraded": "Degraded",
       "unknown": "Unknown",
-      "maintenance": "Maintenance"
+      "maintenance": "Maintenance",
+      "monitoring_off": "Monitoring off"
     },
     "monitor": {
       "up": "Up",

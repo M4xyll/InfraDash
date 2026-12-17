@@ -15,7 +15,7 @@ func nowUTC() time.Time { return time.Now().UTC() }
 var assetKeys = []string{"id", "kind", "subtype", "parent_id", "location_id", "name", "hostname", "description",
 	"tags", "provider", "os", "cpu_model", "cpu_cores", "memory_bytes", "disk_bytes", "bandwidth_capacity_mbps",
 	"hypervisor", "image", "source", "external_ref", "discovered_state", "status", "status_reason",
-	"status_changed_at", "maintenance", "monthly_cost_cents", "currency", "management_url", "attributes",
+	"status_changed_at", "maintenance", "monitoring", "monthly_cost_cents", "currency", "management_url", "attributes",
 	"primary_ip", "agent", "parent", "location", "children_count", "live", "created_at", "updated_at"}
 
 func TestAssetJSONShape(t *testing.T) {

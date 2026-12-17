@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import type { AssetStatus } from '@/api/types'
 import { cn } from '@/lib/cn'
 import { formatNumber } from '@/lib/format'
-import { TONE_CLASSES } from '@/lib/status'
+import { statusTone, TONE_CLASSES } from '@/lib/status'
 
 import { statusSegments } from '../lib/statusSegments'
 
@@ -42,7 +42,7 @@ export function StatusStackBar({ counts, size = 'sm', label, className }: Status
           key={s.status}
           className={cn(
             'h-full min-w-1 rounded-[1px] transition-[flex-grow] duration-700 ease-out first:rounded-l-full last:rounded-r-full',
-            TONE_CLASSES[s.status].solid,
+            TONE_CLASSES[statusTone('asset', s.status)].solid,
           )}
           style={{ flexGrow: s.count, flexBasis: 0 }}
         />

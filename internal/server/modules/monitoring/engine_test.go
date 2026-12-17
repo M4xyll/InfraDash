@@ -11,6 +11,7 @@ func TestComputeAssetStatus(t *testing.T) {
 		ok     bool
 	}{
 		{"no signal", assetSignals{}, assetUnknown, "no agent, monitor or discovery signal", true},
+		{"monitoring disabled wins", assetSignals{MonitoringDisabled: true, Maintenance: true, HasAgent: true, AgentOnline: true, MonitorsDown: 2, MonitorsEnabled: 2}, assetMonitoringOff, "monitoring disabled", true},
 		{"maintenance wins", assetSignals{Maintenance: true, HasAgent: true, MonitorsEnabled: 2, MonitorsDown: 2}, assetMaintenance, "maintenance mode", true},
 		{"maintenance even when pending", assetSignals{Maintenance: true, HasAgent: true, AgentPending: true}, assetMaintenance, "maintenance mode", true},
 		{"agent online", assetSignals{HasAgent: true, AgentOnline: true}, assetUp, "agent online", true},

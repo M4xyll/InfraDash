@@ -10,7 +10,15 @@ const assets = (
 ): Overview['assets'] => ({
   total: byKind.server + byKind.vm + byKind.container,
   by_kind: byKind,
-  by_status: { up: 0, down: 0, degraded: 0, unknown: 0, maintenance: 0, ...byStatus },
+  by_status: {
+    up: 0,
+    down: 0,
+    degraded: 0,
+    unknown: 0,
+    maintenance: 0,
+    monitoring_off: 0,
+    ...byStatus,
+  },
 })
 
 const problem = (kind: AssetKind, status: AssetStatus, id: string): OverviewProblem => ({
@@ -45,9 +53,9 @@ describe('composeByKind', () => {
       [problem('server', 'down', 's1'), problem('vm', 'degraded', 'v1')],
     )
     expect(result.map((r) => r.counts)).toEqual([
-      { up: 3, down: 1, degraded: 0, unknown: 0, maintenance: 0 },
-      { up: 5, down: 0, degraded: 1, unknown: 0, maintenance: 0 },
-      { up: 0, down: 0, degraded: 0, unknown: 0, maintenance: 0 },
+      { up: 3, down: 1, degraded: 0, unknown: 0, maintenance: 0, monitoring_off: 0 },
+      { up: 5, down: 0, degraded: 1, unknown: 0, maintenance: 0, monitoring_off: 0 },
+      { up: 0, down: 0, degraded: 0, unknown: 0, maintenance: 0, monitoring_off: 0 },
     ])
     expect(result.every((r) => r.exact)).toBe(true)
   })

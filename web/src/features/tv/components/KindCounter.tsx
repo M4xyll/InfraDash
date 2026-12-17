@@ -8,7 +8,7 @@ import type { KindComposition } from '@/features/dashboard/lib/composition'
 import { assetVerdict, type NotUpStatus } from '@/lib/assetVerdict'
 import { cn } from '@/lib/cn'
 import { formatNumber } from '@/lib/format'
-import { TONE_CLASSES } from '@/lib/status'
+import { statusTone, TONE_CLASSES } from '@/lib/status'
 
 import { TvLabel, TvPanel } from './TvPanel'
 
@@ -26,8 +26,9 @@ export function KindCounter({
   const { t } = useTranslation('tv')
   const verdict = row ? assetVerdict(row.counts, row.total, { exact: row.exact }) : null
   const worst = verdict?.kind === 'notAllUp' ? verdict.worst.status : null
-  // Unknown and maintenance are the estimated part of an inexact split.
-  const estimated = (s: NotUpStatus) => !row?.exact && (s === 'unknown' || s === 'maintenance')
+  // Unknown, maintenance and monitoring-off are the estimated part of an inexact split.
+  const estimated = (s: NotUpStatus) =>
+    !row?.exact && (s === 'unknown' || s === 'maintenance' || s === 'monitoring_off')
 
   return (
     <TvPanel className="gap-[0.9rem]">
@@ -36,7 +37,7 @@ export function KindCounter({
           aria-hidden
           className={cn(
             'absolute top-[1.1rem] bottom-[1.1rem] left-0 w-[0.25rem] rounded-r-full',
-            TONE_CLASSES[worst].solid,
+            TONE_CLASSES[statusTone('asset', worst)].solid,
           )}
         />
       ) : null}
@@ -88,7 +89,7 @@ export function KindCounter({
                   key={p.status}
                   className={cn(
                     'flex items-center gap-[0.5rem] font-semibold',
-                    TONE_CLASSES[p.status].text,
+                    TONE_CLASSES[statusTone('asset', p.status)].text,
                   )}
                 >
                   <StatusDot status={p.status} className="size-[0.7rem]" />

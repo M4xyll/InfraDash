@@ -30,7 +30,7 @@ type assetFilter struct {
 // alphabet: problems first, servers before their guests.
 const (
 	statusRank = `CASE a.status WHEN 'down' THEN 0 WHEN 'degraded' THEN 1 WHEN 'unknown' THEN 2
-	              WHEN 'maintenance' THEN 3 ELSE 4 END`
+	              WHEN 'maintenance' THEN 3 WHEN 'monitoring_off' THEN 3 ELSE 4 END`
 	kindRank = `CASE a.kind WHEN 'server' THEN 0 WHEN 'vm' THEN 1 ELSE 2 END`
 )
 

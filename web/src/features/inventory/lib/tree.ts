@@ -110,6 +110,7 @@ export function statusCounts(nodes: readonly TreeNode[]): Record<AssetStatus, nu
     degraded: 0,
     unknown: 0,
     maintenance: 0,
+    monitoring_off: 0,
   }
   const walk = (list: readonly TreeNode[]) => {
     for (const node of list) {

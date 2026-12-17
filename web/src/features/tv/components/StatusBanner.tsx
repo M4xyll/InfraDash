@@ -2,6 +2,7 @@ import {
   CircleCheck,
   CircleDashed,
   CircleHelp,
+  CircleOff,
   OctagonAlert,
   TriangleAlert,
   Wrench,
@@ -46,6 +47,12 @@ const STYLES = {
     icon: 'text-maintenance',
     title: 'text-maintenance',
     Icon: Wrench,
+  },
+  monitoring_off: {
+    box: 'border-line bg-surface-2/60',
+    icon: 'text-fg-muted',
+    title: 'text-fg-muted',
+    Icon: CircleOff,
   },
   empty: {
     box: 'border-line bg-surface-1/70',

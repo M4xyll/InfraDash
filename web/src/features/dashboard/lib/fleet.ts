@@ -20,6 +20,7 @@ export interface FleetSummary {
   /** Includes assets the per-status counts do not account for. */
   unknown: number
   maintenance: number
+  monitoring_off: number
   /** Assets that need attention (down + degraded). */
   problems: number
   /** Non-up statuses present, worst first (empty when every asset is up). */
@@ -32,6 +33,7 @@ const HEALTH_OF_WORST: Record<NotUpStatus, FleetHealth> = {
   degraded: 'degraded',
   unknown: 'partial',
   maintenance: 'partial',
+  monitoring_off: 'partial',
 }
 
 /**
@@ -57,6 +59,7 @@ export function summarizeFleet(
     degraded,
     unknown: of('unknown'),
     maintenance: of('maintenance'),
+    monitoring_off: of('monitoring_off'),
     problems: down + degraded,
     notUp,
     health:
@@ -112,6 +115,7 @@ export const STATUS_BAR_ORDER: readonly AssetStatus[] = [
   'down',
   'degraded',
   'maintenance',
+  'monitoring_off',
   'unknown',
   'up',
 ]

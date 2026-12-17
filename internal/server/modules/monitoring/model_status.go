@@ -91,6 +91,7 @@ type Asset struct {
 	StatusReason          string               `json:"status_reason"`
 	StatusChangedAt       *time.Time           `json:"status_changed_at"`
 	Maintenance           bool                 `json:"maintenance"`
+	Monitoring            bool                 `json:"monitoring"`
 	MonthlyCostCents      *int64               `json:"monthly_cost_cents"`
 	Currency              string               `json:"currency"`
 	ManagementURL         string               `json:"management_url"`
@@ -112,6 +113,9 @@ const (
 	assetDegraded    = "degraded"
 	assetUnknown     = "unknown"
 	assetMaintenance = "maintenance"
+	// assetMonitoringOff: the user disabled the monitoring of the asset
+	// (assets.monitoring = false): it never raises up/down alerts.
+	assetMonitoringOff = "monitoring_off"
 )
 
-var assetStatuses = []string{assetUp, assetDown, assetDegraded, assetUnknown, assetMaintenance}
+var assetStatuses = []string{assetUp, assetDown, assetDegraded, assetUnknown, assetMaintenance, assetMonitoringOff}

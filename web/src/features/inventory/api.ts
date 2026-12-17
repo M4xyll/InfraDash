@@ -151,6 +151,51 @@ export function useSetMaintenance() {
   })
 }
 
+/**
+ * Monitoring toggle with an optimistic update of the detail and every cached
+ * list, rolled back when the server refuses. Disabling gives the asset the
+ * neutral `monitoring_off` status; re-enabling keeps the server-computed
+ * status, optimistically shown as unknown until the engine answers.
+ */
+export function useSetMonitoring() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id, monitoring }: { id: string; monitoring: boolean }) =>
+      api.patch<Asset>(`/assets/${id}`, { monitoring } satisfies UpdateAssetRequest),
+    onMutate: async ({ id, monitoring }) => {
+      await queryClient.cancelQueries({ queryKey: assetKeys.detail(id) })
+      await queryClient.cancelQueries({ queryKey: assetKeys.lists() })
+      const detail = queryClient.getQueryData<AssetDetail>(assetKeys.detail(id))
+      const lists: ListSnapshot = queryClient.getQueriesData<List<Asset>>({
+        queryKey: assetKeys.lists(),
+      })
+      const patch = <T extends Asset>(a: T): T =>
+        a.id === id
+          ? {
+              ...a,
+              monitoring,
+              status: monitoring
+                ? a.status === 'monitoring_off'
+                  ? 'unknown'
+                  : a.status
+                : 'monitoring_off',
+            }
+          : a
+      if (detail) queryClient.setQueryData(assetKeys.detail(id), patch(detail))
+      queryClient.setQueriesData<List<Asset>>({ queryKey: assetKeys.lists() }, (old) =>
+        old ? { ...old, items: old.items.map(patch) } : old,
+      )
+      return { detail, lists }
+    },
+    onError: (_error, { id }, context) => {
+      if (!context) return
+      if (context.detail) queryClient.setQueryData(assetKeys.detail(id), context.detail)
+      for (const [key, data] of context.lists) queryClient.setQueryData(key, data)
+    },
+    onSettled: () => invalidateInventory(queryClient),
+  })
+}
+
 /** `DELETE /assets/{id}` (cascades children, frees IPs). */
 export function useDeleteAsset() {
   const queryClient = useQueryClient()

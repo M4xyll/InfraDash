@@ -175,7 +175,7 @@ func TestStatusSummaryAndEvents(t *testing.T) {
 	assertExactKeys(t, "summary", res.Body, "assets", "monitors", "agents", "problems")
 	var raw map[string]json.RawMessage
 	res.JSON(t, &raw)
-	assertExactKeys(t, "assets", raw["assets"], "up", "down", "degraded", "unknown", "maintenance", "total")
+	assertExactKeys(t, "assets", raw["assets"], "up", "down", "degraded", "unknown", "maintenance", "monitoring_off", "total")
 	assertExactKeys(t, "monitors", raw["monitors"], "up", "down", "unknown", "paused", "total")
 	assertExactKeys(t, "agents", raw["agents"], "total", "online", "offline")
 	var s StatusSummary
@@ -205,7 +205,7 @@ func TestStatusSummaryAndEvents(t *testing.T) {
 	assetKeys := []string{"id", "kind", "subtype", "parent_id", "location_id", "name", "hostname", "description", "tags",
 		"provider", "os", "cpu_model", "cpu_cores", "memory_bytes", "disk_bytes", "bandwidth_capacity_mbps", "hypervisor",
 		"image", "source", "external_ref", "discovered_state", "status", "status_reason", "status_changed_at", "maintenance",
-		"monthly_cost_cents", "currency", "management_url", "attributes", "primary_ip", "agent", "parent", "location",
+		"monitoring", "monthly_cost_cents", "currency", "management_url", "attributes", "primary_ip", "agent", "parent", "location",
 		"children_count", "live", "created_at", "updated_at", "duration_seconds"}
 	assertExactKeys(t, "problem", problems[1], assetKeys...)
 
@@ -243,4 +243,37 @@ func TestStatusSummaryAndEvents(t *testing.T) {
 	h.admin.Do(http.MethodGet, "/api/v1/status/events?from=yesterday", nil).Expect(t, http.StatusUnprocessableEntity)
 	h.admin.Do(http.MethodGet, "/api/v1/status/events?from=2026-02-01T00:00:00Z&to=2026-01-01T00:00:00Z", nil).
 		Expect(t, http.StatusUnprocessableEntity)
+}
+
+// A disabled asset (assets.monitoring=false) is evaluated as
+// "monitoring_off" whatever its other signals — its agent going offline or
+// its monitors failing never raise a down — and returns to its real status
+// when monitoring is enabled again.
+func TestMonitoringDisabledAsset(t *testing.T) {
+	h := newHarness(t)
+	ctx := context.Background()
+	h.mod.startedAt = time.Now().Add(-time.Hour)
+	asset := h.insertAsset("server", "unmonitored", nil, "")
+	h.insertAgent(asset, dur(time.Hour)) // offline: would be down
+
+	h.exec(`UPDATE assets SET monitoring = false WHERE id = $1`, asset)
+	if _, err := h.mod.evaluateAssets(ctx); err != nil {
+		t.Fatal(err)
+	}
+	var status, reason string
+	h.scalar(&status, `SELECT status FROM assets WHERE id = $1`, asset)
+	h.scalar(&reason, `SELECT status_reason FROM assets WHERE id = $1`, asset)
+	if status != assetMonitoringOff || reason != "monitoring disabled" {
+		t.Fatalf("disabled: status = %s (%s), want monitoring_off (monitoring disabled)", status, reason)
+	}
+
+	h.exec(`UPDATE assets SET monitoring = true WHERE id = $1`, asset)
+	if _, err := h.mod.evaluateAssets(ctx); err != nil {
+		t.Fatal(err)
+	}
+	h.scalar(&status, `SELECT status FROM assets WHERE id = $1`, asset)
+	h.scalar(&reason, `SELECT status_reason FROM assets WHERE id = $1`, asset)
+	if status != assetDown || reason != "agent offline" {
+		t.Fatalf("re-enabled: status = %s (%s), want down (agent offline)", status, reason)
+	}
 }

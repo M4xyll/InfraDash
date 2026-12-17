@@ -196,7 +196,7 @@ func TestOverviewEmptyAndPermissions(t *testing.T) {
 	}
 	assertExactKeys(t, "by_kind", field(t, field(t, raw, "assets"), "by_kind"), "server", "vm", "container")
 	assertExactKeys(t, "by_status", field(t, field(t, raw, "assets"), "by_status"),
-		"up", "down", "degraded", "unknown", "maintenance")
+		"up", "down", "degraded", "unknown", "maintenance", "monitoring_off")
 	if string(field(t, field(t, raw, "ipam"), "v4_size")) != `"0"` {
 		t.Fatal("v4_size must be a decimal string")
 	}

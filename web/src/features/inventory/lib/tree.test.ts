@@ -99,7 +99,14 @@ describe('counting', () => {
   it('counts every level', () => {
     const paris = treeGroups(tree)[0]!.nodes
     expect(countNodes(paris)).toBe(5)
-    expect(statusCounts(paris)).toEqual({ up: 3, down: 1, degraded: 0, unknown: 0, maintenance: 1 })
+    expect(statusCounts(paris)).toEqual({
+      up: 3,
+      down: 1,
+      degraded: 0,
+      unknown: 0,
+      maintenance: 1,
+      monitoring_off: 0,
+    })
   })
 })
 

@@ -22,7 +22,7 @@ type assetSignalRow struct {
 // assetSignals.AgentPending), the up/down counts of enabled monitors, and
 // whether an enabled maintenance window covers now (UTC).
 var signalsSelect = `
-SELECT a.id, a.kind, a.name, a.status, a.status_reason, a.maintenance, a.discovered_state,
+SELECT a.id, a.kind, a.name, a.status, a.status_reason, NOT a.monitoring, a.maintenance, a.discovered_state,
        ag.id IS NOT NULL,
        COALESCE(` + db.AgentOnlineSQL("ag") + `, false),
        COALESCE(ag.id IS NOT NULL AND NOT ` + db.AgentOnlineSQL("ag") + `
@@ -60,7 +60,7 @@ func loadAssetSignals(ctx context.Context, q db.Querier, startedAt time.Time) ([
 	return pgx.CollectRows(rows, func(r pgx.CollectableRow) (assetSignalRow, error) {
 		var x assetSignalRow
 		s := &x.Signals
-		err := r.Scan(&x.ID, &x.Kind, &x.Name, &x.Status, &x.Reason, &s.Maintenance, &s.DiscoveredState,
+		err := r.Scan(&x.ID, &x.Kind, &x.Name, &x.Status, &x.Reason, &s.MonitoringDisabled, &s.Maintenance, &s.DiscoveredState,
 			&s.HasAgent, &s.AgentOnline, &s.AgentPending, &s.MonitorsEnabled, &s.MonitorsUp, &s.MonitorsDown,
 			&s.InWindow)
 		return x, err

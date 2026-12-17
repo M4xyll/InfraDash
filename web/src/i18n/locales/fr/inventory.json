@@ -228,6 +228,8 @@
     "description": "Description",
     "maintenance": "Mode maintenance",
     "maintenanceHint": "Suspend les alertes et affiche l’équipement en maintenance.",
+    "monitoring": "Monitoring",
+    "monitoringHint": "Désactivé, l’équipement reste inventorié mais son statut devient neutre et il ne lève plus d’alertes.",
     "placeholders": {
       "name": {
         "server": "pve-par-01",
@@ -262,7 +264,9 @@
     "updated": "{{name}} enregistré",
     "deleted": "{{name}} supprimé",
     "maintenanceOn": "{{name}} est en maintenance",
-    "maintenanceOff": "{{name}} n’est plus en maintenance"
+    "maintenanceOff": "{{name}} n’est plus en maintenance",
+    "monitoringOn": "Monitoring réactivé pour {{name}}",
+    "monitoringOff": "Monitoring désactivé pour {{name}}"
   },
   "header": {
     "statusSince": "modifié <ago></ago>",
@@ -276,7 +280,9 @@
     "openManagement": "Ouvrir la console",
     "installAgent": "Installer l’agent",
     "startMaintenance": "Passer en maintenance",
-    "endMaintenance": "Terminer la maintenance"
+    "endMaintenance": "Terminer la maintenance",
+    "disableMonitoring": "Désactiver le monitoring",
+    "enableMonitoring": "Réactiver le monitoring"
   },
   "delete": {
     "description": "Cette action est définitive.",

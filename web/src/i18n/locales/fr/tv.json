@@ -29,6 +29,9 @@
     "maintenance_one": "{{formatted}} en maintenance",
     "maintenance_many": "{{formatted}} en maintenance",
     "maintenance_other": "{{formatted}} en maintenance",
+    "monitoring_off_one": "{{formatted}} sans monitoring",
+    "monitoring_off_many": "{{formatted}} sans monitoring",
+    "monitoring_off_other": "{{formatted}} sans monitoring",
     "alsoDegraded_one": "+ {{formatted}} dégradé",
     "alsoDegraded_many": "+ {{formatted}} dégradés",
     "alsoDegraded_other": "+ {{formatted}} dégradés",
@@ -68,7 +71,10 @@
     "unknown_other": "{{formatted}} à l’état inconnu",
     "maintenance_one": "{{formatted}} en maintenance",
     "maintenance_many": "{{formatted}} en maintenance",
-    "maintenance_other": "{{formatted}} en maintenance"
+    "maintenance_other": "{{formatted}} en maintenance",
+    "monitoring_off_one": "{{formatted}} sans monitoring",
+    "monitoring_off_many": "{{formatted}} sans monitoring",
+    "monitoring_off_other": "{{formatted}} sans monitoring"
   },
   "bandwidth": {
     "title": "Bande passante",

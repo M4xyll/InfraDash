@@ -22,6 +22,7 @@ export const ASSET_STATUSES: readonly AssetStatus[] = [
   'degraded',
   'unknown',
   'maintenance',
+  'monitoring_off',
 ]
 export const MONITOR_STATUSES: readonly MonitorStatus[] = ['up', 'down', 'unknown', 'paused']
 
@@ -31,6 +32,7 @@ export const ASSET_STATUS_SEVERITY: Record<AssetStatus, number> = {
   degraded: 1,
   unknown: 2,
   maintenance: 3,
+  monitoring_off: 3,
   up: 4,
 }
 
@@ -47,6 +49,7 @@ const TONES: { [K in StatusKind]: ToneMap<string> } = {
     degraded: 'degraded',
     unknown: 'unknown',
     maintenance: 'maintenance',
+    monitoring_off: 'neutral',
   } satisfies ToneMap<AssetStatus>,
   monitor: {
     up: 'up',

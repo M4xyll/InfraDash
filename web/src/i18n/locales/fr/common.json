@@ -29,7 +29,8 @@
       "down": "Hors service",
       "degraded": "Dégradé",
       "unknown": "Inconnu",
-      "maintenance": "Maintenance"
+      "maintenance": "Maintenance",
+      "monitoring_off": "Monitoring désactivé"
     },
     "monitor": {
       "up": "En ligne",
